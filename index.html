@@ -562,7 +562,7 @@ body.ab #toast{bottom:150px}body.fm #toast{bottom:246px}
    <div class="who" id="who"></div>
    <button id="begin" disabled>Loading map…</button>
    <div class="mpmenu"><button class="b" id="homeback">‹ Main menu</button></div>
-   <p class="foot">Left click selects (drag a box to select units) · middle mouse drag pans · wheel zooms · WASD or arrows pan · right-click moves the selected divisions · Z draws a front (click a border for all of it, drag along it for part) · Space pauses · Esc clears.</p>
+   <p class="foot">Left click selects (drag a box to select units) · middle mouse drag pans · wheel zooms · WASD or arrows pan · right-click moves the selected divisions · Z draws a front (click or Shift+click a border for the whole border with that nation, drag along it for part) · Space pauses · Esc clears.</p>
    <p class="foot">Placeholder map and units. Geography from Natural Earth (public domain). Provinces follow 1939 administrative borders and are cut into tiles; nothing is taken from any other game.</p>
   </div>
  </div>
@@ -1138,20 +1138,20 @@ cv.addEventListener('pointerdown',e=>{if(state!='game'||tw)return;
  if(cMode&&e.button===0&&e.pointerType!='touch'){e.preventDefault();cClick(e.clientX,e.clientY,e.shiftKey);return}
  if(!fMode&&om&&(e.button===0||e.button===2)){e.preventDefault();omDown(e);return}
  if(!fMode&&omClick(e))return;
- if(fMode&&(e.button===0||e.button===2)){e.preventDefault();const hr=hotRun(e.clientX,e.clientY);fPaint={erase:e.button===2,sx:e.clientX,sy:e.clientY,r0:hr,e0:HEDGE,e1:-1,moved:false};cv.setPointerCapture(e.pointerId);return}
+ if(fMode&&(e.button===0||e.button===2)){e.preventDefault();const hr=hotRun(e.clientX,e.clientY);fPaint={erase:e.button===2,all:e.shiftKey,sx:e.clientX,sy:e.clientY,r0:hr,e0:HEDGE,e1:-1,moved:false};cv.setPointerCapture(e.pointerId);return}
  if(e.button===1||(e.pointerType=='touch'&&e.button===0)){e.preventDefault();pan={x:e.clientX,y:e.clientY,ox,oy,moved:false,touch:e.pointerType=='touch'};cv.setPointerCapture(e.pointerId);cv.classList.add('drag');return}
  if(e.button===0){sb={x:e.clientX,y:e.clientY,x1:e.clientX,y1:e.clientY,on:false};cv.setPointerCapture(e.pointerId)}});
 cv.addEventListener('pointermove',e=>{if(state!='game')return;const sx=e.clientX,sy=e.clientY;
  if(pan){const dx=sx-pan.x,dy=sy-pan.y;if(Math.abs(dx)+Math.abs(dy)>3)pan.moved=true;ox=pan.ox+dx;oy=pan.oy+dy;clampView();dirty=true;$('tip').style.display='none';return}
  if(cMode){const h=pick(sx,sy);if(h!=cHot){cHot=h;dirty=true}cTip(e,h);return}
  if(om||od){omMove(e);return}
- if(fMode){fCur={x:sx,y:sy};if(fPaint){if(!fPaint.moved&&Math.hypot(sx-fPaint.sx,sy-fPaint.sy)>6)fPaint.moved=true;if(fPaint.moved&&fPaint.r0>=0){const r=hotRun(sx,sy);if(r===fPaint.r0&&HEDGE>=0)fPaint.e1=HEDGE}}fHot=fPaint&&fPaint.moved?-1:hotRun(sx,sy);fTip(e);dirty=true;return}
+ if(fMode){fastKey=e.shiftKey;fCur={x:sx,y:sy};if(fPaint){if(!fPaint.moved&&Math.hypot(sx-fPaint.sx,sy-fPaint.sy)>6)fPaint.moved=true;if(fPaint.moved&&fPaint.r0>=0){const r=hotRun(sx,sy);if(r===fPaint.r0&&HEDGE>=0)fPaint.e1=HEDGE}}fHot=fPaint&&fPaint.moved?-1:hotRun(sx,sy);fTip(e);dirty=true;return}
  if(sb){sb.x1=sx;sb.y1=sy;if(!sb.on&&Math.hypot(sx-sb.x,sy-sb.y)>5){sb.on=true;cv.classList.add('box');hover=-1}if(sb.on){dirty=true;$('tip').style.display='none';return}}
  const h=pick(sx,sy);if(h!=hover){hover=h;dirty=true}const t=$('tip');const hu=pickMode?null:unitAt(sx,sy);if(hu!==hoverU){hoverU=hu;dirty=true}cv.style.cursor=hu?'pointer':'';
  if(hu){t.style.display='block';t.style.left=(e.clientX+14)+'px';t.style.top=(e.clientY+14)+'px';t.textContent=(()=>{const n=stackOf(hu).units.length;return n>1?n+' × '+divName(hu.g,hu.tpl,1).slice(ORD(1).length+1)+' · '+M.groups[hu.g].n+' · '+PV[hu.p].name:hu.n+' · '+M.groups[hu.g].n+' · strength '+hu.s+'%'})()}else if(h>=0){const p=P[h];t.style.display='block';t.style.left=(e.clientX+14)+'px';t.style.top=(e.clientY+14)+'px';t.textContent=pickMode?M.groups[p.g].n+' · '+rankOf(p.g)+' · click to choose':PV[p.r].name+(M.pop?' · pop '+fmtPopS(M.pop[p.r]):'')+' · '+TN[p.t]+' · '+M.groups[p.g].n+' · tile #'+p.i}else t.style.display='none'});
 cv.addEventListener('pointerup',e=>{
  if(od||(om&&om.s)){omUp(e);return}
- if(fPaint){const q=fPaint;fPaint=null;if(fMode){if(q.r0<0)toast('Start on a lit border: click it for the whole stretch, or drag along it for part of it');else if(!q.moved)runToggle(q.r0,q.erase);else if(q.e1>=0&&q.e1!==q.e0)segApply(q);else toast('Drag along the border to take just a stretch of it')}renderArmyBar();dirty=true;return}
+ if(fPaint){const q=fPaint;fPaint=null;if(fMode){if(q.r0<0)toast('Start on a lit border: click it for the whole border with that nation, or drag along it for part of it');else if(!q.moved)foeToggle(q.r0,q.erase);else if(q.e1>=0&&q.e1!==q.e0)segApply(q);else toast('Drag along the border to take just a stretch of it')}renderArmyBar();dirty=true;return}
  if(pan&&(e.button===1||pan.touch)){const tap=pan.touch&&!pan.moved;endPan();if(tap&&state=='game'){if(cMode)cClick(e.clientX,e.clientY,false);else clickSelect(e.clientX,e.clientY,e.ctrlKey||e.metaKey)}return}
  if(sb&&e.button===0){const b=sb;endBox();if(state=='game'){if(b.on){if(!pickMode)boxSelect(b)}else clickSelect(e.clientX,e.clientY,e.ctrlKey||e.metaKey)}dirty=true}});
 cv.addEventListener('pointercancel',()=>{fPaint=null;od=null;if(om)om.s=null;endPan();endBox();dirty=true});
@@ -1193,10 +1193,10 @@ addEventListener('keydown',e=>{const k=e.key.toLowerCase();
   if(k=='escape'&&!$('bar').classList.contains('hide')){closeBar();return}if(e.target.closest&&(e.target.closest('#bar')||e.target.closest('#dw')))return}
  if(state=='menu'){if(k=='enter'&&!e.target.closest('button'))begin();else if(k=='arrowleft'||k=='arrowright'){const n=M.scn.length;pickI=(pickI+(k=='arrowright'?1:n-1))%n;const c=$('cards').children[pickI];if(c)c.click()}return}
  if(k=='enter'&&pickMode&&candG>=0){confirmPick();return}
- fastKey=e.shiftKey;const pk=PANK[k];if(pk){if(!e.ctrlKey&&!e.metaKey&&!e.altKey){held.add(pk);e.preventDefault()}return}
+ fastKey=e.shiftKey;if(fMode&&fCur){fTip({clientX:fCur.x,clientY:fCur.y});dirty=true}const pk=PANK[k];if(pk){if(!e.ctrlKey&&!e.metaKey&&!e.altKey){held.add(pk);e.preventDefault()}return}
  if(k=='+'||k=='=')$('zi').click();else if(k=='-')$('zo').click();else if(k=='l')$('lab').click();else if('12345'.includes(k)&&k.length==1)document.querySelector('[data-m="'+(k-1)+'"]').click();else if(k=='escape'){selP=-1;selT=-1;selU=[];info();if(pickMode&&candG>=0){candG=-1;updatePickBar()}}
  clampView();dirty=true});
-addEventListener('keyup',e=>{if((e.code=='Space'||e.key==' ')&&state=='game'&&!/^(INPUT|SELECT|TEXTAREA)$/.test(e.target.tagName||''))e.preventDefault();fastKey=e.shiftKey;held.delete(PANK[e.key.toLowerCase()])});addEventListener('blur',()=>{held.clear();fastKey=false});
+addEventListener('keyup',e=>{if((e.code=='Space'||e.key==' ')&&state=='game'&&!/^(INPUT|SELECT|TEXTAREA)$/.test(e.target.tagName||''))e.preventDefault();fastKey=e.shiftKey;if(fMode&&fCur){fTip({clientX:fCur.x,clientY:fCur.y});dirty=true}held.delete(PANK[e.key.toLowerCase()])});addEventListener('blur',()=>{held.clear();fastKey=false});
 addEventListener('resize',resize);
 function loop(ts){requestAnimationFrame(loop);stepCam(ts);stepClock(ts);
  if(tw)stepTween(ts);else if(state=='menu'){if(ts-lastDraw<45)return;layoutMenu();const c=menuCam(ts);setCam(c.cx,c.cy,c.z,true)}
@@ -1582,6 +1582,14 @@ function hotRun(sx,sy){const x=(sx-ox)/Z,y=(sy-oy)/Z,A=fMode.a;let best=-1,bd=1e
  HEDGE=best;return best<0?-1:RUN[best]}
 const runState=(A,R)=>{let n=0;for(const i of R.edges)if(A.fl.has(i))n++;return{n,m:R.edges.length}};
 const runFoe=(A,R)=>R.g1==A.g?R.g2:R.g1;
+/* shift+click: every stretch of border with that nation, however many pieces it is cut into by other nations' borders and junctions */
+const foeRuns=id=>{const A=fMode.a,foe=runFoe(A,RUNS[id]);return fMode.runs.filter(i=>runFoe(A,RUNS[i])==foe)};
+const hotIds=()=>fHot<0?[]:foeRuns(fHot);
+function foeToggle(id,erase){const A=fMode.a,ids=foeRuns(id),foe=M.groups[runFoe(A,RUNS[id])].n;let n=0,m=0,km=0;
+ for(const r of ids){const st=runState(A,RUNS[r]);n+=st.n;m+=st.m;km+=RUNS[r].km}
+ if(erase||n==m){for(const r of ids)for(const i of RUNS[r].edges)A.fl.delete(i);toast('Front line removed from the whole border with '+foe)}
+ else{for(const r of ids)for(const i of RUNS[r].edges){A.fl.add(i);for(const o of ARMIES)if(o!==A&&o.g==A.g)o.fl.delete(i)}toast(A.name+' holds the whole border with '+foe+' · '+Math.round(km).toLocaleString()+' km'+(ids.length>1?' in '+ids.length+' stretches':''))}
+ for(const o of ARMIES)o.path=null;fAfter()}
 function runToggle(id,erase){const A=fMode.a,R=RUNS[id],st=runState(A,R),foe=M.groups[runFoe(A,R)].n;
  if(erase||st.n==st.m){for(const i of R.edges)A.fl.delete(i);toast('Front line removed from the border with '+foe)}
  else{for(const i of R.edges){A.fl.add(i);for(const o of ARMIES)if(o!==A&&o.g==A.g)o.fl.delete(i)}toast(A.name+' holds the border with '+foe+' · '+Math.round(R.km).toLocaleString()+' km')}
@@ -1589,7 +1597,8 @@ function runToggle(id,erase){const A=fMode.a,R=RUNS[id],st=runState(A,R),foe=M.g
 function fTip(e){const t=$('tip');if(!fMode||fHot<0||(fPaint&&fPaint.moved)){t.style.display='none';return}
  const A=fMode.a,R=RUNS[fHot],st=runState(A,R),pc=Math.round(100*st.n/st.m);
  t.style.display='block';t.style.left=(e.clientX+16)+'px';t.style.top=(e.clientY+16)+'px';
- t.textContent='Border with '+M.groups[runFoe(A,R)].n+' · '+Math.round(R.km).toLocaleString()+' km · '+(st.n==st.m?'click to remove':pc?pc+'% painted · click to paint the rest':'click to paint all of it')}
+ const fr=foeRuns(fHot),tk=fr.reduce((s,i)=>s+RUNS[i].km,0),fp=fr.reduce((s,i)=>{const q=runState(A,RUNS[i]);return[s[0]+q.n,s[1]+q.m]},[0,0]),nm_=M.groups[runFoe(A,R)].n,pc2=Math.round(100*fp[0]/fp[1]);
+ t.textContent='Border with '+nm_+' · '+Math.round(tk).toLocaleString()+' km'+(fr.length>1?' · '+fr.length+' stretches':'')+' · '+(fp[0]==fp[1]?'click to remove it all':pc2?pc2+'% painted · click to paint the rest':'click to paint all of it')}
 /* Finishing a front line sends the army to it: the divisions are spread evenly along the painted line, each takes the nearest free
    spot on your side of the border and pathfinds there. */
 /* ----- keeping the front manned -----
@@ -1636,10 +1645,10 @@ function drawFronts(){if(!ARMIES.length&&!fMode)return;const c=ctx;
  c.setTransform(dpr*Z,0,0,dpr*Z,dpr*ox,dpr*oy);c.lineCap='round';c.lineJoin='round';
  /* every border you may hold a front on is lit up */
  if(fMode){const a=fMode.acc;c.lineWidth=12/Z;c.strokeStyle='rgba(255,240,190,.16)';c.stroke(a);c.lineWidth=6/Z;c.strokeStyle='rgba(6,8,12,.85)';c.stroke(a);c.lineWidth=3/Z;c.strokeStyle='#ffeeb0';c.stroke(a);
-  if(fHot>=0&&!(fPaint&&fPaint.moved)){c.lineWidth=12/Z;c.strokeStyle='rgba(255,255,255,.34)';c.stroke(runPath(RUNS[fHot]))}}
+  if(fHot>=0&&!(fPaint&&fPaint.moved)){c.lineWidth=12/Z;c.strokeStyle='rgba(255,255,255,.34)';for(const r of hotIds())c.stroke(runPath(RUNS[r]))}}
  for(const A of ARMIES){if(!A.fl.size||!BE)continue;if(!A.path)A.path=frontPath(A);const on=(fMode&&fMode.a===A)||selU.some(u=>u.army==A.id);
   c.lineWidth=(on?7.5:5.5)/Z;c.strokeStyle='rgba(6,8,12,.9)';c.stroke(A.path);c.lineWidth=(on?4.2:3)/Z;c.strokeStyle=A.col;c.stroke(A.path)}
- if(fMode&&fHot>=0&&!(fPaint&&fPaint.moved)){c.lineWidth=1.8/Z;c.strokeStyle=fPaint&&fPaint.erase?'#ff9a90':'#ffffff';c.stroke(runPath(RUNS[fHot]))}
+ if(fMode&&fHot>=0&&!(fPaint&&fPaint.moved)){c.lineWidth=1.8/Z;c.strokeStyle=fPaint&&fPaint.erase?'#ff9a90':'#ffffff';for(const r of hotIds())c.stroke(runPath(RUNS[r]))}
  if(fMode&&fPaint&&fPaint.moved&&fPaint.r0>=0&&fPaint.e1>=0&&BE){const ed=segEdgesOf(RUNS[fPaint.r0],fPaint.e0,fPaint.e1);c.lineWidth=8/Z;c.strokeStyle=fPaint.erase?'rgba(255,120,110,.9)':'rgba(255,255,255,.92)';c.beginPath();for(const i of ed){const e=BE[i];c.moveTo(e.x1,e.y1);c.lineTo(e.x2,e.y2)}c.stroke()}
  c.setTransform(dpr,0,0,dpr,0,0);
  /* name plates on the longer borders, on the neighbour's side */
@@ -1998,7 +2007,7 @@ const OIC={
 const OBTN=[['nav','Naval','Naval invasion: pick a port to launch from, then the enemy coast to land on',''],['navh','Harbour','Naval invasion with a floating harbour (needs one in the stockpile)',''],['par','Paradrop','Paradrop: pick an airfield, then a drop point in range',''],
  ['front','Front','Front line: paint it along a border','Z'],['off','Offensive','Offensive line: draw a line through the enemy tiles to take','X'],['spear','Spearhead','Spearhead: a narrow path to one objective','⇧X'],['fall','Fallback','Fallback line: a defensive line in your own territory','C'],['garr','Defense','Area defense: guard cities, ports and coast of whole provinces','V']];
 const ostat=(A,o)=>o.k=='front'?(()=>{const m=frontManned(A);return m.n&&m.on<m.n?'manning · '+m.on+'/'+m.n+' on post':'holding the border'})():o.k=='off'?['planned','advancing','taken'][o.st]:o.k=='spear'?['planned','advancing','reached'][o.st]:o.k=='fall'?'holding':o.k=='garr'?o.provs.size+' province'+(o.provs.size==1?'':'s')+(o.need?' · '+o.need+' sites':''):o.k=='nav'?['planned','preparing · '+Math.ceil((o.prep||0)*TICK_H/24)+' d','at sea','landed'][o.st]:['planned','flying','landed'][o.st];
-const ohint=()=>{const m=om;if(fMode)return'Click a lit border to paint all of it · drag to paint part · Alt-drag trims it · Done (Z) sends the army to the line';if(!m)return delMode?'Click an order on the map to delete it · right-click the Delete button deletes them all':asgOn()?'Click an order on the map to assign the selected divisions to it · right-click an order selects its divisions':editOn()?'Drag a corner of a line to move it · Alt-drag along the front line trims it':'Pick an order, then draw it on the map';
+const ohint=()=>{const m=om;if(fMode)return'Click a lit border to paint the whole border with that nation (Shift+click does the same) · drag to paint part · Alt-drag trims it · Done (Z) sends the army to the line';if(!m)return delMode?'Click an order on the map to delete it · right-click the Delete button deletes them all':asgOn()?'Click an order on the map to assign the selected divisions to it · right-click an order selects its divisions':editOn()?'Drag a corner of a line to move it · Alt-drag along the front line trims it':'Pick an order, then draw it on the map';
  return m.k=='off'?'Drag a line through the enemy tiles you want to take · arrows from your front line are drawn for you':m.k=='spear'?'Drag a narrow path, tile after tile, through the enemy beyond your front line':m.k=='fall'?'Drag a line through territory you control · the divisions deploy behind it and hold':
   m.k=='garr'?'Click provinces to guard (drag to paint) · tick what the divisions should hold':m.k=='nav'?(m.base==null?'Click a port (turquoise stripes) to launch from':'Right-click the enemy coast tile to invade · up to '+NAVCAP+' divisions, '+NAVPLANS+' plan at a time'):(m.base==null?'Click an airfield (star) to fly from':'Right-click a drop point inside the range ('+PARARANGE+' km)')};
 function renderGroupBar(G){const el=$('obar');if(fMode&&fMode.a!==G){endFront(true);return}if(om){endOrder(true);return}
