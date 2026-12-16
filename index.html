@@ -167,6 +167,14 @@ h1{font:700 var(--h1fs)/1 var(--f-head);letter-spacing:.1em}
 #hudr.nopl .clk,#hudr.nopl #gspd{display:none}
 #tools{position:absolute;right:10px;bottom:10px;display:flex;flex-direction:column;gap:5px;align-items:flex-end;padding:7px;background:var(--panel);border:1px solid var(--line);border-radius:10px}
 #tools .row{display:flex;gap:4px}
+#mapb{min-width:176px;text-align:left}#mapb:after{content:" \25B4";float:right;margin-left:10px}
+#mapm{position:absolute;right:7px;bottom:calc(100% + 6px);display:flex;flex-direction:column;gap:2px;padding:6px;background:var(--panel);border:1px solid var(--line);border-radius:10px;z-index:7;min-width:236px;box-shadow:0 8px 24px rgba(0,0,0,.45)}
+#mapm.hide{display:none}
+#mapm .b{display:flex;align-items:center;gap:9px;text-align:left;padding:6px 9px}
+#mapm .b i{flex:none;width:14px;height:14px;border-radius:3px;border:1px solid rgba(255,255,255,.3)}
+#mapm .b span{flex:1}#mapm .b small{font-size:10.5px;opacity:.65;white-space:nowrap}
+#legend .dfr{margin-top:6px}#legend b.dft{display:block;margin-bottom:3px;font-size:12px}
+#legend button.b{padding:4px 8px;font-size:11px}
 #tools .b{padding:6px 9px;font-size:12px}
 #stats{display:none}
 /* Barracks window (prototype): recruit and deploy, modelled on the HOI4 deployment screen */
@@ -285,7 +293,7 @@ body.ab #toast{bottom:150px}body.fm #toast{bottom:246px}
 .ac.ig{border-bottom:3px solid var(--gc)}
 .ar{position:absolute;top:-1px;left:-1px;width:17px;height:17px;border-radius:5px 0 5px 0;border:0;background:rgba(0,0,0,.7);color:#8f9bad;font-size:10px;line-height:1;cursor:pointer;padding:0;opacity:0;z-index:2}
 .ac:hover .ar,.ar.on{opacity:1}.ar.on{background:#2e5a8a;color:#fff}.ar:hover{background:#3b6ea6;color:#fff}
-.ag{flex:none;width:66px;min-height:96px;border-radius:6px;border:1px dashed #d9b24a;background:#1f1d14;color:#d9b24a;font:500 11px/1.25 var(--f-head);letter-spacing:.08em;text-transform:uppercase;cursor:pointer;padding:4px}.ag:hover{background:#2b2819}
+.agb{flex:none;width:66px;min-height:96px;border-radius:6px;border:1px dashed #d9b24a;background:#1f1d14;color:#d9b24a;font:500 11px/1.25 var(--f-head);letter-spacing:.08em;text-transform:uppercase;cursor:pointer;padding:4px}.agb:hover{background:#2b2819}
 .ap{flex:none;width:66px;min-height:96px;border-radius:6px;border:1px dashed #5d6b80;background:#161c26;color:#c9d1dc;font:300 36px/1 var(--f-head);cursor:pointer}
 .ap:hover{background:#1f2835;border-color:var(--gold);color:var(--gold)}
 #gmenu{position:fixed;z-index:9;width:340px;max-height:min(470px,calc(100vh - 170px));display:flex;flex-direction:column;background:rgba(17,22,30,.98);border:1px solid #4a5568;border-radius:10px;box-shadow:0 14px 40px rgba(0,0,0,.6);padding:10px}
@@ -475,7 +483,16 @@ body.ab #toast{bottom:150px}body.fm #toast{bottom:246px}
   <div class="rdl" id="rdtl"></div>
  </div>
  <div id="tools">
-  <div class="row"><button class="b on" data-m="0">Political</button><button class="b" data-m="1">Terrain</button><button class="b" data-m="2">Provinces</button><button class="b" data-m="3">Tiles</button><button class="b" data-m="4">Factions</button></div>
+  <div class="row"><button class="b" id="mapb" aria-haspopup="true" aria-expanded="false" title="Change map mode">Map: Political</button></div>
+  <div id="mapm" class="hide" role="menu" aria-label="Map modes">
+   <button class="b on" role="menuitem" data-m="0"><i style="background:#c9a24a"></i><span>Political</span><small>Nations</small></button>
+   <button class="b" role="menuitem" data-m="1"><i style="background:#6f8f55"></i><span>Terrain</span><small>Land type</small></button>
+   <button class="b" role="menuitem" data-m="2"><i style="background:#8a6fb3"></i><span>Provinces</span><small>Province map</small></button>
+   <button class="b" role="menuitem" data-m="3"><i style="background:#5a9fb0"></i><span>Tiles</span><small>Tile map</small></button>
+   <button class="b" role="menuitem" data-m="4"><i style="background:#d36a4a"></i><span>Factions</span><small>Alliances</small></button>
+   <button class="b" role="menuitem" data-m="5"><i style="background:linear-gradient(90deg,#3b78d8 0 33%,#4cc04f 33% 66%,#d63a34 66%)"></i><span>Diplomacy</span><small>Right-click a nation</small></button>
+   <button class="b" role="menuitem" data-m="6"><i style="background:linear-gradient(90deg,#4f8fd6 0 33%,#a8693f 33% 66%,#cc3b34 66%)"></i><span>Ideology</span><small>Ruling party</small></button>
+  </div>
   <div class="row"><button class="b on" id="lab">Labels</button><button class="b on" id="riv">Rivers</button><button class="b" id="leg">Legend</button><button class="b" id="zo" title="Zoom out" aria-label="Zoom out">−</button><button class="b" id="zi" title="Zoom in" aria-label="Zoom in">+</button><button class="b" id="zf">Fit</button></div>
   <span id="stats"></span>
  </div>
@@ -1098,7 +1115,7 @@ function confirmPick(){if(!pickMode||candG<0||tw)return;player=candG;pickMode=fa
 function begin(){if(!ready||state!='menu')return;homeShow(false);if(scnI!=pickI)setScenario(pickI);resetGame();resetArmies();buildUnits();player=menuG;pickMode=player<0;candG=-1;
  state='game';$('menu').classList.add('hide');$('hud').classList.remove('hide');updateMe();updatePickBar();
  tween(player>=0?()=>capCam(player):fitCam,2200,()=>{clampView()})}
-function toMenu(){if(state!='game')return;state='menu';closeDW();gpaused=true;resetArmies();UNITS=[];hoverU=null;player=-1;pickMode=false;candG=-1;menuG=-1;menuHG=-1;selP=-1;selT=-1;selU=[];info();$('tip').style.display='none';$('legend').style.display='none';$('leg').classList.remove('on');
+function toMenu(){if(state!='game')return;state='menu';DFOC=-1;if(mi>=4)setMap(0);closeDW();gpaused=true;resetArmies();UNITS=[];hoverU=null;player=-1;pickMode=false;candG=-1;menuG=-1;menuHG=-1;selP=-1;selT=-1;selU=[];info();$('tip').style.display='none';$('legend').style.display='none';$('leg').classList.remove('on');
  updateMe();updatePickBar();syncFlags();updateWho();$('menu').classList.remove('hide');$('hud').classList.add('hide');tween(menuCam,1600,null)}
 /* ---------- interaction ---------- */
 function pick(sx,sy){const X=(sx-ox)/Z,Y=(sy-oy)/Z;ctx.setTransform(dpr*Z,0,0,dpr*Z,dpr*ox,dpr*oy);
@@ -1116,7 +1133,7 @@ function boxSelect(b){const X0=(Math.min(b.x,b.x1)-ox)/Z,X1=(Math.max(b.x,b.x1)-
  selP=-1;selT=-1;selU=unitsInBox(b);info();
  toast(selU.length?selU.length+(selU.length==1?' unit':' units')+' selected':'No units of yours in the box')}
 const endPan=()=>{pan=null;cv.classList.remove('drag')},endBox=()=>{sb=null;cv.classList.remove('box')};
-cv.addEventListener('mousedown',e=>{if(e.button===1)e.preventDefault()});cv.addEventListener('auxclick',e=>{if(e.button===1)e.preventDefault()});cv.addEventListener('contextmenu',e=>{e.preventDefault();if(cMode&&state=='game'){endCMode();return}if(state!='game'||tw||pickMode||fMode||om||od||omCtxHot()||!selU.some(u=>u.g==player))return;if(asgOn()){const A=selArmy(),id=A?hitOrder(e.clientX,e.clientY,A):0;if(id){selectOrderUnits(A,ordOf(A,id));return}}const h=pick(e.clientX,e.clientY);if(h<0){toast('Divisions cannot move there');return}orderMove(h)});
+cv.addEventListener('mousedown',e=>{if(e.button===1)e.preventDefault()});cv.addEventListener('auxclick',e=>{if(e.button===1)e.preventDefault()});cv.addEventListener('contextmenu',e=>{e.preventDefault();if(cMode&&state=='game'){endCMode();return}if(state!='game'||tw||pickMode||fMode||om||od||omCtxHot())return;if(e.altKey||!selU.some(u=>u.g==player)){diploAt(e.clientX,e.clientY);return}if(asgOn()){const A=selArmy(),id=A?hitOrder(e.clientX,e.clientY,A):0;if(id){selectOrderUnits(A,ordOf(A,id));return}}const h=pick(e.clientX,e.clientY);if(h<0){toast('Divisions cannot move there');return}orderMove(h)});
 cv.addEventListener('pointerdown',e=>{if(state!='game'||tw)return;
  if(cMode&&e.button===0&&e.pointerType!='touch'){e.preventDefault();cClick(e.clientX,e.clientY,e.shiftKey);return}
  if(!fMode&&om&&(e.button===0||e.button===2)){e.preventDefault();omDown(e);return}
@@ -1140,7 +1157,29 @@ cv.addEventListener('pointerup',e=>{
 cv.addEventListener('pointercancel',()=>{fPaint=null;od=null;if(om)om.s=null;endPan();endBox();dirty=true});
 cv.addEventListener('pointerleave',()=>{if(cMode){cHot=-1;dirty=true}if(fMode){fCur=null;fHot=-1;dirty=true}$('tip').style.display='none';if(hover>=0){hover=-1;dirty=true}});
 cv.addEventListener('wheel',e=>{e.preventDefault();if(state!='game'||tw)return;const dm=e.deltaMode==1?33:e.deltaMode==2?400:1;zoomBy(e.clientX,e.clientY,-clamp(e.deltaY*dm,-400,400)*(e.ctrlKey?.01:.0016))},{passive:false});
-document.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>{mi=+b.dataset.m;document.querySelectorAll('[data-m]').forEach(x=>x.classList.toggle('on',x==b));layers={};dirty=true;if(mi==4&&state=='game')facFill();setLegend();if(mi==4&&state=='game'){$('legend').style.display='block';$('leg').classList.add('on')}});
+/* ---- map modes: 0 political 1 terrain 2 provinces 3 tiles 4 factions 5 diplomacy (HOI4 colours, seen from DFOC) 6 ideology ---- */
+const MAPN=['Political','Terrain','Provinces','Tiles','Factions','Diplomacy','Ideology'];
+let DFOC=-1;const dFoc=()=>DFOC>=0&&ALIVES.has(DFOC)?DFOC:player;
+const DC={self:'#4cc04f',ally:'#3b78d8',subj:'#74aee8',war:'#d63a34',goal:'#ff7a00',guar:'#2fb7b0',good:'#1d6b34',bad:'#ecbb78',neut:'#8c9096',dead:'#3a3d44'};
+const DCL=[['self','Focus nation'],['ally','Allies (same faction)'],['subj','Overlord / subjects'],['war','At war'],['goal','War goal'],['guar','Guarantee'],['good','Good relations (+20 or more)'],['bad','Bad relations (-20 or less)'],['neut','Neutral']];
+function dipCat(f,g){const s=S();if(!ALIVES.has(g))return'dead';if(g==f)return'self';if(atWar(f,g))return'war';if(sameFac(f,g))return'ally';if(overlord(g)==f||overlord(f)==g)return'subj';
+ if(s.goal[dk(f,g)])return'goal';if(s.guar.has(dk(f,g))||s.guar.has(dk(g,f)))return'guar';const o=opinion(g,f);return o>=20?'good':o<=-20?'bad':'neut'}
+function dipFill(){if(player<0)return;const f=dFoc(),cache={};for(const p of P){const c=cache[p.g]||(cache[p.g]=RGB(DC[dipCat(f,p.g)]));p.f[5]=tileCol(c,p.t,p.i)}layers={};if(ready)prebake();dirty=true}
+function ideoFill(){const cache={};for(const p of P){const c=cache[p.g]||(cache[p.g]=RGB(IDEO(ideoOf(p.g)).c));p.f[6]=tileCol(c,p.t,p.i)}layers={};if(ready)prebake();dirty=true}
+function modeFill(){if(state!='game')return;if(mi==4)facFill();else if(mi==5)dipFill();else if(mi==6)ideoFill()}
+function setMap(m){if(m>=4&&state!='game')m=0;mi=m;document.querySelectorAll('#mapm [data-m]').forEach(x=>x.classList.toggle('on',+x.dataset.m==m));
+ $('mapb').textContent='Map: '+MAPN[m];layers={};dirty=true;modeFill();setLegend();
+ if(m>=4){$('legend').style.display='block';$('leg').classList.add('on')}}
+function mapMenu(on){const m=$('mapm');m.classList.toggle('hide',!on);$('mapb').setAttribute('aria-expanded',on)}
+$('mapb').onclick=e=>{e.stopPropagation();mapMenu($('mapm').classList.contains('hide'))};
+document.querySelectorAll('#mapm [data-m]').forEach(b=>b.onclick=e=>{e.stopPropagation();setMap(+b.dataset.m);mapMenu(false)});
+document.addEventListener('click',e=>{if(!e.target.closest('#mapm'))mapMenu(false)});
+document.addEventListener('keydown',e=>{if(e.key=='Escape'&&!$('mapm').classList.contains('hide'))mapMenu(false)});
+/* right-click a nation (nothing of yours selected, or hold Alt) = its diplomacy map and its diplomacy window; right-click the sea = back to your nation */
+function showDipMap(g){DFOC=g==player?-1:g;setMap(5);const t=dFoc();if(t!=player){DW.sel.dip=t;DW.tab.dip='nat';if(DW.kind=='dip')refreshDW(true)}else if(DW.kind=='dip')refreshDW(true);toast('Diplomacy map · '+nm(t))}
+function diploAt(x,y){const h=pick(x,y);if(h<0){if(mi==5&&DFOC>=0)showDipMap(-1);return}const g=P[h].g;if(ALIVES.has(g))showDipMap(g)}
+$('legend').addEventListener('click',e=>{if(e.target.closest('#dfreset'))showDipMap(-1);else if(e.target.closest('#dfwin'))openDW('dip',true)});
+setInterval(()=>{if(state!='game'||mi!=5||player<0)return;const f=dFoc(),sig=ALIVE.map(g=>dipCat(f,g)[0]+dipCat(f,g)[1]).join('')+f;if(sig!==dipFill.sig){dipFill.sig=sig;dipFill();setLegend()}},1500);
 $('lab').onclick=()=>{showLab=!showLab;$('lab').classList.toggle('on',showLab);dirty=true};
 $('riv').onclick=()=>{showRiv=!showRiv;$('riv').classList.toggle('on',showRiv);dirty=true};
 $('leg').onclick=()=>{const l=$('legend'),on=l.style.display!='block';l.style.display=on?'block':'none';$('leg').classList.toggle('on',on)};
@@ -1467,7 +1506,7 @@ function renderArmyBar(){const el=$('abar'),ok=state=='game'&&player>=0&&!pickMo
  const gcard=G=>{const ms=grpArmies(G),n=ms.reduce((s,a)=>s+armyUnits(a).length,0);
   return'<div class="gc'+(selG===G?' on':'')+'" data-g="'+G.id+'" style="--c:'+G.col+'" title="'+oesc(G.name+' · '+(G.gen.none?'no field marshal':'Field Marshal '+G.gen.n)+' · select it, then click the portrait to appoint a field marshal; with it selected, Z draws one front for all its armies')+'"><button class="gx" aria-label="Dissolve army group" title="Dissolve the army group (the armies stay)">×</button><div class="pt">'+portrait(G.gen,G.g)+'</div><b>'+G.gen.sh+'</b><i>'+ms.length+' arm · '+n+' div</i><em>'+oesc(G.name)+'</em></div>'};
  let h='';for(const G of GRPS.filter(x=>x.g==player))h+=gcard(G)+grpArmies(G).map(card).join('');h+=mine.filter(a=>!grpOf(a)).map(card).join('');
- if(grp)h+='<button class="ag" title="'+(grp.G?'Add the selected armies to the '+oesc(grp.G.name):'Make the selected armies an army group under a field marshal')+'">'+(grp.G?'Add to<br>group':'Army<br>group')+'</button>';
+ if(grp)h+='<button class="agb" title="'+(grp.G?'Add the selected armies to the '+oesc(grp.G.name):'Make the selected armies an army group under a field marshal')+'">'+(grp.G?'Add to<br>group':'Army<br>group')+'</button>';
  if(plus)h+='<button class="ap" aria-label="Create army" title="Create an army from the selected divisions (no general; click its portrait afterwards to appoint one). Selected with a whole army, they join it">+</button>';
  el.innerHTML=h;el.classList.remove('hide');document.body.classList.add('ab');renderOrders()}
 function closeGenMenu(){$('gmenu').classList.add('hide')}
@@ -1614,14 +1653,14 @@ function drawFronts(){if(!ARMIES.length&&!fMode)return;const c=ctx;
  if(fMode&&fCur){c.beginPath();c.arc(fCur.x,fCur.y,7,0,6.2832);c.lineWidth=1.6;c.strokeStyle=fPaint&&fPaint.erase?'rgba(255,120,110,.95)':'rgba(255,255,255,.9)';c.stroke()}}
 function resetArmies(){om=null;od=null;asgTog=editTog=delMode=false;OID=0;$('obar').classList.add('hide');$('toast').style.bottom='';ARMIES=[];AID=0;ANUM={};GRPS=[];GID=0;DEPA={};GMO=null;fMode=null;fPaint=null;fCur=null;fHot=-1;BE=null;BKEY=-1;RUNS=[];cv.style.cursor='';closeGenMenu();$('fmode').classList.add('hide');document.body.classList.remove('fm');renderArmyBar()}
 $('abar').addEventListener('click',e=>{
- if(e.target.closest('.ag')){groupAct();return}
+ if(e.target.closest('.agb')){groupAct();return}
  const gx=e.target.closest('.gx');if(gx){const G=GRPS.find(x=>x.id==+gx.closest('.gc').dataset.g);if(G)ungroup(G);return}
  const gcd=e.target.closest('.gc');if(gcd){const G=GRPS.find(x=>x.id==+gcd.dataset.g);if(G){if(e.target.closest('.pt')&&gcd.classList.contains('on')){openGenMenu(G,gcd);return}selU=grpUnits(G);selP=-1;selT=-1;info();dirty=true}return}
  const rb=e.target.closest('.ar');if(rb){const A=ARMIES.find(a=>a.id==+rb.closest('.ac').dataset.a);if(A){if(depArmy(A.g)===A){DEPA[A.g]=-1;toast('New divisions no longer join an army automatically')}else{DEPA[A.g]=A.id;toast('New divisions join the '+A.name+(A.fl.size?' and march to its front line':''))}renderArmyBar()}return}
  const x=e.target.closest('.ax');if(x){const id=+x.closest('.ac').dataset.a;FRQ=true;for(const u of UNITS)if(u.army==id){u.army=0;u.ord=0}pruneArmies();renderArmyBar();info0();dirty=true;return}
  const c=e.target.closest('.ac');if(c){const id=+c.dataset.a;if(e.target.closest('.pt')&&c.classList.contains('on')){const A=ARMIES.find(a=>a.id==id);if(A){openGenMenu(A,c);return}}selU=UNITS.filter(u=>u.army==id);selP=-1;selT=-1;info();dirty=true;return}
  if(e.target.closest('.ap'))createArmy()});
-$('abar').addEventListener('contextmenu',e=>{e.preventDefault();if(e.target.closest('.ap')){createArmy();return}if(e.target.closest('.ag')){groupAct();return}const gcd=e.target.closest('.gc');if(gcd){const G=GRPS.find(x=>x.id==+gcd.dataset.g);if(G)openGenMenu(G,gcd);return}const c=e.target.closest('.ac');if(c){const A=ARMIES.find(a=>a.id==+c.dataset.a);if(A)openGenMenu(A,c)}});
+$('abar').addEventListener('contextmenu',e=>{e.preventDefault();if(e.target.closest('.ap')){createArmy();return}if(e.target.closest('.agb')){groupAct();return}const gcd=e.target.closest('.gc');if(gcd){const G=GRPS.find(x=>x.id==+gcd.dataset.g);if(G)openGenMenu(G,gcd);return}const c=e.target.closest('.ac');if(c){const A=ARMIES.find(a=>a.id==+c.dataset.a);if(A)openGenMenu(A,c)}});
 $('obar').addEventListener('click',e=>{const t=e.target.closest('.og .pt');if(t){const A=selArmy()||selGroup();if(A)openGenMenu(A,t)}});
 $('abar').addEventListener('dblclick',e=>{if(e.target.closest('.ac')&&selU[0])locate(selU[0].p,selU[0].id)});
 $('gmenu').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.disabled)return;const A=GMO&&(GMO.isG?GRPS.includes(GMO):ARMIES.includes(GMO))?GMO:null;if(A){if(b.dataset.act=='none')setGeneral(A,NOGEN);else if(b.dataset.i!=null)setGeneral(A,genList(player)[+b.dataset.i])}closeGenMenu()});
@@ -2319,7 +2358,7 @@ function checkUnits(){if(player<0)return;const al=allow(player);let moved=0,stop
    if(best>=0){u.mv=null;u.t=best;u.ax=u.px=P[best].cx;u.ay=u.py=P[best].cy;u.p=P[best].r;u.fin=GT;FIN=GT;moved++}}
   else if(u.mv){const m=u.mv;if(!al[P[m.to].g]||m.path.some(t=>!al[P[t].g])){u.t=m.from;u.mv=null;u.ax=u.px=P[u.t].cx;u.ay=u.py=P[u.t].cy;u.p=P[u.t].r;u.fin=GT;FIN=GT;stopped++}}}
  if(moved||stopped){MOVING=UNITS.filter(u=>u.mv).length;UVER++;dirty=true;info0();toast((moved?moved+' division'+(moved>1?'s':'')+' withdrawn from foreign soil':'')+(moved&&stopped?' · ':'')+(stopped?stopped+' order'+(stopped>1?'s':'')+' cancelled (no access)':''))}}
-function afterDiplo(){const s=S();s.ver++;checkUnits();if(mi==4)facFill();setLegend();if(player>=0)renderRes();refreshDW(true)}
+function afterDiplo(){const s=S();s.ver++;checkUnits();modeFill();setLegend();if(player>=0)renderRes();refreshDW(true)}
 
 /* ===== 7. your economy: construction, production, research =====
    Only YOUR nation is simulated in detail (E()). Everyone else keeps the placeholder numbers from econ(). */
@@ -2497,7 +2536,7 @@ function dipDetail(t){const s=S(),pl=player,g=M.groups[t],ind=indOf(t),pop=natPo
  return'<div class="dh"><div class="dbn">'+bannerSVG(g.k,g.c)+'</div><div><h3>'+esc(g.n)+'</h3><p>'+(rankOf(t)||'')+' · '+IDEO(ideoOf(t)).n+(F?' · <span style="color:'+F.col+'">'+esc(F.n)+'</span>'+(F.leader==t?' (leader)':''):' · Unaligned')+(ov!=null?' · '+(s.subjT[t]||'puppet').replace(/_/g,' ')+' of '+nm(ov):'')+'</p>'+(fx.length?'<p>'+fx.join(' · ')+'</p>':'')+'</div></div>'
  +'<div class="sg">'+stat('Population',fmtPopS(pop[0]))+stat('Provinces',pop[1])+stat('Factories',ind.civ+' civ · '+ind.mil+' mil')+stat('Victory points',vpHeld[t]||0)+stat('Their opinion',fmtOp(op))+stat('Your opinion',fmtOp(my))+stat('Border',NB[pl].has(t)?'Shared':'None')+stat('Access',(s.access.has(dk(pl,t))?'you may enter':'—')+(s.access.has(dk(t,pl))?' · they may enter':''))+'</div>'
  +'<div class="pty">'+IDEOS.map(x=>'<i title="'+x.n+' '+pa[x.id]+'%" style="width:'+pa[x.id]+'%;background:'+x.c+'"></i>').join('')+'</div><p class="mt" style="margin:3px 0 10px">'+IDEOS.map(x=>x.n+' '+pa[x.id]+'%').join(' · ')+'</p>'
- +'<h5 class="sh">Diplomatic actions</h5><div class="ag">'+actGrid(t)+'</div>'
+ +'<h5 class="sh">Diplomatic actions <button class="b" data-act="dmap" data-g="'+t+'" title="Show this nation on the diplomacy map">Diplomacy map</button></h5><div class="ag">'+actGrid(t)+'</div>'
  +'<div class="rl"><div><h5 class="sh">Relations</h5><p>At war with: '+lst(enemies(t))+'</p><p>Guarantees: '+lst(ALIVE.filter(o=>s.guar.has(dk(t,o))))+'</p><p>Guaranteed by: '+lst(ALIVE.filter(o=>s.guar.has(dk(o,t))))+'</p><p>Non-aggression pacts: '+lst(ALIVE.filter(o=>s.nap.has(pk(t,o))))+'</p></div>'
  +'<div><h5 class="sh">Their opinion of you ('+fmtOp(op)+')</h5><table class="eq"><tbody>'+(parts.length?parts.map(([l,v])=>'<tr><td>'+esc(l)+'</td><td class="'+(v>0?'ok':'no')+'">'+fmtOp(v)+'</td></tr>').join(''):'<tr><td>No modifiers</td><td>0</td></tr>')+'</tbody></table></div></div>'}
 function rDip(e){const s=S(),pl=player,tab=DW.tab.dip||'nat';
@@ -2638,6 +2677,7 @@ $('dw').addEventListener('click',ev=>{const b=ev.target.closest('[data-act]');if
   case'peace':{const w=s.wars.find(x=>x.id==+b.dataset.w);if(w)tryPeace(w);return}
   case'loc':locate(+b.dataset.p);return;
   case'fsel':DW.sel.fac=+b.dataset.f;break;
+  case'dmap':DFOC=+b.dataset.g;DW.sel.dip=DFOC;setMap(5);closeDW();return;
   case'fmap':document.querySelector('[data-m="4"]').click();break;
   case'fcreate':{const FC=SYS.diplomacy.faction;if(s.facOf[player]>=0||s.subj[player]!=null)break;if((s.cool['leave|'+player]||0)>dayNow()){toast('You left a faction recently');break}if(e.pp<FC.createPP){toast('Needs '+FC.createPP+' political power');break}
    e.pp-=FC.createPP;const F=newFaction(SYS.factions.customName[ideoOf(player)].replace('{n}',nm(player)),player,null,tplFor(player));DW.sel.fac=F.id;logEv('You founded the '+F.n,true);afterDiplo();return}
@@ -2670,7 +2710,10 @@ $('dw').addEventListener('click',ev=>{const b=ev.target.closest('[data-act]');if
 /* ===== 10. faction map mode (map mode 5): every nation painted in its faction's colour ===== */
 function facColor(g){const s=S(),f=s.facOf[g];return RGB(f>=0?s.facs[f].col:SYS.factions.unaligned)}
 function facFill(){const cache={};for(const p of P){const c=cache[p.g]||(cache[p.g]=facColor(p.g));p.f[4]=tileCol(c,p.t,p.i)}layers={};if(ready)prebake();dirty=true}
-function setLegend(){const l=$('legend');if(mi==4&&state=='game'){const s=S(),F=Object.values(s.facs).sort((a,b)=>b.members.length-a.members.length),free=ALIVE.filter(g=>s.facOf[g]<0).length;
+function setLegend(){const l=$('legend');if(mi==5&&state=='game'&&player>=0){const f=dFoc(),cnt={};for(const g of ALIVE){const c=dipCat(f,g);cnt[c]=(cnt[c]||0)+1}
+ l.innerHTML='<b class="dft">Diplomacy · '+esc(nm(f))+'</b>'+DCL.filter(([k])=>cnt[k]||k=='self').map(([k,n])=>'<div><i style="background:'+DC[k]+'"></i>'+n+'<em>'+(k=='self'?'':cnt[k]||0)+'</em></div>').join('')+(f!=player?'<div class="dfr"><em>Their opinion of you '+fmtOp(opinion(f,player))+'</em></div><div class="dfr"><button class="b" id="dfwin">Diplomacy window</button> <button class="b" id="dfreset">My nation</button></div>':'<div class="dfr"><em>Right-click a nation to see its relations</em></div>');return}
+ if(mi==6&&state=='game'){const c={};for(const g of ALIVE){const i=ideoOf(g);c[i]=(c[i]||0)+1}l.innerHTML='<b class="dft">Ideology</b>'+IDEOS.map(x=>'<div><i style="background:'+x.c+'"></i>'+x.n+'<em>'+(c[x.id]||0)+'</em></div>').join('');return}
+ if(mi==4&&state=='game'){const s=S(),F=Object.values(s.facs).sort((a,b)=>b.members.length-a.members.length),free=ALIVE.filter(g=>s.facOf[g]<0).length;
  l.innerHTML=F.map(f=>'<div><i style="background:'+f.col+'"></i>'+esc(f.n)+'<em>'+esc(nm(f.leader))+' · '+f.members.length+'</em></div>').join('')+'<div><i style="background:'+SYS.factions.unaligned+'"></i>Unaligned<em>'+free+' nations</em></div>'}else l.innerHTML=LEGPOL}
 
 initHud();
@@ -2894,6 +2937,6 @@ function mpReady(){const b=$('mpopen');b.disabled=false;$('hsp').disabled=false;
  /* typing in the room box must not trigger the title screen's shortcuts (Enter = begin, arrows = start date) */
  for(const ev of['keydown','keyup'])$('mp').addEventListener(ev,e=>{if(e.key=='Escape'&&ev=='keydown'&&!MP.on)mpShow(false);e.stopPropagation()});
  const room=new URLSearchParams(location.search).get('room');if(room&&/^[A-Za-z0-9]{5}$/.test(room)){mpPane(false);mpShow(true);$('mpcode').value=room.toUpperCase();$('mpcode').focus()}}
-window.__invicta={cmd:{get GRPS(){return GRPS},groupAct,groupable,selGroup,makeUnit,splitGroup,grpArmies,ungroup,setGeneral,frontAuto,segApply,segEdgesOf,joinArmy,reinforce,depArmy,get DEPA(){return DEPA},planStat,createArmy,renderArmyBar,get HEDGE(){return HEDGE}},tl:{get P(){return P},get PV(){return PV},get nbr(){return nbr},gname,atWar,friendly},ord:{sel:l=>{selU=l;selP=-1;selT=-1;info();dirty=true},assignGeneral,genList,get A(){return selArmy()},AO,ordOf,unitsFor,pickOrder,execArmy,haltArmy,mkOff,mkSpear,mkFall,tryNav,tryPara,seaRoute,coastT,portSet,airSet,garrTiles,finishGarr,renderOrders,exercise,planDay,orderTick,dropOrder,dropAll,assignTo,unassignUnits,hitOrder,get om(){return om},set om(v){om=v},get delMode(){return delMode},set delMode(v){delMode=v},get asgTog(){return asgTog},set asgTog(v){asgTog=v},get editTog(){return editTog},set editTog(v){editTog=v},hold:()=>{asgHeld=true},release:()=>{asgHeld=false},ospread,newOrder,omDown,omMove,omUp,seaGrid,NAVCAP,PARARANGE,ARMIES:()=>ARMIES},bench:n=>{const t0=performance.now();for(let i=0;i<n;i++)draw();return(performance.now()-t0)/n},get Z(){return Z},get ox(){return ox},get oy(){return oy},step:stepCam,hold:k=>held.add(k),release:k=>held.delete(k),zoomBy,get vx(){return vx},get state(){return state},get ready(){return ready},cam:(cx,cy,z)=>{setCam(cx,cy,z);clampView()},begin,toMenu,tw:()=>!!tw,pick:i=>{pickI=i},get player(){return player},get pickMode(){return pickMode},get menuG(){return menuG},get cand(){return candG},choose:g=>{menuG=g;syncFlags();updateWho()},scn:selectScn,click:clickSelect,confirm:confirmPick,get units(){return UNITS},get stacks(){return stacks().list},findPath,orderMove,get moving(){return MOVING},provTile:nm=>{const v=PV.find(x=>x.name==nm);let b=v.tiles[0],bd=1e9;for(const t of v.tiles){const d=(P[t].cx-wx(v.lx))**2+(P[t].cy-wy(v.ly))**2;if(d<bd){bd=d;b=t}}return{t:b,cx:P[b].cx,cy:P[b].cy}},get armies(){return ARMIES},lineChains,deployArmy,get RUNS(){buildBorders();return RUNS},get fHot(){return fHot},hotRun,runToggle,get fMode(){return fMode},get BE(){buildBorders();return BE},tileG:t=>P[t].g,startFront,get gt(){return GT},get gpaused(){return gpaused},get gspeed(){return gspeed},get tickH(){return TICK_H},toggleClock,setSpeed,get selU(){return selU},get selP(){return selP},uL,uPos,sys:{adv:d=>{for(let i=0;i<d*TPD;i++){GT++;gameTick()}renderClock();dirty=true},get S(){return S()},get E(){return E()},DW,openDW,closeDW,renderDW,sysDay,runAct,declareWar,whitePeace,tryPeace,opinion,opParts,allow,qAdd,conBlock,rStart,GI,dayNow,facFill,newFaction,joinFac,dropFromFac,get ALIVE(){return ALIVE},TECH,eStats,prodDemand,hotWin,techStat,blockedReason,checkUnits,calcMods,supply,get INFM(){return INFM},get INFMAX(){return INFMAX},setLaw,buySlot,joinOK,afterDiplo,qDecon,qMove,conRate,conDay,startCMode,endCMode,cClick,get cMode(){return cMode},bldOf,tbOf,tbLvl,provCoastal,usedSlots,slotsOf,airTile,cgOf}};
+window.__invicta={map:{get mi(){return mi},get DFOC(){return DFOC},setMap,dipCat,dFoc,showDipMap,diploAt,DC,S,ALIVE:()=>ALIVE,opinion,get DWk(){return DW.kind},get DWsel(){return DW.sel.dip}},cmd:{get GRPS(){return GRPS},groupAct,groupable,selGroup,makeUnit,splitGroup,grpArmies,ungroup,setGeneral,frontAuto,segApply,segEdgesOf,joinArmy,reinforce,depArmy,get DEPA(){return DEPA},planStat,createArmy,renderArmyBar,get HEDGE(){return HEDGE}},tl:{get P(){return P},get PV(){return PV},get nbr(){return nbr},gname,atWar,friendly},ord:{sel:l=>{selU=l;selP=-1;selT=-1;info();dirty=true},assignGeneral,genList,get A(){return selArmy()},AO,ordOf,unitsFor,pickOrder,execArmy,haltArmy,mkOff,mkSpear,mkFall,tryNav,tryPara,seaRoute,coastT,portSet,airSet,garrTiles,finishGarr,renderOrders,exercise,planDay,orderTick,dropOrder,dropAll,assignTo,unassignUnits,hitOrder,get om(){return om},set om(v){om=v},get delMode(){return delMode},set delMode(v){delMode=v},get asgTog(){return asgTog},set asgTog(v){asgTog=v},get editTog(){return editTog},set editTog(v){editTog=v},hold:()=>{asgHeld=true},release:()=>{asgHeld=false},ospread,newOrder,omDown,omMove,omUp,seaGrid,NAVCAP,PARARANGE,ARMIES:()=>ARMIES},bench:n=>{const t0=performance.now();for(let i=0;i<n;i++)draw();return(performance.now()-t0)/n},get Z(){return Z},get ox(){return ox},get oy(){return oy},step:stepCam,hold:k=>held.add(k),release:k=>held.delete(k),zoomBy,get vx(){return vx},get state(){return state},get ready(){return ready},cam:(cx,cy,z)=>{setCam(cx,cy,z);clampView()},begin,toMenu,tw:()=>!!tw,pick:i=>{pickI=i},get player(){return player},get pickMode(){return pickMode},get menuG(){return menuG},get cand(){return candG},choose:g=>{menuG=g;syncFlags();updateWho()},scn:selectScn,click:clickSelect,confirm:confirmPick,get units(){return UNITS},get stacks(){return stacks().list},findPath,orderMove,get moving(){return MOVING},provTile:nm=>{const v=PV.find(x=>x.name==nm);let b=v.tiles[0],bd=1e9;for(const t of v.tiles){const d=(P[t].cx-wx(v.lx))**2+(P[t].cy-wy(v.ly))**2;if(d<bd){bd=d;b=t}}return{t:b,cx:P[b].cx,cy:P[b].cy}},get armies(){return ARMIES},lineChains,deployArmy,get RUNS(){buildBorders();return RUNS},get fHot(){return fHot},hotRun,runToggle,get fMode(){return fMode},get BE(){buildBorders();return BE},tileG:t=>P[t].g,startFront,get gt(){return GT},get gpaused(){return gpaused},get gspeed(){return gspeed},get tickH(){return TICK_H},toggleClock,setSpeed,get selU(){return selU},get selP(){return selP},uL,uPos,sys:{adv:d=>{for(let i=0;i<d*TPD;i++){GT++;gameTick()}renderClock();dirty=true},get S(){return S()},get E(){return E()},DW,openDW,closeDW,renderDW,sysDay,runAct,declareWar,whitePeace,tryPeace,opinion,opParts,allow,qAdd,conBlock,rStart,GI,dayNow,facFill,newFaction,joinFac,dropFromFac,get ALIVE(){return ALIVE},TECH,eStats,prodDemand,hotWin,techStat,blockedReason,checkUnits,calcMods,supply,get INFM(){return INFM},get INFMAX(){return INFMAX},setLaw,buySlot,joinOK,afterDiplo,qDecon,qMove,conRate,conDay,startCMode,endCMode,cClick,get cMode(){return cMode},bldOf,tbOf,tbLvl,provCoastal,usedSlots,slotsOf,airTile,cgOf}};
 })();
 </script></body></html>
