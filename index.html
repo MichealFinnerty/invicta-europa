@@ -274,6 +274,18 @@ body.ab #toast{bottom:150px}body.fm #toast{bottom:246px}
 .ac.fr i::after{content:'';display:inline-block;width:6px;height:6px;margin-left:6px;background:var(--c);transform:rotate(45deg);vertical-align:1px}
 .ax{position:absolute;top:-1px;right:-1px;width:17px;height:17px;border-radius:0 5px 0 5px;border:0;background:rgba(0,0,0,.7);color:#c9d1dc;font-size:12px;line-height:1;cursor:pointer;padding:0;opacity:0}
 .ac:hover .ax{opacity:1}.ax:hover{background:#7a2e2e;color:#fff}
+.gc{position:relative;flex:none;width:76px;cursor:pointer;text-align:center;border-radius:6px;padding:3px 3px 4px;background:#221f14;border:1px solid #4d4527;border-top:3px solid var(--c)}
+.gc:hover{background:#2d2a1b}.gc.on{border-color:var(--c);box-shadow:0 0 0 1px var(--c),0 0 12px color-mix(in srgb,var(--c) 45%,transparent)}
+.gc .pt{width:100%;aspect-ratio:56/70;border-radius:3px}.gc.on .pt{cursor:pointer}.gc.on .pt:hover{outline:2px solid var(--gold);outline-offset:-2px}
+.gc b{display:block;margin-top:3px;font:500 11px/1.15 var(--f-head);letter-spacing:.05em;text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.gc i{display:block;font:400 9.5px var(--f-data);color:#a9a58f;font-style:normal;margin-top:1px;white-space:nowrap}
+.gc em{display:block;font:500 8px var(--f-head);letter-spacing:.14em;text-transform:uppercase;color:var(--c);font-style:normal;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.gx{position:absolute;top:-1px;right:-1px;width:17px;height:17px;border-radius:0 5px 0 5px;border:0;background:rgba(0,0,0,.7);color:#c9d1dc;font-size:12px;line-height:1;cursor:pointer;padding:0;opacity:0;z-index:2}
+.gc:hover .gx{opacity:1}.gx:hover{background:#7a2e2e;color:#fff}
+.ac.ig{border-bottom:3px solid var(--gc)}
+.ar{position:absolute;top:-1px;left:-1px;width:17px;height:17px;border-radius:5px 0 5px 0;border:0;background:rgba(0,0,0,.7);color:#8f9bad;font-size:10px;line-height:1;cursor:pointer;padding:0;opacity:0;z-index:2}
+.ac:hover .ar,.ar.on{opacity:1}.ar.on{background:#2e5a8a;color:#fff}.ar:hover{background:#3b6ea6;color:#fff}
+.ag{flex:none;width:66px;min-height:96px;border-radius:6px;border:1px dashed #d9b24a;background:#1f1d14;color:#d9b24a;font:500 11px/1.25 var(--f-head);letter-spacing:.08em;text-transform:uppercase;cursor:pointer;padding:4px}.ag:hover{background:#2b2819}
 .ap{flex:none;width:66px;min-height:96px;border-radius:6px;border:1px dashed #5d6b80;background:#161c26;color:#c9d1dc;font:300 36px/1 var(--f-head);cursor:pointer}
 .ap:hover{background:#1f2835;border-color:var(--gold);color:var(--gold)}
 #gmenu{position:fixed;z-index:9;width:340px;max-height:min(470px,calc(100vh - 170px));display:flex;flex-direction:column;background:rgba(17,22,30,.98);border:1px solid #4a5568;border-radius:10px;box-shadow:0 14px 40px rgba(0,0,0,.6);padding:10px}
@@ -533,7 +545,7 @@ body.ab #toast{bottom:150px}body.fm #toast{bottom:246px}
    <div class="who" id="who"></div>
    <button id="begin" disabled>Loading map…</button>
    <div class="mpmenu"><button class="b" id="homeback">‹ Main menu</button></div>
-   <p class="foot">Left click selects (drag a box to select units) · middle mouse drag pans · wheel zooms · WASD or arrows pan · right-click moves the selected divisions · Z paints a front line · Space pauses · Esc clears.</p>
+   <p class="foot">Left click selects (drag a box to select units) · middle mouse drag pans · wheel zooms · WASD or arrows pan · right-click moves the selected divisions · Z draws a front (click a border for all of it, drag along it for part) · Space pauses · Esc clears.</p>
    <p class="foot">Placeholder map and units. Geography from Natural Earth (public domain). Provinces follow 1939 administrative borders and are cut into tiles; nothing is taken from any other game.</p>
   </div>
  </div>
@@ -1109,20 +1121,20 @@ cv.addEventListener('pointerdown',e=>{if(state!='game'||tw)return;
  if(cMode&&e.button===0&&e.pointerType!='touch'){e.preventDefault();cClick(e.clientX,e.clientY,e.shiftKey);return}
  if(!fMode&&om&&(e.button===0||e.button===2)){e.preventDefault();omDown(e);return}
  if(!fMode&&omClick(e))return;
- if(fMode&&(e.button===0||e.button===2)){e.preventDefault();fPaint={erase:e.button===2,lx:e.clientX,ly:e.clientY,sx:e.clientX,sy:e.clientY,moved:false};cv.setPointerCapture(e.pointerId);return}
+ if(fMode&&(e.button===0||e.button===2)){e.preventDefault();const hr=hotRun(e.clientX,e.clientY);fPaint={erase:e.button===2,sx:e.clientX,sy:e.clientY,r0:hr,e0:HEDGE,e1:-1,moved:false};cv.setPointerCapture(e.pointerId);return}
  if(e.button===1||(e.pointerType=='touch'&&e.button===0)){e.preventDefault();pan={x:e.clientX,y:e.clientY,ox,oy,moved:false,touch:e.pointerType=='touch'};cv.setPointerCapture(e.pointerId);cv.classList.add('drag');return}
  if(e.button===0){sb={x:e.clientX,y:e.clientY,x1:e.clientX,y1:e.clientY,on:false};cv.setPointerCapture(e.pointerId)}});
 cv.addEventListener('pointermove',e=>{if(state!='game')return;const sx=e.clientX,sy=e.clientY;
  if(pan){const dx=sx-pan.x,dy=sy-pan.y;if(Math.abs(dx)+Math.abs(dy)>3)pan.moved=true;ox=pan.ox+dx;oy=pan.oy+dy;clampView();dirty=true;$('tip').style.display='none';return}
  if(cMode){const h=pick(sx,sy);if(h!=cHot){cHot=h;dirty=true}cTip(e,h);return}
  if(om||od){omMove(e);return}
- if(fMode){fCur={x:sx,y:sy};if(fPaint){if(!fPaint.moved&&Math.hypot(sx-fPaint.sx,sy-fPaint.sy)>5){fPaint.moved=true;brush(fPaint.sx,fPaint.sy,fPaint.erase)}if(fPaint.moved)fStroke(sx,sy)}fHot=fPaint&&fPaint.moved?-1:hotRun(sx,sy);fTip(e);dirty=true;return}
+ if(fMode){fCur={x:sx,y:sy};if(fPaint){if(!fPaint.moved&&Math.hypot(sx-fPaint.sx,sy-fPaint.sy)>6)fPaint.moved=true;if(fPaint.moved&&fPaint.r0>=0){const r=hotRun(sx,sy);if(r===fPaint.r0&&HEDGE>=0)fPaint.e1=HEDGE}}fHot=fPaint&&fPaint.moved?-1:hotRun(sx,sy);fTip(e);dirty=true;return}
  if(sb){sb.x1=sx;sb.y1=sy;if(!sb.on&&Math.hypot(sx-sb.x,sy-sb.y)>5){sb.on=true;cv.classList.add('box');hover=-1}if(sb.on){dirty=true;$('tip').style.display='none';return}}
  const h=pick(sx,sy);if(h!=hover){hover=h;dirty=true}const t=$('tip');const hu=pickMode?null:unitAt(sx,sy);if(hu!==hoverU){hoverU=hu;dirty=true}cv.style.cursor=hu?'pointer':'';
  if(hu){t.style.display='block';t.style.left=(e.clientX+14)+'px';t.style.top=(e.clientY+14)+'px';t.textContent=(()=>{const n=stackOf(hu).units.length;return n>1?n+' × '+divName(hu.g,hu.tpl,1).slice(ORD(1).length+1)+' · '+M.groups[hu.g].n+' · '+PV[hu.p].name:hu.n+' · '+M.groups[hu.g].n+' · strength '+hu.s+'%'})()}else if(h>=0){const p=P[h];t.style.display='block';t.style.left=(e.clientX+14)+'px';t.style.top=(e.clientY+14)+'px';t.textContent=pickMode?M.groups[p.g].n+' · '+rankOf(p.g)+' · click to choose':PV[p.r].name+(M.pop?' · pop '+fmtPopS(M.pop[p.r]):'')+' · '+TN[p.t]+' · '+M.groups[p.g].n+' · tile #'+p.i}else t.style.display='none'});
 cv.addEventListener('pointerup',e=>{
  if(od||(om&&om.s)){omUp(e);return}
- if(fPaint){const q=fPaint;fPaint=null;if(!q.moved&&fMode){const r=hotRun(e.clientX,e.clientY);if(r>=0)runToggle(r,q.erase);else toast('Paint on the lit borders: they are the ones your nation shares with its neighbours')}renderArmyBar();dirty=true;return}
+ if(fPaint){const q=fPaint;fPaint=null;if(fMode){if(q.r0<0)toast('Start on a lit border: click it for the whole stretch, or drag along it for part of it');else if(!q.moved)runToggle(q.r0,q.erase);else if(q.e1>=0&&q.e1!==q.e0)segApply(q);else toast('Drag along the border to take just a stretch of it')}renderArmyBar();dirty=true;return}
  if(pan&&(e.button===1||pan.touch)){const tap=pan.touch&&!pan.moved;endPan();if(tap&&state=='game'){if(cMode)cClick(e.clientX,e.clientY,false);else clickSelect(e.clientX,e.clientY,e.ctrlKey||e.metaKey)}return}
  if(sb&&e.button===0){const b=sb;endBox();if(state=='game'){if(b.on){if(!pickMode)boxSelect(b)}else clickSelect(e.clientX,e.clientY,e.ctrlKey||e.metaKey)}dirty=true}});
 cv.addEventListener('pointercancel',()=>{fPaint=null;od=null;if(om)om.s=null;endPan();endBox();dirty=true});
@@ -1253,7 +1265,7 @@ const shd=(c,k)=>'rgb('+c.map(v=>clamp(Math.round(v*k),0,255)).join()+')';
 const divName=(g,tpl,n)=>ORD(n)+' '+((M.groups[g].k=='GER'&&tpl=='arm')?'Panzer Division':TPL.find(x=>x.id==tpl).n);
 function makeUnit(g,tpl,pi){const n=UNITS.filter(u=>u.g==g&&u.tpl==tpl).length+1,v=PV[pi];let best=v.tiles[0],bd=1e9;const X=wx(v.lx),Y=wy(v.ly);
  for(const ti of v.tiles){const t=P[ti],d=(t.cx-X)**2+(t.cy-Y)**2;if(d<bd){bd=d;best=ti}}
- const u={id:++UID,g,tpl,n:divName(g,tpl,n),p:pi,ax:P[best].cx,ay:P[best].cy,s:100,t:best,spd:unitSpd(g,tpl),mv:null};UNITS.push(u);UVER++;dirty=true;return u}
+ const u={id:++UID,g,tpl,n:divName(g,tpl,n),p:pi,ax:P[best].cx,ay:P[best].cy,s:100,t:best,spd:unitSpd(g,tpl),mv:null};UNITS.push(u);UVER++;dirty=true;if(typeof reinforce=='function')reinforce(u);return u}
 function buildUnits(){UNITS=[];UID=0;UVER++;selU=[];hoverU=null;const sc=M.scn[scnI];
  for(const k in START){const g=M.groups.findIndex(x=>x.k==k);if(g<0)continue;for(const tpl of['inf','arm'])for(const nm of START[k][tpl]){const v=PV.find(x=>x.name==nm);if(v&&sc.own[v.i]==g)makeUnit(g,tpl,v.i)}}dirty=true}
 const uL=()=>{const k=clamp(.5+(Z-14)/48,.55,1.45),w=38*k,h=26*k,lab=k>=.95,ech=k>=.8;return{k,w,h,lab,ech,sx:w+(ech?11:8),sy:h+(lab?30*k:19)}};
@@ -1361,6 +1373,7 @@ const GENS={
  TUR:[['Fevzi Çakmak',3,'i'],['Kâzım Orbay',2,'i'],['Asım Gündüz',2,'i'],['Ali Fuat Erden',2,'i']],
  ESP:[['Francisco Franco',3,'i'],['José Varela',3,'i'],['Juan Yagüe',3,'i'],['Antonio Aranda',2,'i'],['Luis Orgaz',2,'i']]};
 const AC=['#e8533a','#34b4f0','#f2c744','#5cc46c','#b268d6','#ff8c4a','#27c7c2','#ec5f9a'],GLC={};
+let GRPS=[],GID=0,DEPA={},HEDGE=-1,GMO=null;
 let ARMIES=[],AID=0,ANUM={},fMode=null,fPaint=null,fCur=null,BE=null,BGRID=null,BKEY=-1,RUN=null,RUNS=[],fHot=-1;
 function genList(g){if(GLC[g])return GLC[g];const k=M.groups[g].k,src=GENS[k]||['A','B','C','D','E'].map((x,i)=>['General '+x+' (placeholder)|General '+x,2,i==4?'a':'i']);
  return GLC[g]=src.map((r,i)=>{const p=r[0].split('|');return{id:k+i,n:p[0],sh:p[1]||p[0].split(' ').pop(),s:r[1],t:r[2]}})}
@@ -1376,32 +1389,92 @@ function portrait(gen,g){if(gen.none)return'<svg viewBox="0 0 56 70" aria-hidden
  const c0=pcands(gen);return portraitDraw(gen,g)+(c0.length?'<img class="pi" alt="" draggable="false" data-n="'+gen.id+'" src="'+c0[0]+'">':'')}
 function portraitDraw(gen,g){const c=GC[g],h=hsh(gen.id),uni=shd(mix(c,[88,92,84],.6),.78+.22*h),bg=shd(c,.34+.12*h),sk=['#d9b79a','#cfa985','#e2c3a6','#c99f7e'][Math.floor(h*4)%4],cap=shd(mix(c,[70,74,68],.5),.62),rx=8.8+h*1.6;
  return'<svg viewBox="0 0 56 70" aria-hidden="true"><rect width="56" height="70" fill="'+bg+'"/><path d="M3 70C5 55 17 49 28 49s23 6 25 21z" fill="'+uni+'"/><path d="M21 49l7 10 7-10z" fill="#cfcab8"/><path d="M15.5 55.5l5-2.2 1 3.2-5 2.2zm25 0l-5-2.2-1 3.2 5 2.2z" fill="#d9b24a"/><rect x="24.5" y="38" width="7" height="12" fill="'+shd([217,183,154],.78)+'"/><ellipse cx="28" cy="29" rx="'+rx.toFixed(1)+'" ry="12" fill="'+sk+'"/><path d="M17 23C17 12 22 8.5 28 8.5S39 12 39 23v2H17z" fill="'+cap+'"/><rect x="17" y="21" width="22" height="4.5" fill="'+shd(mix(c,[40,40,40],.5),.5)+'"/><path d="M17.5 25.2C23 27.4 33 27.4 38.5 25.2l1.6 1.8C33 30 23 30 15.9 27z" fill="#15171a"/><circle cx="28" cy="15.8" r="2" fill="#d9b24a"/></svg>'}
+/* ---------- chain of command (HOI4 1.5+): theatre > army group (field marshal) > army (general) > divisions ----------
+   A field marshal gives half of his skill to every army under him (his planning skill raises their planning bonus and speed). A front drawn for the whole
+   army group is cut into consecutive stretches, one per army, in proportion to their divisions, and each army walks to its stretch. */
+const grpOf=A=>A&&A.grp?GRPS.find(x=>x.id==A.grp)||null:null,grpArmies=G=>ARMIES.filter(a=>a.grp==G.id&&a.g==G.g),
+ fmOf=A=>{const G=grpOf(A);return G&&!G.gen.none?G.gen:null},grpUnits=G=>UNITS.filter(u=>u.army&&grpArmies(G).some(a=>a.id==u.army));
+function selGroup(){if(state!='game'||player<0||pickMode||!selU.length)return null;const ids=new Set(selU.map(u=>u.army||0));if(ids.has(0))return null;
+ const gs=new Set([...ids].map(id=>{const a=ARMIES.find(x=>x.id==id);return a&&a.grp||0}));if(gs.size!=1)return null;const gid=[...gs][0];if(!gid)return null;
+ const G=GRPS.find(x=>x.id==gid);if(!G||G.g!=player)return null;const need=grpUnits(G);return need.length==selU.length&&need.every(u=>selU.includes(u))?G:null}
+function groupable(){if(!ownSel())return null;const ids=new Set(selU.map(u=>u.army||0));if(ids.has(0))return null;const as=[...ids].map(id=>ARMIES.find(a=>a.id==id)).filter(Boolean);if(!as.length)return null;
+ for(const a of as)if(!UNITS.filter(u=>u.army==a.id).every(u=>selU.includes(u)))return null;
+ const gs=[...new Set(as.map(a=>a.grp).filter(Boolean))];if(gs.length>1)return null;const free=as.filter(a=>!a.grp);
+ if(!gs.length)return as.length>=2?{as,G:null}:null;return free.length?{as:free,G:GRPS.find(x=>x.id==gs[0])}:null}
+function groupAct(){const q=groupable();if(!q)return;let G=q.G;
+ if(!G){G={id:++GID,g:player,isG:true,gen:NOGEN,name:'Army Group '+String.fromCharCode(65+(GID-1)%26),col:'#d9b24a',fl:new Set(),path:null};GRPS.push(G)}
+ for(const a of q.as)a.grp=G.id;if(G.fl.size)splitGroup(G);
+ toast(G.name+' · '+grpArmies(G).length+' armies · click its portrait to appoint a field marshal; select the group and press Z to draw one front for all of it');renderArmyBar();info0();dirty=true}
+function ungroup(G){for(const a of ARMIES)if(a.grp==G.id)a.grp=0;GRPS=GRPS.filter(x=>x!==G);if(fMode&&fMode.a===G)endFront();renderArmyBar();dirty=true}
+/* cut the group's painted front into one stretch per army: stretches follow the line from west to east, the armies take them in the order of where their divisions stand */
+function splitGroup(G){const ms=grpArmies(G);for(const a of ms){a.fl.clear();a.path=null}FRQ=true;
+ if(!G.fl.size||!ms.length||!BE)return;
+ const ch=lineChains([...G.fl]);for(const c of ch)if(c.pts[0][0]>c.pts[c.pts.length-1][0]){c.pts.reverse();c.eds.reverse()}
+ ch.sort((p,q)=>p.pts[0][0]-q.pts[0][0]||p.pts[0][1]-q.pts[0][1]);
+ const seq=[];let tot=0;for(const c of ch)for(let i=0;i<c.eds.length;i++){const a=c.pts[i],b=c.pts[i+1],l=Math.hypot(b[0]-a[0],b[1]-a[1]);seq.push({e:c.eds[i],mx:(a[0]+b[0])/2,my:(a[1]+b[1])/2,c0:tot,l});tot+=l}
+ if(!seq.length)return;
+ const key=new Map();for(const a of ms){const us=armyUnits(a);let sx=0,sy=0;for(const u of us){sx+=u.ax;sy+=u.ay}const n=us.length||1;sx/=n;sy/=n;let bi=0,bd=1e18;seq.forEach((s,i)=>{const d=(s.mx-sx)**2+(s.my-sy)**2;if(d<bd){bd=d;bi=i}});key.set(a,bi)}
+ const ord=ms.slice().sort((a,b)=>key.get(a)-key.get(b)||a.id-b.id),w=ord.map(a=>Math.max(1,armyUnits(a).length)),W=w.reduce((s,x)=>s+x,0),cut=[];let acc=0;for(const x of w){acc+=x;cut.push(tot*acc/W)}
+ for(const s of seq){const p=s.c0+s.l/2;let k=0;while(k<ord.length-1&&p>cut[k])k++;ord[k].fl.add(s.e)}
+ for(const a of ord){a.path=null;ensureFront(a)}}
+/* new divisions join the army that takes reinforcements (the flag on its card) and march to its front line; with none chosen, the first army that has a front line */
+function depArmy(g){const id=DEPA[g];if(id===-1)return null;let A=id?ARMIES.find(a=>a.id==id&&a.g==g):null;if(!A)A=ARMIES.find(a=>a.g==g&&a.fl.size)||null;return A}
+function joinArmy(A,list){FRQ=true;const f=ordOf(A,AO(A).fid);for(const u of list){u.army=A.id;if(f)assignTo(A,f,[u])}}
+function reinforce(u){if(u.g!=player||u.sea)return;const A=depArmy(u.g);if(!A)return;joinArmy(A,[u]);toast(u.n+' joins the '+A.name+(A.fl.size?' and marches to its front line':''));renderArmyBar()}
+/* ---------- front lines: snap to the border (click = the whole stretch with that nation, drag = just the part you drag along), or one button for every hostile border ---------- */
+function runChains(R){if(R.ch)return R.ch;R.ch=lineChains(R.edges);R.pos=new Map();R.ch.forEach((c,ci)=>c.eds.forEach((e,i)=>{if(!R.pos.has(e))R.pos.set(e,[ci,i])}));return R.ch}
+function segEdgesOf(R,e0,e1){runChains(R);const a=R.pos.get(e0),b=R.pos.get(e1);if(!a||!b||a[0]!==b[0])return R.edges;const c=R.ch[a[0]],lo=Math.min(a[1],b[1]),hi=Math.max(a[1],b[1]),n=c.eds.length,
+ loop=Math.hypot(c.pts[0][0]-c.pts[n][0],c.pts[0][1]-c.pts[n][1])<.05;if(loop&&hi-lo>n/2)return c.eds.slice(hi).concat(c.eds.slice(0,lo+1));return c.eds.slice(lo,hi+1)}
+function fAfter(){if(fMode&&fMode.a.isG)splitGroup(fMode.a);for(const o of ARMIES)o.path=null;renderArmyBar();dirty=true}
+function segApply(q){const A=fMode.a,R=RUNS[q.r0],ed=segEdgesOf(R,q.e0,q.e1);let km=0;
+ for(const i of ed){km+=edgeKm(BE[i]);if(q.erase)A.fl.delete(i);else{A.fl.add(i);for(const o of ARMIES)if(o!==A&&o.g==A.g)o.fl.delete(i)}}
+ A.path=null;toast((q.erase?'Front line removed: ':A.name+' holds ')+Math.round(km).toLocaleString()+' km of the border with '+gname(runFoe(A,R)));fAfter()}
+function frontAuto(A,mode){buildBorders();let n=0,km=0;
+ for(const R of RUNS){if(R.g1!=A.g&&R.g2!=A.g)continue;const foe=runFoe(A,R);if(friendly(A.g,foe)||(mode=='war'&&!atWar(A.g,foe)))continue;n++;km+=R.km;for(const i of R.edges){A.fl.add(i);for(const o of ARMIES)if(o!==A&&o.g==A.g)o.fl.delete(i)}}
+ A.path=null;if(!n)toast(mode=='war'?'Your nation is not at war with a neighbour yet (Diplomacy: G). "All hostile" fronts every unfriendly border':'No hostile border to hold');
+ else toast(A.name+' holds '+n+' border'+(n==1?'':'s')+' · '+Math.round(km).toLocaleString()+' km');fAfter()}
+/* an offensive line or spearhead with no front line behind it draws the front on the borders of the nations it enters, so it can be drawn straight away */
+function autoFront(A,tl){buildBorders();const foes=new Set(tl.map(t=>P[t].g).filter(g=>!friendly(A.g,g)));if(!foes.size)return false;ensureFront(A);let n=0;
+ for(const R of RUNS){if(R.g1!=A.g&&R.g2!=A.g)continue;if(!foes.has(runFoe(A,R)))continue;n++;for(const i of R.edges){A.fl.add(i);for(const o of ARMIES)if(o!==A&&o.g==A.g)o.fl.delete(i)}}
+ if(!n)return false;for(const o of ARMIES)o.path=null;deployArmy(A);toast(A.name+' takes the border with '+[...foes].map(gname).join(', ')+' as its front line');return true}
+function fCmd(d){if(!fMode)return false;
+ if(d=='fauto'){frontAuto(fMode.a,'all');return true}if(d=='fwar'){frontAuto(fMode.a,'war');return true}
+ if(d=='fclr'){fMode.a.fl.clear();fMode.a.path=null;fAfter();return true}if(d=='fdone'){endFront(true);return true}return false}
 const ownSel=()=>state=='game'&&player>=0&&!pickMode&&selU.length>0&&selU.every(u=>u.g==player);
 function wholeArmy(){const ids=new Set(selU.map(u=>u.army||0));if(ids.size!=1)return null;const id=[...ids][0];if(!id)return null;const A=ARMIES.find(a=>a.id==id);return A&&UNITS.filter(u=>u.army==id).every(u=>selU.includes(u))?A:null}
-function pruneArmies(){ARMIES=ARMIES.filter(a=>UNITS.some(u=>u.army==a.id));if(fMode&&!ARMIES.includes(fMode.a))endFront();if(om&&!ARMIES.includes(om.a))om=null}
+function pruneArmies(){ARMIES=ARMIES.filter(a=>UNITS.some(u=>u.army==a.id));GRPS=GRPS.filter(G=>ARMIES.some(a=>a.grp==G.id));if(fMode&&(fMode.a.isG?!GRPS.includes(fMode.a):!ARMIES.includes(fMode.a)))endFront();if(om&&!ARMIES.includes(om.a))om=null}
 function newArmy(){const A={id:++AID,g:player,gen:NOGEN,name:ORD(ANUM[player]=(ANUM[player]||0)+1)+' Army',col:AC.find(c=>!ARMIES.some(a=>a.col==c))||AC[AID%AC.length],fl:new Set(),path:null};ARMIES.push(A);for(const u of selU)u.army=A.id;pruneArmies();return A}
 /* the + button: the selected divisions become an army with NO general; its portrait (bottom bar or plan bar) is then clicked to appoint one */
-function createArmy(){if(!ownSel())return;const w=wholeArmy();if(w){toast(w.name+' already exists: click its portrait to change its general');return}
+function createArmy(){if(!ownSel())return;
+ {const ids=[...new Set(selU.map(u=>u.army||0))].filter(Boolean),loose=selU.filter(u=>!u.army);
+  if(ids.length==1&&loose.length){const A0=ARMIES.find(a=>a.id==ids[0]);if(A0&&UNITS.filter(u=>u.army==A0.id).every(u=>selU.includes(u))){joinArmy(A0,loose);toast(loose.length+' division'+(loose.length==1?'':'s')+' join the '+A0.name+(A0.fl.size?' and march to its front line':''));renderArmyBar();info0();dirty=true;return}}}
+ const w=wholeArmy();if(w){toast(w.name+' already exists: click its portrait to change its general');return}
  const A=newArmy(),n=UNITS.filter(u=>u.army==A.id).length;toast(A.name+' formed · '+n+' division'+(n==1?'':'s')+' · no general yet: click its portrait to appoint one');renderArmyBar();info0();dirty=true}
 /* appoint, swap or remove the general of army A; picking a general who commands another army swaps the two commanders */
-function setGeneral(A,gen){if(!A)return;if(!gen||gen.none){A.gen=NOGEN;toast(A.name+' has no general');}
- else{const B=ARMIES.find(a=>a!==A&&a.g==A.g&&a.gen.id==gen.id);if(B){B.gen=A.gen;toast(gen.n+' takes over the '+A.name+(B.gen.none?'; the '+B.name+' is left without a general':' and swaps places with '+B.gen.n+' in the '+B.name))}else toast(gen.n+' commands the '+A.name)
+function setGeneral(A,gen){if(!A)return;const isG=!!A.isG,pool=[...ARMIES.filter(a=>a.g==A.g),...GRPS.filter(x=>x.g==A.g)];
+ if(!gen||gen.none){A.gen=NOGEN;toast(A.name+(isG?' has no field marshal':' has no general'))}
+ else{const B=pool.find(a=>a!==A&&a.gen.id==gen.id);if(B){B.gen=A.gen;toast(gen.n+(isG?' takes over the ':' takes over the ')+A.name+(B.gen.none?'; the '+B.name+' is left without a '+(B.isG?'field marshal':'general'):' and swaps places with '+B.gen.n+' in the '+B.name))}else toast(gen.n+(isG?' leads the ':' commands the ')+A.name)
   A.gen=gen}
  renderArmyBar();info0();dirty=true}
 function assignGeneral(gen){if(!ownSel())return;let A=wholeArmy();if(!A)A=newArmy();setGeneral(A,gen)}
 function unassign(){FRQ=true;for(const u of selU){u.army=0;u.ord=0}pruneArmies();renderArmyBar();info0();dirty=true}
 const armyLine=u=>{const A=u.army&&ARMIES.find(a=>a.id==u.army);return A?'<br>Army: '+A.name+(A.gen.none?' · no general':' · General '+A.gen.n):''};
 /* bottom bar: one card per army (click selects its divisions, x disbands it) and the + slot while your divisions are selected */
-function renderArmyBar(){const el=$('abar'),ok=state=='game'&&player>=0&&!pickMode,mine=ok?ARMIES.filter(a=>a.g==player):[],plus=ok&&ownSel();
+function renderArmyBar(){const el=$('abar'),ok=state=='game'&&player>=0&&!pickMode,mine=ok?ARMIES.filter(a=>a.g==player):[],plus=ok&&ownSel(),grp=ok?groupable():null,dep=ok?depArmy(player):null,selG=ok?selGroup():null;
  if(!mine.length&&!plus){el.classList.add('hide');document.body.classList.remove('ab');renderOrders();return}
- el.innerHTML=mine.map(a=>{const n=UNITS.filter(u=>u.army==a.id).length,on=selU.length>0&&selU.every(u=>u.army==a.id);
-  return'<div class="ac'+(on?' on':'')+(a.fl.size?' fr':'')+'" data-a="'+a.id+'" style="--c:'+a.col+'" title="'+a.name+' · '+(a.gen.none?'no general':a.gen.n)+(a.fl.size?' · front line painted':'')+' · select it, then click the portrait to change the general"><button class="ax" aria-label="Disband army" title="Disband army">×</button><div class="pt">'+portrait(a.gen,a.g)+'</div><b>'+a.gen.sh+'</b><i>'+n+' div'+(n==1?'':'s')+'</i></div>'}).join('')+(plus?'<button class="ap" aria-label="Create army" title="Create an army from the selected divisions (no general; click its portrait afterwards to appoint one)">+</button>':'');
- el.classList.remove('hide');document.body.classList.add('ab');renderOrders()}
+ const card=a=>{const n=UNITS.filter(u=>u.army==a.id).length,on=selU.length>0&&selU.every(u=>u.army==a.id),G=grpOf(a);
+  return'<div class="ac'+(on?' on':'')+(a.fl.size?' fr':'')+(G?' ig':'')+'" data-a="'+a.id+'" style="--c:'+a.col+(G?';--gc:'+G.col:'')+'" title="'+oesc(a.name+' · '+(a.gen.none?'no general':a.gen.n)+(G?' · '+G.name:'')+(a.fl.size?' · front line painted':'')+(dep===a?' · takes the new divisions':'')+' · select it, then click the portrait to change the general')+'"><button class="ar'+(dep===a?' on':'')+'" aria-label="Reinforcements" title="'+(dep===a?'New divisions join this army and march to its front line. Click to stop':'Click: new divisions from the barracks join this army and march to its front line')+'">⚑</button><button class="ax" aria-label="Disband army" title="Disband army">×</button><div class="pt">'+portrait(a.gen,a.g)+'</div><b>'+a.gen.sh+'</b><i>'+n+' div'+(n==1?'':'s')+'</i></div>'};
+ const gcard=G=>{const ms=grpArmies(G),n=ms.reduce((s,a)=>s+armyUnits(a).length,0);
+  return'<div class="gc'+(selG===G?' on':'')+'" data-g="'+G.id+'" style="--c:'+G.col+'" title="'+oesc(G.name+' · '+(G.gen.none?'no field marshal':'Field Marshal '+G.gen.n)+' · select it, then click the portrait to appoint a field marshal; with it selected, Z draws one front for all its armies')+'"><button class="gx" aria-label="Dissolve army group" title="Dissolve the army group (the armies stay)">×</button><div class="pt">'+portrait(G.gen,G.g)+'</div><b>'+G.gen.sh+'</b><i>'+ms.length+' arm · '+n+' div</i><em>'+oesc(G.name)+'</em></div>'};
+ let h='';for(const G of GRPS.filter(x=>x.g==player))h+=gcard(G)+grpArmies(G).map(card).join('');h+=mine.filter(a=>!grpOf(a)).map(card).join('');
+ if(grp)h+='<button class="ag" title="'+(grp.G?'Add the selected armies to the '+oesc(grp.G.name):'Make the selected armies an army group under a field marshal')+'">'+(grp.G?'Add to<br>group':'Army<br>group')+'</button>';
+ if(plus)h+='<button class="ap" aria-label="Create army" title="Create an army from the selected divisions (no general; click its portrait afterwards to appoint one). Selected with a whole army, they join it">+</button>';
+ el.innerHTML=h;el.classList.remove('hide');document.body.classList.add('ab');renderOrders()}
 function closeGenMenu(){$('gmenu').classList.add('hide')}
 let GMA=0;
-function openGenMenu(A,anchor){if(!A||A.g!=player)return;const m=$('gmenu');if(!m.classList.contains('hide')&&GMA==A.id){closeGenMenu();return}
- GMA=A.id;const gl=genList(player),used=new Map();for(const a of ARMIES)if(a.g==player&&!a.gen.none)used.set(a.gen.id,a);
- m.innerHTML='<h5>General · '+A.name+'</h5><div class="gl"><button class="gr'+(A.gen.none?' cur':'')+'" data-act="none"><span class="pt">'+portrait(NOGEN,player)+'</span><span class="gn"><b>No general</b><i>Leave the army without a commander</i></span></button>'+gl.map((x,i)=>{const a=used.get(x.id),me=a===A;return'<button class="gr'+(me?' cur':'')+'" data-i="'+i+'"><span class="pt">'+portrait(x,player)+'</span><span class="gn"><b>'+x.n+'</b><i>'+(x.t=='a'?'Armoured':'Infantry')+(a&&!me?' · swaps with '+a.name:'')+'</i></span><span class="gs" title="Placeholder rating">'+'★'.repeat(x.s)+'<u>'+'★'.repeat(5-x.s)+'</u></span></button>'}).join('')+'</div>';
+function openGenMenu(A,anchor){if(!A||A.g!=player)return;const m=$('gmenu');if(!m.classList.contains('hide')&&GMO===A){closeGenMenu();return}
+ GMO=A;GMA=A.id;const gl=genList(player),used=new Map();for(const a of [...ARMIES,...GRPS])if(a.g==player&&!a.gen.none)used.set(a.gen.id,a);
+ m.innerHTML='<h5>'+(A.isG?'Field marshal':'General')+' · '+A.name+'</h5><div class="gl"><button class="gr'+(A.gen.none?' cur':'')+'" data-act="none"><span class="pt">'+portrait(NOGEN,player)+'</span><span class="gn"><b>No general</b><i>Leave it without a commander</i></span></button>'+gl.map((x,i)=>{const a=used.get(x.id),me=a===A;return'<button class="gr'+(me?' cur':'')+'" data-i="'+i+'"><span class="pt">'+portrait(x,player)+'</span><span class="gn"><b>'+x.n+'</b><i>'+(x.t=='a'?'Armoured':'Infantry')+(a&&!me?' · swaps with '+a.name:'')+'</i></span><span class="gs" title="Placeholder rating">'+'★'.repeat(x.s)+'<u>'+'★'.repeat(5-x.s)+'</u></span></button>'}).join('')+'</div>';
  const r=anchor?anchor.getBoundingClientRect():{left:innerWidth/2,width:0,top:innerHeight-120};
  m.style.left=clamp(r.left+r.width/2-170,8,innerWidth-348)+'px';m.style.bottom=(innerHeight-r.top+10)+'px';m.classList.remove('hide')}
 /* Border edges for the front-line tool: the pieces of tile outline that lie on the border between YOUR nation and a neighbour.
@@ -1467,13 +1540,13 @@ const runPath=R=>R.path||(R.path=smoothPath(lineChains(R.edges)));
 /* the border stretch under the cursor (nearest highlighted edge within 17 px), or -1 */
 function hotRun(sx,sy){const x=(sx-ox)/Z,y=(sy-oy)/Z,A=fMode.a;let best=-1,bd=1e9;
  for(const i of nearEdges(x,y,17/Z)){const e=BE[i];if(!frontOK(A,e))continue;const dx=e.x2-e.x1,dy=e.y2-e.y1,L2=dx*dx+dy*dy;let t=L2?((x-e.x1)*dx+(y-e.y1)*dy)/L2:0;t=t<0?0:t>1?1:t;const px=e.x1+t*dx-x,py=e.y1+t*dy-y,d=px*px+py*py;if(d<bd){bd=d;best=i}}
- return best<0?-1:RUN[best]}
+ HEDGE=best;return best<0?-1:RUN[best]}
 const runState=(A,R)=>{let n=0;for(const i of R.edges)if(A.fl.has(i))n++;return{n,m:R.edges.length}};
 const runFoe=(A,R)=>R.g1==A.g?R.g2:R.g1;
 function runToggle(id,erase){const A=fMode.a,R=RUNS[id],st=runState(A,R),foe=M.groups[runFoe(A,R)].n;
  if(erase||st.n==st.m){for(const i of R.edges)A.fl.delete(i);toast('Front line removed from the border with '+foe)}
  else{for(const i of R.edges){A.fl.add(i);for(const o of ARMIES)if(o!==A&&o.g==A.g)o.fl.delete(i)}toast(A.name+' holds the border with '+foe+' · '+Math.round(R.km).toLocaleString()+' km')}
- for(const o of ARMIES)o.path=null;renderArmyBar();dirty=true}
+ for(const o of ARMIES)o.path=null;fAfter()}
 function fTip(e){const t=$('tip');if(!fMode||fHot<0||(fPaint&&fPaint.moved)){t.style.display='none';return}
  const A=fMode.a,R=RUNS[fHot],st=runState(A,R),pc=Math.round(100*st.n/st.m);
  t.style.display='block';t.style.left=(e.clientX+16)+'px';t.style.top=(e.clientY+16)+'px';
@@ -1484,7 +1557,7 @@ function fTip(e){const t=$('tip');if(!fMode||fHot<0||(fPaint&&fPaint.moved)){t.s
    The divisions that hold a front line are checked every game tick (and the moment an order, an assignment or a manual move changes): when the line, the divisions or the owners of the border change, or a division is neither on its post nor walking to it, the line is spread again. Divisions out on an offensive, spearhead, landing or exercise are left alone, and so are divisions that finished an advance (u.adv) until the front is painted again. */
 function frontList(A,all){const f=ordOf(A,AO(A).fid),b=new Set();for(const r of AO(A).runs)for(const u of r.units)b.add(u);
  return(f?unitsFor(A,f):armyUnits(A)).filter(u=>u.g==A.g&&!u.sea&&!u.ex&&!b.has(u)&&(all||!u.adv))}
-function frontSig(A,list){let o=0;for(const i of A.fl){const e=BE[i];if(e)o=(o*31+P[e.a].g*7+P[e.b].g)|0}
+function frontSig(A,list){let o=0;for(const i of A.fl){const e=BE[i];if(e)o=(o+(Math.imul(i+1,2654435761)^(P[e.a].g*7+P[e.b].g)))|0}
  let h=A.fl.size+'/'+BKEY+'/'+AO(A).coh+'/'+o+'/'+list.length;for(const u of list)h+=','+u.id;return h}
 function frontManned(A){const sl=A.slot;if(!sl)return{on:0,n:0};let on=0,n=0;for(const u of frontList(A)){const t=sl.get(u.id);if(t==null)continue;n++;if(t===-1||(!u.mv&&u.t===t))on++}return{on,n}}
 function frontWatch(){FRQ=false;if(FWBUSY||state!='game'||!BE||!ARMIES.length)return;FWBUSY=true;let ren=false;
@@ -1505,6 +1578,9 @@ function deployArmy(A,auto){if(!A.fl.size||!BE)return;const list=frontList(A,!au
  if(r.ok)toast(A.name+' · '+r.ok+(r.ok==1?' division':' divisions')+' moving to the front line · ETA '+fmtEta(r.maxH)+(r.fail?' · '+r.fail+' cannot reach it by land':'')+(gpaused?' · paused, press Space':''));
  else if(r.fail&&!r.still)toast('No land route to the front line');else toast(A.name+' is already on its front line'+(r.fail?' · '+r.fail+' cannot reach it by land':''))}
 function startFront(){if(state!='game'||player<0||pickMode)return;if(fMode){endFront(true);return}
+ const G0=selGroup();if(G0){buildBorders();const rs=[];RUNS.forEach((R,i)=>{if(R.g1==G0.g||R.g2==G0.g)rs.push(i)});if(!rs.length){toast('This nation has no land border to hold a front on');return}
+  if(om)endOrder(true);G0.fl=new Set();for(const a of grpArmies(G0)){ensureFront(a);for(const i of a.fl)G0.fl.add(i)}
+  const acc=new Path2D();for(const i of rs)acc.addPath(runPath(RUNS[i]));fMode={a:G0,runs:rs,acc};fHot=-1;closeGenMenu();$('tip').style.display='none';cv.style.cursor='crosshair';renderFmode();dirty=true;return}
  const ar=[...new Set(selU.filter(u=>u.g==player).map(u=>u.army).filter(Boolean))];
  if(!ar.length){toast('Select divisions that are in an army first: select them and click +');return}
  if(ar.length>1){toast('Select divisions from a single army to paint its front line');return}
@@ -1513,7 +1589,7 @@ function startFront(){if(state!='game'||player<0||pickMode)return;if(fMode){endF
  if(om)endOrder(true);ensureFront(A0);
  const acc=new Path2D();for(const i of rs)acc.addPath(runPath(RUNS[i]));
  fMode={a:A0,runs:rs,acc};fHot=-1;closeGenMenu();$('tip').style.display='none';cv.style.cursor='crosshair';renderFmode();dirty=true}
-function endFront(dep){const A=fMode&&fMode.a;fMode=null;fPaint=null;fCur=null;fHot=-1;$('tip').style.display='none';cv.style.cursor='';renderFmode();renderArmyBar();dirty=true;if(dep&&A&&ARMIES.includes(A))deployArmy(A)}
+function endFront(dep){const A=fMode&&fMode.a;fMode=null;fPaint=null;fCur=null;fHot=-1;$('tip').style.display='none';cv.style.cursor='';renderFmode();renderArmyBar();dirty=true;if(dep&&A){if(A.isG){for(const a of grpArmies(A))deployArmy(a)}else if(ARMIES.includes(A))deployArmy(A)}}
 function renderFmode(){renderOrders()}
 function frontPath(A){return smoothPath(lineChains([...A.fl]))}
 function drawFronts(){if(!ARMIES.length&&!fMode)return;const c=ctx;
@@ -1525,7 +1601,7 @@ function drawFronts(){if(!ARMIES.length&&!fMode)return;const c=ctx;
  for(const A of ARMIES){if(!A.fl.size||!BE)continue;if(!A.path)A.path=frontPath(A);const on=(fMode&&fMode.a===A)||selU.some(u=>u.army==A.id);
   c.lineWidth=(on?7.5:5.5)/Z;c.strokeStyle='rgba(6,8,12,.9)';c.stroke(A.path);c.lineWidth=(on?4.2:3)/Z;c.strokeStyle=A.col;c.stroke(A.path)}
  if(fMode&&fHot>=0&&!(fPaint&&fPaint.moved)){c.lineWidth=1.8/Z;c.strokeStyle=fPaint&&fPaint.erase?'#ff9a90':'#ffffff';c.stroke(runPath(RUNS[fHot]))}
- if(fMode&&fCur&&fPaint&&fPaint.moved&&BE){c.lineWidth=5/Z;c.strokeStyle='rgba(255,255,255,.5)';c.beginPath();for(const i of nearEdges((fCur.x-ox)/Z,(fCur.y-oy)/Z,15/Z)){const e=BE[i];if(!frontOK(fMode.a,e))continue;c.moveTo(e.x1,e.y1);c.lineTo(e.x2,e.y2)}c.stroke()}
+ if(fMode&&fPaint&&fPaint.moved&&fPaint.r0>=0&&fPaint.e1>=0&&BE){const ed=segEdgesOf(RUNS[fPaint.r0],fPaint.e0,fPaint.e1);c.lineWidth=8/Z;c.strokeStyle=fPaint.erase?'rgba(255,120,110,.9)':'rgba(255,255,255,.92)';c.beginPath();for(const i of ed){const e=BE[i];c.moveTo(e.x1,e.y1);c.lineTo(e.x2,e.y2)}c.stroke()}
  c.setTransform(dpr,0,0,dpr,0,0);
  /* name plates on the longer borders, on the neighbour's side */
  if(fMode){const A=fMode.a;c.font='500 10.5px Oswald,sans-serif';c.textAlign='left';c.textBaseline='middle';
@@ -1535,20 +1611,24 @@ function drawFronts(){if(!ARMIES.length&&!fMode)return;const c=ctx;
    rr(c,x-w/2,y-9.5,w,19,4);c.fillStyle='rgba(10,12,16,.92)';c.fill();c.lineWidth=1;c.strokeStyle=id==fHot?'rgba(255,255,255,.95)':'rgba(255,255,255,.32)';c.stroke();
    c.beginPath();c.arc(x-w/2+9,y,4,0,6.2832);c.fillStyle='rgb('+GC[g].map(Math.round).join()+')';c.fill();c.lineWidth=1;c.strokeStyle='rgba(0,0,0,.7)';c.stroke();
    c.fillStyle='#f3efe2';c.fillText(t,x-w/2+17,y+.5)}}
- if(fMode&&fCur){c.beginPath();c.arc(fCur.x,fCur.y,15,0,6.2832);c.lineWidth=1.6;c.strokeStyle=fPaint&&fPaint.erase?'rgba(255,120,110,.95)':'rgba(255,255,255,.9)';c.stroke()}}
-function resetArmies(){om=null;od=null;asgTog=editTog=delMode=false;OID=0;$('obar').classList.add('hide');$('toast').style.bottom='';ARMIES=[];AID=0;ANUM={};fMode=null;fPaint=null;fCur=null;fHot=-1;BE=null;BKEY=-1;RUNS=[];cv.style.cursor='';closeGenMenu();$('fmode').classList.add('hide');document.body.classList.remove('fm');renderArmyBar()}
+ if(fMode&&fCur){c.beginPath();c.arc(fCur.x,fCur.y,7,0,6.2832);c.lineWidth=1.6;c.strokeStyle=fPaint&&fPaint.erase?'rgba(255,120,110,.95)':'rgba(255,255,255,.9)';c.stroke()}}
+function resetArmies(){om=null;od=null;asgTog=editTog=delMode=false;OID=0;$('obar').classList.add('hide');$('toast').style.bottom='';ARMIES=[];AID=0;ANUM={};GRPS=[];GID=0;DEPA={};GMO=null;fMode=null;fPaint=null;fCur=null;fHot=-1;BE=null;BKEY=-1;RUNS=[];cv.style.cursor='';closeGenMenu();$('fmode').classList.add('hide');document.body.classList.remove('fm');renderArmyBar()}
 $('abar').addEventListener('click',e=>{
+ if(e.target.closest('.ag')){groupAct();return}
+ const gx=e.target.closest('.gx');if(gx){const G=GRPS.find(x=>x.id==+gx.closest('.gc').dataset.g);if(G)ungroup(G);return}
+ const gcd=e.target.closest('.gc');if(gcd){const G=GRPS.find(x=>x.id==+gcd.dataset.g);if(G){if(e.target.closest('.pt')&&gcd.classList.contains('on')){openGenMenu(G,gcd);return}selU=grpUnits(G);selP=-1;selT=-1;info();dirty=true}return}
+ const rb=e.target.closest('.ar');if(rb){const A=ARMIES.find(a=>a.id==+rb.closest('.ac').dataset.a);if(A){if(depArmy(A.g)===A){DEPA[A.g]=-1;toast('New divisions no longer join an army automatically')}else{DEPA[A.g]=A.id;toast('New divisions join the '+A.name+(A.fl.size?' and march to its front line':''))}renderArmyBar()}return}
  const x=e.target.closest('.ax');if(x){const id=+x.closest('.ac').dataset.a;FRQ=true;for(const u of UNITS)if(u.army==id){u.army=0;u.ord=0}pruneArmies();renderArmyBar();info0();dirty=true;return}
  const c=e.target.closest('.ac');if(c){const id=+c.dataset.a;if(e.target.closest('.pt')&&c.classList.contains('on')){const A=ARMIES.find(a=>a.id==id);if(A){openGenMenu(A,c);return}}selU=UNITS.filter(u=>u.army==id);selP=-1;selT=-1;info();dirty=true;return}
  if(e.target.closest('.ap'))createArmy()});
-$('abar').addEventListener('contextmenu',e=>{e.preventDefault();if(e.target.closest('.ap')){createArmy();return}const c=e.target.closest('.ac');if(c){const A=ARMIES.find(a=>a.id==+c.dataset.a);if(A)openGenMenu(A,c)}});
-$('obar').addEventListener('click',e=>{const t=e.target.closest('.og .pt');if(t){const A=selArmy();if(A)openGenMenu(A,t)}});
+$('abar').addEventListener('contextmenu',e=>{e.preventDefault();if(e.target.closest('.ap')){createArmy();return}if(e.target.closest('.ag')){groupAct();return}const gcd=e.target.closest('.gc');if(gcd){const G=GRPS.find(x=>x.id==+gcd.dataset.g);if(G)openGenMenu(G,gcd);return}const c=e.target.closest('.ac');if(c){const A=ARMIES.find(a=>a.id==+c.dataset.a);if(A)openGenMenu(A,c)}});
+$('obar').addEventListener('click',e=>{const t=e.target.closest('.og .pt');if(t){const A=selArmy()||selGroup();if(A)openGenMenu(A,t)}});
 $('abar').addEventListener('dblclick',e=>{if(e.target.closest('.ac')&&selU[0])locate(selU[0].p,selU[0].id)});
-$('gmenu').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.disabled)return;const A=ARMIES.find(a=>a.id==GMA);if(A){if(b.dataset.act=='none')setGeneral(A,NOGEN);else if(b.dataset.i!=null)setGeneral(A,genList(player)[+b.dataset.i])}closeGenMenu()});
+$('gmenu').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.disabled)return;const A=GMO&&(GMO.isG?GRPS.includes(GMO):ARMIES.includes(GMO))?GMO:null;if(A){if(b.dataset.act=='none')setGeneral(A,NOGEN);else if(b.dataset.i!=null)setGeneral(A,genList(player)[+b.dataset.i])}closeGenMenu()});
 $('gmenu').addEventListener('contextmenu',e=>e.preventDefault());
 addEventListener('pointerdown',e=>{if(!$('gmenu').classList.contains('hide')&&!e.target.closest('#gmenu')&&!e.target.closest('.ap')&&!e.target.closest('.ac .pt')&&!e.target.closest('#obar .og .pt'))closeGenMenu()},true);
 $('cmode').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||!cMode)return;if(b.dataset.k=='done')endCMode();else{cMode.k=b.dataset.k;renderCmode();dirty=true}});
-$('fmode').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||!fMode)return;if(b.dataset.act=='clr'){fMode.a.fl.clear();fMode.a.path=null;renderArmyBar();dirty=true}else endFront(true)});
+$('fmode').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||!fMode)return;if(b.dataset.act=='clr'){fMode.a.fl.clear();fMode.a.path=null;fAfter()}else endFront(true)});
 /* ---------- army orders: the HOI4-style battle plan bar ----------
    Select an army (its card at the bottom, or its divisions on the map) and the plan bar opens above the cards, like HOI4's battle planner.
    Orders: Front line (Z) · Offensive line (X) · Spearhead (Shift+X) · Fallback line (C) · Area defense (V) · Naval invasion · Paradrop.
@@ -1673,11 +1753,11 @@ function offArrows(A,o){const tk=o.tiles.join();if(o.ar&&o.apath===A.path&&o.atk
  const K=Math.max(1,Math.min(6,Math.round(L/80))),ar=[];
  if(bp.length&&tp.length)for(let j=0;j<K;j++){const s=tp[Math.min(tp.length-1,Math.floor((j+.5)*tp.length/K))];let b=null,bd=1e18;for(const q of bp){const d=(q[0]-s[0])**2+(q[1]-s[1])**2;if(d<bd){bd=d;b=q}}if(b)ar.push([b[0],b[1],s[0],s[1]])}
  o.apath=A.path;o.atk=tk;return o.ar=ar}
-function mkOff(A,tl){const ao=AO(A);if(!ao.fid||!A.fl.size){toast('Draw a front line first (Z): offensive lines start from it');return false}
+function mkOff(A,tl){const ao=AO(A);if((!ao.fid||!A.fl.size)&&!autoFront(A,tl)){toast('An offensive line must cross into enemy territory');return false}
  const t2=tl.filter(t=>!friendly(A.g,P[t].g));if(!t2.length){toast('An offensive line must pass through enemy tiles');return false}
  const par=nearestParent(A,t2,['front','off']),o=newOrder(A,'off',{par:par?par.id:ao.fid,tiles:t2});claimDivs(A,o);
  const foe=[...new Set(t2.map(t=>P[t].g))].map(gname).join(', ');toast('Offensive line into '+foe+' · '+t2.length+' tiles · press Execute to advance');return true}
-function mkSpear(A,tl){const ao=AO(A);if(!ao.fid||!A.fl.size){toast('Draw a front line first (Z): spearheads start from it');return false}
+function mkSpear(A,tl){const ao=AO(A);if((!ao.fid||!A.fl.size)&&!autoFront(A,tl)){toast('A spearhead must cross into enemy territory');return false}
  if(tl.length<2||tl.every(t=>friendly(A.g,P[t].g))){toast('A spearhead is a path through enemy tiles beyond your front line');return false}
  const par=nearestParent(A,tl,['front','off','nav']),o=newOrder(A,'spear',{par:par?par.id:ao.fid,tiles:tl});claimDivs(A,o);toast('Spearhead drawn · '+tl.length+' tiles · press Execute');return true}
 function mkFall(A,tl){const t2=tl.filter(t=>friendly(A.g,P[t].g));if(!t2.length){toast('A fallback line must lie in territory you control');return false}
@@ -1845,7 +1925,7 @@ function stepRun(A,r){const ao=AO(A),o=r.o,live=u=>UNITS.includes(u)&&u.army==A.
   if(f>=1){for(const u of r.units){u.sea=0;u.t=o.tgt;u.ax=P[o.tgt].cx;u.ay=P[o.tgt].cy;u.p=P[o.tgt].r;u.fin=GT;u.adv=1}o.st=2;ao.runs=ao.runs.filter(z=>z!==r);toast(A.name+' paratroopers land at '+PV[P[o.tgt].r].name);info0();return true}return false}
  return false}
 /* once a day: planning bonus builds on divisions waiting on a front line with an offensive plan, exercising divisions gain experience */
-function planStat(A){const mx=30+2*A.gen.s,ul=armyUnits(A).filter(u=>u.ord);let s=0;for(const u of ul)s+=u.pl||0;return{avg:ul.length?Math.round(s/ul.length):0,max:mx,rate:+(2*Math.pow(1.05,A.gen.s)).toFixed(1)}}
+function planStat(A){const fm=fmOf(A),sk=A.gen.s+(fm?fm.s*.5:0),mx=Math.round(30+2*sk),ul=armyUnits(A).filter(u=>u.ord);let s=0;for(const u of ul)s+=u.pl||0;return{avg:ul.length?Math.round(s/ul.length):0,max:mx,rate:+(2*Math.pow(1.05,sk)).toFixed(1)}}
 function planDay(){let ch=false;
  for(const A of ARMIES){const ao=AO(A),mx=30+2*A.gen.s,rate=2*Math.pow(1.05,A.gen.s);
   const offIds=new Set();for(const o of ao.ord)if((o.k=='off'||o.k=='spear')&&o.st==0)for(const u of unitsFor(A,o))offIds.add(u.id);
@@ -1882,8 +1962,19 @@ const ostat=(A,o)=>o.k=='front'?(()=>{const m=frontManned(A);return m.n&&m.on<m.
 const ohint=()=>{const m=om;if(fMode)return'Click a lit border to paint all of it · drag to paint part · Alt-drag trims it · Done (Z) sends the army to the line';if(!m)return delMode?'Click an order on the map to delete it · right-click the Delete button deletes them all':asgOn()?'Click an order on the map to assign the selected divisions to it · right-click an order selects its divisions':editOn()?'Drag a corner of a line to move it · Alt-drag along the front line trims it':'Pick an order, then draw it on the map';
  return m.k=='off'?'Drag a line through the enemy tiles you want to take · arrows from your front line are drawn for you':m.k=='spear'?'Drag a narrow path, tile after tile, through the enemy beyond your front line':m.k=='fall'?'Drag a line through territory you control · the divisions deploy behind it and hold':
   m.k=='garr'?'Click provinces to guard (drag to paint) · tick what the divisions should hold':m.k=='nav'?(m.base==null?'Click a port (turquoise stripes) to launch from':'Right-click the enemy coast tile to invade · up to '+NAVCAP+' divisions, '+NAVPLANS+' plan at a time'):(m.base==null?'Click an airfield (star) to fly from':'Right-click a drop point inside the range ('+PARARANGE+' km)')};
+function renderGroupBar(G){const el=$('obar');if(fMode&&fMode.a!==G){endFront(true);return}if(om){endOrder(true);return}
+ const ms=grpArmies(G),n=ms.reduce((s,a)=>s+armyUnits(a).length,0),on=!!(fMode&&fMode.a===G),fm=G.gen.none?null:G.gen;
+ const stop=fMode?'<button data-o="fwar" title="Front every border with a nation you are at war with">At war</button><button data-o="fauto" title="Front every border with an unfriendly nation">All hostile</button><button data-o="fclr">Clear</button><button class="pri" data-o="fdone">Done (Z)</button>':'';
+ el.innerHTML='<div class="og" style="--c:'+G.col+'"><div class="pt" title="Click to appoint, swap or remove the field marshal">'+portrait(G.gen,G.g)+'</div><b>'+G.gen.sh+'</b><i>'+oesc(G.name)+' · '+ms.length+' armies · '+n+' divs</i></div>'
+  +'<div class="om"><div class="or"><div class="obg"><button class="ob'+(on?' on':'')+'" data-o="gfront" title="Draw one front line for the whole army group: it is cut into one stretch per army (Z)"><svg viewBox="0 0 24 24">'+OIC.front+'</svg><span>Front</span></button>'
+  +'<button class="ob" data-o="gsplit" title="Cut the army group\'s front again, one stretch per army, and send the divisions out"><svg viewBox="0 0 24 24">'+OIC.fall+'</svg><span>Re-split</span></button></div>'
+  +'<span class="opl" title="'+oesc((fm?'Field Marshal '+fm.n+' gives half of his skill to every army under him: planning speed and the planning bonus cap rise.':'No field marshal: click the portrait to appoint one.')+' Select a single army to give it its own orders.')+'"><i>'+(fm?'Marshal skill '+fm.s:'No marshal')+'</i></span>'+(stop?'<span class="ost">'+stop+'</span>':'')+'</div></div>';
+ el.classList.remove('hide');$('toast').style.bottom=(innerHeight-el.getBoundingClientRect().top+8)+'px'}
+$('obar').addEventListener('click',e=>{if(selArmy())return;const G=selGroup();if(!G)return;const b=e.target.closest('[data-o]');if(!b||b.disabled)return;const d=b.dataset.o;
+ if(d=='gfront')startFront();else if(d=='gsplit'){if(!G.fl.size)for(const a of grpArmies(G))for(const i of a.fl)G.fl.add(i);if(!G.fl.size){toast('Draw a front line first (Z)');return}splitGroup(G);for(const a of grpArmies(G))deployArmy(a);toast(G.name+' · front split between '+grpArmies(G).length+' armies');renderArmyBar();dirty=true}
+ else fCmd(d)});
 function renderOrders(){const el=$('obar'),A=selArmy();
- if(!A){el.classList.add('hide');$('toast').style.bottom='';return}
+ if(!A){const G=selGroup();if(G){renderGroupBar(G);return}el.classList.add('hide');$('toast').style.bottom='';return}
  if(fMode&&fMode.a!==A){endFront(true);return}if(om&&om.a!==A){endOrder(true);return}
  const ao=AO(A),n=armyUnits(A).length,pl=planStat(A),front=A.fl.size>0;
  const btn=([k,cap,t,kb])=>{const w=owhy(A,k),on=k=='front'?!!(fMode&&fMode.a===A):!!(om&&(k=='nav'?om.k=='nav'&&!om.fh:k=='navh'?om.k=='nav'&&om.fh:om.k==k));
@@ -1897,7 +1988,7 @@ function renderOrders(){const el=$('obar'),A=selArmy();
   return'<span class="oc'+(o.st==1||o.st==2&&o.k=='nav'?' run':'')+((o.k=='off'||o.k=='spear')&&o.st==2||o.k=='nav'&&o.st==3||o.k=='par'&&o.st==2?' done':'')+'" data-oid="'+o.id+'" title="Click: select its divisions · Ctrl+click: assign the selected divisions to it"><i style="background:'+c+'"></i><b>'+OLAB[o.k]+'</b> '+k+' div'+(k==1?'':'s')+' · '+ostat(A,o)+'<button class="od" data-del="'+o.id+'" aria-label="Delete order" title="Delete order">×</button></span>'}).join('');
  let sub='';if(om&&om.k=='garr'){const s=om.o.sub,ps=[['vp','Victory points',0],['port','Ports',0],['coast','Coast',0],['fort','Forts',0],['air','Airbases',1],['sup','Supply hubs',1]];
   sub='<div class="oss">'+ps.map(([k,l,na])=>'<button data-o="sub" data-s="'+k+'"'+(na?' disabled title="Not in the game yet"':'')+(s[k]?' class="on"':'')+'>'+l+'</button>').join('')+'<em>needs '+(garrTiles(A,om.o).length||0)+' divisions · you have '+unitsFor(A,om.o).length+'</em></div>'}
- const stop=fMode?'<button data-o="fclr">Clear</button><button class="pri" data-o="fdone">Done (Z)</button>':om?'<button class="pri" data-o="ocancel">'+(om.k=='garr'?'Done (Esc)':'Cancel (Esc)')+'</button>':'';
+ const stop=fMode?'<button data-o="fwar" title="Front every border with a nation you are at war with">At war</button><button data-o="fauto" title="Front every border with an unfriendly nation, in one click">All hostile</button><button data-o="fclr">Clear</button><button class="pri" data-o="fdone">Done (Z)</button>':om?'<button class="pri" data-o="ocancel">'+(om.k=='garr'?'Done (Esc)':'Cancel (Esc)')+'</button>':'';
  const why=adv.join('\n'),exOk=ao.ord.some(o=>o.k!='front'&&o.k!='fall'&&o.k!='garr'&&o.st==0);
  el.innerHTML='<div class="og" style="--c:'+A.col+'"><div class="pt" title="Click to appoint, swap or remove the general">'+portrait(A.gen,A.g)+'</div><b>'+A.gen.sh+'</b><i>'+A.name+' · '+n+' div'+(n==1?'':'s')+'</i></div>'
   +'<div class="om"><div class="or"><div class="obg">'+OBTN.map(btn).join('')+'</div><div class="obg">'
@@ -1906,7 +1997,7 @@ function renderOrders(){const el=$('obar'),A=selArmy();
   +tool('ex','Exercise','Exercise: the selected divisions train and leave their battle plans','K',ex1(A))+tool('ex2','Train','Exercise until the divisions reach Regular experience','⇧K',ex2(A))+'</div></div>'
   +'<div class="or"><button class="ox'+(exOk?'':' dis')+'" data-o="exec" title="'+oesc('Execute the plan: start the offensive lines, spearheads, invasions and drops\n'+why)+'">Execute</button><button class="oh" data-o="halt" title="Halt: the divisions stop at the next tile (H)">Halt</button>'
   +seg('mode',EXM,ao.mode,'Execution: how the army advances: carefully in four regrouping legs, balanced in two, aggressively in one go')+seg('coh',COHL,ao.coh,'Cohesion: how far a division may be from its slot on a line: any distance, 300 km or 120 km')
-  +'<span class="opl" title="'+oesc((A.gen.none?'No general · base planning speed (click the portrait to appoint one)':'General '+A.gen.n+' · planning skill '+A.gen.s)+'. Divisions waiting on the front line build +'+pl.rate+'% a day up to '+pl.max+'%; each 1% is +1% attack and breakthrough once combat exists.')+'"><i>Planning</i><u><s style="width:'+Math.round(100*pl.avg/pl.max)+'%"></s></u><b>'+pl.avg+'%</b></span>'+(stop?'<span class="ost">'+stop+'</span>':'')+'</div>'+sub+'</div>';
+  +'<span class="opl" title="'+oesc((A.gen.none?'No general · base planning speed (click the portrait to appoint one)':'General '+A.gen.n+' · planning skill '+A.gen.s)+(fmOf(A)?' · Field Marshal '+fmOf(A).n+' adds half of his planning skill':'')+'. Divisions waiting on the front line build +'+pl.rate+'% a day up to '+pl.max+'%; each 1% is +1% attack and breakthrough once combat exists.')+'"><i>Planning</i><u><s style="width:'+Math.round(100*pl.avg/pl.max)+'%"></s></u><b>'+pl.avg+'%</b></span>'+(stop?'<span class="ost">'+stop+'</span>':'')+'</div>'+sub+'</div>';
  el.classList.remove('hide');$('toast').style.bottom=(innerHeight-el.getBoundingClientRect().top+8)+'px'}
 const ex1=A=>{const l=selU.filter(u=>u.army==A.id);return l.length>0&&l.every(u=>u.ex==1)},ex2=A=>{const l=selU.filter(u=>u.army==A.id);return l.length>0&&l.every(u=>u.ex==2)};
 $('obar').addEventListener('click',e=>{const A=selArmy();if(!A)return;
@@ -1918,7 +2009,7 @@ $('obar').addEventListener('click',e=>{const A=selArmy();if(!A)return;
  else if(d=='mode'){AO(A).mode=+b.dataset.v;renderOrders()}else if(d=='coh'){AO(A).coh=+b.dataset.v;renderOrders()}
  else if(d=='asg'){asgTog=!asgTog;renderOrders()}else if(d=='edit'){editTog=!editTog;renderOrders()}else if(d=='del'){delMode=!delMode;renderOrders()}
  else if(d=='unasg')unassignSel(A);else if(d=='ex')exercise(A,1);else if(d=='ex2')exercise(A,2);
- else if(d=='fclr'&&fMode){fMode.a.fl.clear();fMode.a.path=null;renderArmyBar();dirty=true}else if(d=='fdone')endFront(true);else if(d=='ocancel')endOrder(true);
+ else if(d=='fclr'||d=='fdone'||d=='fauto'||d=='fwar')fCmd(d);else if(d=='ocancel')endOrder(true);
  else if(d=='sub'&&om&&om.k=='garr'){om.o.sub[b.dataset.s]=om.o.sub[b.dataset.s]?0:1;renderOrders()}});
 $('obar').addEventListener('contextmenu',e=>{e.preventDefault();const A=selArmy(),b=e.target.closest('[data-o="del"]');if(A&&b)dropAll(A)});
 function unassignSel(A){const l=selU.filter(u=>u.army==A.id);unassignUnits(l);renderArmyBar();dirty=true;toast(l.length+' division'+(l.length==1?'':'s')+' unassigned from their orders (still in the '+A.name+')')}
@@ -2803,6 +2894,6 @@ function mpReady(){const b=$('mpopen');b.disabled=false;$('hsp').disabled=false;
  /* typing in the room box must not trigger the title screen's shortcuts (Enter = begin, arrows = start date) */
  for(const ev of['keydown','keyup'])$('mp').addEventListener(ev,e=>{if(e.key=='Escape'&&ev=='keydown'&&!MP.on)mpShow(false);e.stopPropagation()});
  const room=new URLSearchParams(location.search).get('room');if(room&&/^[A-Za-z0-9]{5}$/.test(room)){mpPane(false);mpShow(true);$('mpcode').value=room.toUpperCase();$('mpcode').focus()}}
-window.__invicta={tl:{get P(){return P},get PV(){return PV},get nbr(){return nbr},gname,atWar,friendly},ord:{sel:l=>{selU=l;selP=-1;selT=-1;info();dirty=true},assignGeneral,genList,get A(){return selArmy()},AO,ordOf,unitsFor,pickOrder,execArmy,haltArmy,mkOff,mkSpear,mkFall,tryNav,tryPara,seaRoute,coastT,portSet,airSet,garrTiles,finishGarr,renderOrders,exercise,planDay,orderTick,dropOrder,dropAll,assignTo,unassignUnits,hitOrder,get om(){return om},set om(v){om=v},get delMode(){return delMode},set delMode(v){delMode=v},get asgTog(){return asgTog},set asgTog(v){asgTog=v},get editTog(){return editTog},set editTog(v){editTog=v},hold:()=>{asgHeld=true},release:()=>{asgHeld=false},ospread,newOrder,omDown,omMove,omUp,seaGrid,NAVCAP,PARARANGE,ARMIES:()=>ARMIES},bench:n=>{const t0=performance.now();for(let i=0;i<n;i++)draw();return(performance.now()-t0)/n},get Z(){return Z},get ox(){return ox},get oy(){return oy},step:stepCam,hold:k=>held.add(k),release:k=>held.delete(k),zoomBy,get vx(){return vx},get state(){return state},get ready(){return ready},cam:(cx,cy,z)=>{setCam(cx,cy,z);clampView()},begin,toMenu,tw:()=>!!tw,pick:i=>{pickI=i},get player(){return player},get pickMode(){return pickMode},get menuG(){return menuG},get cand(){return candG},choose:g=>{menuG=g;syncFlags();updateWho()},scn:selectScn,click:clickSelect,confirm:confirmPick,get units(){return UNITS},get stacks(){return stacks().list},findPath,orderMove,get moving(){return MOVING},provTile:nm=>{const v=PV.find(x=>x.name==nm);let b=v.tiles[0],bd=1e9;for(const t of v.tiles){const d=(P[t].cx-wx(v.lx))**2+(P[t].cy-wy(v.ly))**2;if(d<bd){bd=d;b=t}}return{t:b,cx:P[b].cx,cy:P[b].cy}},get armies(){return ARMIES},lineChains,deployArmy,get RUNS(){buildBorders();return RUNS},get fHot(){return fHot},hotRun,runToggle,get fMode(){return fMode},get BE(){buildBorders();return BE},tileG:t=>P[t].g,startFront,get gt(){return GT},get gpaused(){return gpaused},get gspeed(){return gspeed},get tickH(){return TICK_H},toggleClock,setSpeed,get selU(){return selU},get selP(){return selP},uL,uPos,sys:{adv:d=>{for(let i=0;i<d*TPD;i++){GT++;gameTick()}renderClock();dirty=true},get S(){return S()},get E(){return E()},DW,openDW,closeDW,renderDW,sysDay,runAct,declareWar,whitePeace,tryPeace,opinion,opParts,allow,qAdd,conBlock,rStart,GI,dayNow,facFill,newFaction,joinFac,dropFromFac,get ALIVE(){return ALIVE},TECH,eStats,prodDemand,hotWin,techStat,blockedReason,checkUnits,calcMods,supply,get INFM(){return INFM},get INFMAX(){return INFMAX},setLaw,buySlot,joinOK,afterDiplo,qDecon,qMove,conRate,conDay,startCMode,endCMode,cClick,get cMode(){return cMode},bldOf,tbOf,tbLvl,provCoastal,usedSlots,slotsOf,airTile,cgOf}};
+window.__invicta={cmd:{get GRPS(){return GRPS},groupAct,groupable,selGroup,makeUnit,splitGroup,grpArmies,ungroup,setGeneral,frontAuto,segApply,segEdgesOf,joinArmy,reinforce,depArmy,get DEPA(){return DEPA},planStat,createArmy,renderArmyBar,get HEDGE(){return HEDGE}},tl:{get P(){return P},get PV(){return PV},get nbr(){return nbr},gname,atWar,friendly},ord:{sel:l=>{selU=l;selP=-1;selT=-1;info();dirty=true},assignGeneral,genList,get A(){return selArmy()},AO,ordOf,unitsFor,pickOrder,execArmy,haltArmy,mkOff,mkSpear,mkFall,tryNav,tryPara,seaRoute,coastT,portSet,airSet,garrTiles,finishGarr,renderOrders,exercise,planDay,orderTick,dropOrder,dropAll,assignTo,unassignUnits,hitOrder,get om(){return om},set om(v){om=v},get delMode(){return delMode},set delMode(v){delMode=v},get asgTog(){return asgTog},set asgTog(v){asgTog=v},get editTog(){return editTog},set editTog(v){editTog=v},hold:()=>{asgHeld=true},release:()=>{asgHeld=false},ospread,newOrder,omDown,omMove,omUp,seaGrid,NAVCAP,PARARANGE,ARMIES:()=>ARMIES},bench:n=>{const t0=performance.now();for(let i=0;i<n;i++)draw();return(performance.now()-t0)/n},get Z(){return Z},get ox(){return ox},get oy(){return oy},step:stepCam,hold:k=>held.add(k),release:k=>held.delete(k),zoomBy,get vx(){return vx},get state(){return state},get ready(){return ready},cam:(cx,cy,z)=>{setCam(cx,cy,z);clampView()},begin,toMenu,tw:()=>!!tw,pick:i=>{pickI=i},get player(){return player},get pickMode(){return pickMode},get menuG(){return menuG},get cand(){return candG},choose:g=>{menuG=g;syncFlags();updateWho()},scn:selectScn,click:clickSelect,confirm:confirmPick,get units(){return UNITS},get stacks(){return stacks().list},findPath,orderMove,get moving(){return MOVING},provTile:nm=>{const v=PV.find(x=>x.name==nm);let b=v.tiles[0],bd=1e9;for(const t of v.tiles){const d=(P[t].cx-wx(v.lx))**2+(P[t].cy-wy(v.ly))**2;if(d<bd){bd=d;b=t}}return{t:b,cx:P[b].cx,cy:P[b].cy}},get armies(){return ARMIES},lineChains,deployArmy,get RUNS(){buildBorders();return RUNS},get fHot(){return fHot},hotRun,runToggle,get fMode(){return fMode},get BE(){buildBorders();return BE},tileG:t=>P[t].g,startFront,get gt(){return GT},get gpaused(){return gpaused},get gspeed(){return gspeed},get tickH(){return TICK_H},toggleClock,setSpeed,get selU(){return selU},get selP(){return selP},uL,uPos,sys:{adv:d=>{for(let i=0;i<d*TPD;i++){GT++;gameTick()}renderClock();dirty=true},get S(){return S()},get E(){return E()},DW,openDW,closeDW,renderDW,sysDay,runAct,declareWar,whitePeace,tryPeace,opinion,opParts,allow,qAdd,conBlock,rStart,GI,dayNow,facFill,newFaction,joinFac,dropFromFac,get ALIVE(){return ALIVE},TECH,eStats,prodDemand,hotWin,techStat,blockedReason,checkUnits,calcMods,supply,get INFM(){return INFM},get INFMAX(){return INFMAX},setLaw,buySlot,joinOK,afterDiplo,qDecon,qMove,conRate,conDay,startCMode,endCMode,cClick,get cMode(){return cMode},bldOf,tbOf,tbLvl,provCoastal,usedSlots,slotsOf,airTile,cgOf}};
 })();
 </script></body></html>
