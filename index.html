@@ -407,6 +407,49 @@ body.ab #toast{bottom:150px}body.fm #toast{bottom:246px}
 #mpb{position:fixed;top:64px;left:50%;transform:translateX(-50%);z-index:7;background:var(--panel);border:1px solid #4a5568;border-radius:10px;padding:6px 14px;font:500 13px var(--f-head);letter-spacing:.12em;text-transform:uppercase;white-space:nowrap;cursor:pointer;box-shadow:0 10px 30px rgba(0,0,0,.5)}
 #mpb b{font:600 14px var(--f-data);letter-spacing:.2em;color:var(--gold)}
 #mpb em{font:400 11px var(--f-data);font-style:normal;letter-spacing:0;text-transform:none;color:#9aa4b4;margin-left:6px}
+
+/* ---------- main menu (single player / multiplayer) ---------- */
+#home{position:fixed;inset:0;z-index:20;overflow:hidden;background:#0c0e09;color:#e9e1c8;display:flex;align-items:center;transition:opacity .45s,visibility .45s}
+#home.off{opacity:0;visibility:hidden;pointer-events:none}
+.hbg{position:absolute;inset:0;background:radial-gradient(ellipse at 28% 38%,#2b2f1f 0,#171a11 46%,#0a0b07 100%)}
+.hbg svg{position:absolute;inset:0;width:100%;height:100%}
+.hmap{opacity:.9}
+.hgrain{position:absolute;inset:0;opacity:.16;mix-blend-mode:overlay;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .9 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")}
+.hvig{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 46%,transparent 38%,rgba(0,0,0,.72) 100%)}
+.hl{position:absolute;bottom:0;width:0;height:0}
+.hl::before{content:"";position:absolute;left:-90vmax;bottom:-90vmax;width:180vmax;height:180vmax;
+ background:conic-gradient(from -5deg at 50% 50%,transparent 0,rgba(255,240,190,.17) 5deg,transparent 10deg);
+ -webkit-mask-image:radial-gradient(circle at 50% 50%,#000 0,#000 38%,transparent 50%);mask-image:radial-gradient(circle at 50% 50%,#000 0,#000 38%,transparent 50%);
+ transform-origin:50% 50%;animation:hsweep 17s ease-in-out infinite alternate;will-change:transform}
+.hl1{left:12%}.hl2{left:86%}.hl2::before{animation-duration:23s;animation-direction:alternate-reverse}
+@keyframes hsweep{from{transform:rotate(-38deg)}to{transform:rotate(30deg)}}
+.hcol{position:relative;z-index:2;padding:4vh clamp(24px,7vw,120px);max-width:min(100%,760px)}
+.hkick{font:500 13px var(--f-head);letter-spacing:.34em;text-transform:uppercase;color:var(--gold);display:flex;align-items:center;gap:14px}
+.hkick::after{content:"";height:1px;width:70px;background:linear-gradient(90deg,var(--gold),transparent)}
+#home h1{margin:12px 0 0;font:400 clamp(60px,min(11vw,17vh),168px)/.86 'Bebas Neue',Impact,sans-serif;letter-spacing:.045em;color:#efe6cb;
+ text-shadow:0 2px 0 #7a1d1d,0 0 38px rgba(214,181,96,.14),0 10px 40px rgba(0,0,0,.7)}
+.hquote{margin:20px 0 0;padding-left:14px;border-left:2px solid #8c2a26;font:italic 400 14px/1.6 var(--f-doc);color:#b9b296;max-width:46ch}
+.hbtns{margin-top:clamp(26px,5vh,54px);display:flex;flex-direction:column;gap:14px;max-width:520px}
+.hbtn{position:relative;display:flex;align-items:center;gap:18px;width:100%;text-align:left;cursor:pointer;color:#efe6cb;
+ padding:17px 20px 17px 18px;border:1px solid #5a5e41;border-left:7px solid #8c2a26;border-radius:3px;
+ background:linear-gradient(90deg,rgba(43,48,30,.94),rgba(24,27,18,.9));box-shadow:0 12px 34px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.06);
+ transition:transform .18s,border-color .18s,background .18s,box-shadow .18s;animation:hin .7s both}
+.hbtn:nth-child(2){animation-delay:.12s;border-left-color:#b8923a}
+.hbtn::before,.hbtn::after{content:"";position:absolute;right:9px;width:6px;height:6px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#8f9373,#33362a);box-shadow:0 1px 1px rgba(0,0,0,.7)}
+.hbtn::before{top:8px}.hbtn::after{bottom:8px}
+.hbtn:hover:not(:disabled),.hbtn:focus-visible{transform:translateX(10px);border-color:#d6b560;background:linear-gradient(90deg,rgba(66,70,42,.96),rgba(32,36,22,.92));box-shadow:0 16px 40px rgba(0,0,0,.6),0 0 0 1px rgba(214,181,96,.35),inset 0 1px 0 rgba(255,255,255,.08);outline:none}
+.hbtn:disabled{opacity:.5;cursor:default}
+.hbtn .hn{font:500 15px var(--f-data);color:var(--gold);letter-spacing:.08em;flex:none}
+.hbtn .ht{flex:1;min-width:0;font:600 clamp(22px,3.4vh,30px) var(--f-head);letter-spacing:.2em;text-transform:uppercase;line-height:1.1}
+.hbtn .ht em{display:block;margin-top:6px;font:italic 400 12.5px/1.45 var(--f-doc);letter-spacing:.01em;text-transform:none;color:#a9a388}
+.hbtn .ha{font:300 34px/1 var(--f-head);color:var(--gold);padding-right:14px;flex:none}
+@keyframes hin{from{opacity:0;transform:translateX(-26px)}to{opacity:1;transform:none}}
+.hfoot{margin:22px 0 0;font:400 11.5px var(--f-data);letter-spacing:.06em;color:#7f7d68}
+.hdate{position:absolute;z-index:2;right:clamp(18px,3vw,44px);bottom:clamp(14px,3vh,30px);font:500 12px var(--f-data);letter-spacing:.3em;color:#8d8b72;text-transform:uppercase;text-align:right;line-height:1.7}
+.hdate b{display:block;font:400 clamp(28px,5vh,46px) 'Bebas Neue',Impact,sans-serif;letter-spacing:.16em;color:#a79f7e}
+.mpmenu .b{padding:8px 16px}
+@media (max-width:760px){.hcol{padding:3vh 22px;max-width:100%}.hbtn .hn{display:none}.hbtn:hover:not(:disabled){transform:none}.hdate{display:none}}
+@media (prefers-reduced-motion:reduce){.hl::before,.hbtn{animation:none}}
 </style></head><body>
 <canvas id="c"></canvas>
 <div id="hud" class="hide">
@@ -437,9 +480,9 @@ body.ab #toast{bottom:150px}body.fm #toast{bottom:246px}
 </div>
 <div id="mpb" class="hide" title="Click to copy the invite link"></div>
 <div id="mp" class="hide" role="dialog" aria-label="Online room"><div class="mpbox">
- <h2 id="mpt">Play online</h2>
+ <h2 id="mpt">Multiplayer</h2>
  <div id="mpmain">
-  <p>No server needed: one player's browser hosts the room and the others connect straight to it. Pick your start date on the title screen first if you are hosting.</p>
+  <p>No server needed: one player's browser hosts the room and the others connect straight to it. The host picks the start date once the room is open.</p>
   <label for="mpname0">Your name</label><input id="mpname0" maxlength="16" autocomplete="off" spellcheck="false" placeholder="Commander">
   <div style="margin-top:16px"><button class="mpb gold" id="mphost">Host a room</button></div>
   <div class="mpor">or join with a room code</div>
@@ -457,6 +500,20 @@ body.ab #toast{bottom:150px}body.fm #toast{bottom:246px}
  </div>
 </div></div>
 <div id="tip"></div><div id="info"></div><div id="legend"></div><div id="toast"></div><div id="abar" class="hide"></div><div id="gmenu" class="hide"></div><div id="fmode" class="hide"></div><div id="cmode" class="hide"></div><div id="obar" class="hide"></div><div id="pickbar" class="hide" role="status"></div>
+<div id="home" role="region" aria-label="Main menu">
+ <div class="hbg" aria-hidden="true"><i class="hl hl1"></i><i class="hl hl2"></i><svg class="hmap" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><pattern id="hg" width="100" height="100" patternUnits="userSpaceOnUse"><path d="M100 0H0V100" fill="none" stroke="rgba(214,181,96,.075)" stroke-width="1"/></pattern><marker id="ha1" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#8c2a26"/></marker><marker id="ha2" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#5c6747"/></marker></defs><rect width="1600" height="900" fill="url(#hg)"/><g fill="none" stroke="rgba(214,181,96,.10)" stroke-width="1.4"><path d="M0 620C180 590 260 640 380 600S560 520 700 560 900 640 1040 600 1300 500 1600 540"/><path d="M0 700C220 690 330 730 470 690S700 650 860 690 1180 720 1600 650" stroke-dasharray="3 7"/></g><g fill="none" stroke-linecap="round" stroke-width="13" opacity=".55"><path d="M-40 640C260 600 470 520 800 470" stroke="#8c2a26" marker-end="url(#ha1)" stroke-dasharray="26 14"/><path d="M1640 250C1360 300 1130 400 860 450" stroke="#5c6747" marker-end="url(#ha2)" stroke-dasharray="26 14"/></g><g transform="translate(760 505)"><rect width="44" height="30" rx="2" fill="rgba(12,14,9,.55)" stroke="#9b3a33" stroke-width="2"/><path d="M2 2L42 28M42 2L2 28" stroke="#9b3a33" stroke-width="1.6"/></g><g transform="translate(815 478)"><rect width="44" height="30" rx="2" fill="rgba(12,14,9,.55)" stroke="#9b3a33" stroke-width="2"/><path d="M2 2L42 28M42 2L2 28" stroke="#9b3a33" stroke-width="1.6"/></g><g transform="translate(870 530)"><rect width="44" height="30" rx="2" fill="rgba(12,14,9,.55)" stroke="#9b3a33" stroke-width="2"/><path d="M2 2L42 28M42 2L2 28" stroke="#9b3a33" stroke-width="1.6"/></g><g transform="translate(1210 330)"><rect width="44" height="30" rx="2" fill="rgba(12,14,9,.55)" stroke="#6c7656" stroke-width="2"/><path d="M2 2L42 28M42 2L2 28" stroke="#6c7656" stroke-width="1.6"/></g><g transform="translate(1262 360)"><rect width="44" height="30" rx="2" fill="rgba(12,14,9,.55)" stroke="#6c7656" stroke-width="2"/><path d="M2 2L42 28M42 2L2 28" stroke="#6c7656" stroke-width="1.6"/></g><g transform="translate(1330 300)"><rect width="44" height="30" rx="2" fill="rgba(12,14,9,.55)" stroke="#6c7656" stroke-width="2"/><path d="M2 2L42 28M42 2L2 28" stroke="#6c7656" stroke-width="1.6"/></g><g transform="translate(1160 410)"><rect width="44" height="30" rx="2" fill="rgba(12,14,9,.55)" stroke="#6c7656" stroke-width="2"/><path d="M2 2L42 28M42 2L2 28" stroke="#6c7656" stroke-width="1.6"/></g><g transform="translate(790 590)"><rect width="44" height="30" rx="2" fill="rgba(12,14,9,.55)" stroke="#9b3a33" stroke-width="2"/><path d="M2 2L42 28M42 2L2 28" stroke="#9b3a33" stroke-width="1.6"/></g><g opacity=".5" fill="none" stroke="#c9b27a" stroke-width="1.2"><circle cx="1420" cy="720" r="52"/><circle cx="1420" cy="720" r="40" stroke-dasharray="2 5"/><path d="M1420 656V784M1356 720H1484" /><path d="M1420 668l8 52-8 52-8-52z" fill="rgba(201,178,122,.25)"/></g></svg><svg class="hsky" viewBox="0 0 1600 220" preserveAspectRatio="none" aria-hidden="true" style="top:auto;bottom:0;height:min(26vh,220px)"><path fill="#070805" d="M0 220V150l40 -6 6 -34 18 0 4 22 34 -4v-50l16 -18 14 18v36l32 4 10 -26 22 0 6 30 30 6v-40l24 -22 24 22v44l36 6 8 -44 16 -14 16 14 4 40 40 2v-30l30 -8 6 -36 22 -8 10 28 10 20 38 6v-50l20 -20 20 20v54l34 4 4 -30 26 -4 6 34 40 6 18 -42 16 0 8 36 36 4 6 -56 24 -32 24 32 4 58 34 2 10 -26 24 -4 8 30 36 6v-44l16 -26 12 26 4 44 38 2 8 -34 22 -10 12 38 34 4v-30l22 -28 22 28v34l36 2 12 -36 20 0 12 38 36 4v-46l18 -22 18 22v50l30 4 8 -34 20 -4 8 38 30 2v-28l24 -10 8 36 32 0 10 -24 22 0 8 28 34 4 6 -22V220z"/><g fill="none" stroke="#2c2e22" stroke-width="2.2" transform="translate(0 168)"><path d="M0 22C60 -4 120 -4 180 22S300 48 360 22 480 -4 540 22 660 48 720 22 840 -4 900 22 1020 48 1080 22 1200 -4 1260 22 1380 48 1440 22 1560 -4 1620 22" /><path transform="translate(0 6)" d="M0 24l14 -12M14 12l-14 -12" /><path transform="translate(0 6)" d="M46 24l14 -12M60 12l-14 -12" /><path transform="translate(0 6)" d="M92 24l14 -12M106 12l-14 -12" /><path transform="translate(0 6)" d="M138 24l14 -12M152 12l-14 -12" /><path transform="translate(0 6)" d="M184 24l14 -12M198 12l-14 -12" /><path transform="translate(0 6)" d="M230 24l14 -12M244 12l-14 -12" /><path transform="translate(0 6)" d="M276 24l14 -12M290 12l-14 -12" /><path transform="translate(0 6)" d="M322 24l14 -12M336 12l-14 -12" /><path transform="translate(0 6)" d="M368 24l14 -12M382 12l-14 -12" /><path transform="translate(0 6)" d="M414 24l14 -12M428 12l-14 -12" /><path transform="translate(0 6)" d="M460 24l14 -12M474 12l-14 -12" /><path transform="translate(0 6)" d="M506 24l14 -12M520 12l-14 -12" /><path transform="translate(0 6)" d="M552 24l14 -12M566 12l-14 -12" /><path transform="translate(0 6)" d="M598 24l14 -12M612 12l-14 -12" /><path transform="translate(0 6)" d="M644 24l14 -12M658 12l-14 -12" /><path transform="translate(0 6)" d="M690 24l14 -12M704 12l-14 -12" /><path transform="translate(0 6)" d="M736 24l14 -12M750 12l-14 -12" /><path transform="translate(0 6)" d="M782 24l14 -12M796 12l-14 -12" /><path transform="translate(0 6)" d="M828 24l14 -12M842 12l-14 -12" /><path transform="translate(0 6)" d="M874 24l14 -12M888 12l-14 -12" /><path transform="translate(0 6)" d="M920 24l14 -12M934 12l-14 -12" /><path transform="translate(0 6)" d="M966 24l14 -12M980 12l-14 -12" /><path transform="translate(0 6)" d="M1012 24l14 -12M1026 12l-14 -12" /><path transform="translate(0 6)" d="M1058 24l14 -12M1072 12l-14 -12" /><path transform="translate(0 6)" d="M1104 24l14 -12M1118 12l-14 -12" /><path transform="translate(0 6)" d="M1150 24l14 -12M1164 12l-14 -12" /><path transform="translate(0 6)" d="M1196 24l14 -12M1210 12l-14 -12" /><path transform="translate(0 6)" d="M1242 24l14 -12M1256 12l-14 -12" /><path transform="translate(0 6)" d="M1288 24l14 -12M1302 12l-14 -12" /><path transform="translate(0 6)" d="M1334 24l14 -12M1348 12l-14 -12" /><path transform="translate(0 6)" d="M1380 24l14 -12M1394 12l-14 -12" /><path transform="translate(0 6)" d="M1426 24l14 -12M1440 12l-14 -12" /><path transform="translate(0 6)" d="M1472 24l14 -12M1486 12l-14 -12" /><path transform="translate(0 6)" d="M1518 24l14 -12M1532 12l-14 -12" /><path transform="translate(0 6)" d="M1564 24l14 -12M1578 12l-14 -12" /><path transform="translate(0 6)" d="M1610 24l14 -12M1624 12l-14 -12" /><path transform="translate(0 6)" d="M1656 24l14 -12M1670 12l-14 -12" /></g></svg><div class="hgrain"></div><div class="hvig"></div></div>
+ <div class="hcol">
+  <div class="hkick">Grand strategy · 1939 – 1945</div>
+  <h1>INVICTA<br>EUROPA</h1>
+  <p class="hquote">“Nature doesn’t punish the evil, it punishes the weak.”</p>
+  <div class="hbtns">
+   <button class="hbtn" id="hsp" disabled><span class="hn">01</span><span class="ht">Single player<em>Take command of a nation and fight the war on your own terms.</em></span><span class="ha">›</span></button>
+   <button class="hbtn" id="mpopen" disabled><span class="hn">02</span><span class="ht">Multiplayer<em>Host a room or join a friend with a 5-letter code. No sign-up.</em></span><span class="ha">›</span></button>
+  </div>
+  <p class="hfoot" id="hload">Loading the map…</p>
+ </div>
+ <div class="hdate"><b>1 AUG 1939</b>The world holds its breath</div>
+</div>
 <div id="menu">
  <div class="mgrid">
   <div class="ttl" id="ttl">
@@ -475,7 +532,7 @@ body.ab #toast{bottom:150px}body.fm #toast{bottom:246px}
   <div class="side">
    <div class="who" id="who"></div>
    <button id="begin" disabled>Loading map…</button>
-   <div class="mpmenu"><button class="b" id="mpopen" disabled>Play online</button><em>Host a room or join a friend's with a 5-letter code. Begin campaign is the local game.</em></div>
+   <div class="mpmenu"><button class="b" id="homeback">‹ Main menu</button></div>
    <p class="foot">Left click selects (drag a box to select units) · middle mouse drag pans · wheel zooms · WASD or arrows pan · right-click moves the selected divisions · Z paints a front line · Space pauses · Esc clears.</p>
    <p class="foot">Placeholder map and units. Geography from Natural Earth (public domain). Provinces follow 1939 administrative borders and are cut into tiles; nothing is taken from any other game.</p>
   </div>
@@ -1026,7 +1083,7 @@ function updatePickBar(){const el=$('pickbar');if(state!='game'||!pickMode){el.c
  el.innerHTML=flagHTML(candG,'pf')+'<span>Play as <b>'+M.groups[candG].n+'</b>? <em>'+rankOf(candG)+'</em></span><button class="b on" id="pbok">Play</button><button class="b" id="pbno">Cancel</button>';
  $('pbok').onclick=confirmPick;$('pbno').onclick=()=>{candG=-1;updatePickBar();dirty=true}}
 function confirmPick(){if(!pickMode||candG<0||tw)return;player=candG;pickMode=false;candG=-1;updateMe();updatePickBar();tween(()=>capCam(player),1400,()=>{clampView()})}
-function begin(){if(!ready||state!='menu')return;if(scnI!=pickI)setScenario(pickI);resetGame();resetArmies();buildUnits();player=menuG;pickMode=player<0;candG=-1;
+function begin(){if(!ready||state!='menu')return;homeShow(false);if(scnI!=pickI)setScenario(pickI);resetGame();resetArmies();buildUnits();player=menuG;pickMode=player<0;candG=-1;
  state='game';$('menu').classList.add('hide');$('hud').classList.remove('hide');updateMe();updatePickBar();
  tween(player>=0?()=>capCam(player):fitCam,2200,()=>{clampView()})}
 function toMenu(){if(state!='game')return;state='menu';closeDW();gpaused=true;resetArmies();UNITS=[];hoverU=null;player=-1;pickMode=false;candG=-1;menuG=-1;menuHG=-1;selP=-1;selT=-1;selU=[];info();$('tip').style.display='none';$('legend').style.display='none';$('leg').classList.remove('on');
@@ -1253,6 +1310,14 @@ const TICK_H=2,SPD=[1000,500,250,125,50]; /* real milliseconds per tick at speed
 const MN=['January','February','March','April','May','June','July','August','September','October','November','December'];
 const ICO_PLAY='<svg viewBox="0 0 12 12"><path d="M2.5 1.2v9.6L10.5 6z"/></svg>',ICO_PAUSE='<svg viewBox="0 0 12 12"><path d="M2.2 1.2h2.7v9.6H2.2zM7.1 1.2h2.7v9.6H7.1z"/></svg>';
 let GT=0,G0=Date.UTC(1939,7,1),gspeed=3,gpaused=true,gacc=0,glast=0;
+
+/* ---------- main menu ----------
+   Title screen order: main menu -> Single player (the start date / nation screen with Begin campaign) or Multiplayer (the room box).
+   In-game Menu goes back to the single player screen, leaving an online room goes back to the main menu. */
+let HOME=true;
+function homeShow(on){HOME=on;$('home').classList.toggle('off',!on);if(on)dirty=true}
+/* while the main menu is up, the title screen underneath must not react to keys (Enter would start a campaign) */
+for(const ev of['keydown','keyup'])addEventListener(ev,e=>{if(HOME&&$('mp').classList.contains('hide'))e.stopImmediatePropagation()},true);
 const MP={on:false,role:null,started:false,code:'',peer:null,conns:new Map(),host:null,name:'',players:[],scn:0,lastUV:-1,lastSend:0};
 function resetGame(){MOVING=0;MOVEA=1;for(const k in BAR)delete BAR[k];GT=0;gacc=0;glast=0;gpaused=true;gspeed=3;const m=M.scn[scnI].date.match(/(\d+)\s+(\w+)\s+(\d+)/);if(m){const mi=MN.indexOf(m[2]);if(mi>=0)G0=Date.UTC(+m[3],mi,+m[1])}sysReset();renderClock()}
 function renderClock(){const t=new Date(G0+GT*TICK_H*36e5),sp=$('gspd');
@@ -2612,7 +2677,7 @@ function mpNations(){const sc=M.scn[MP.scn],has=new Set(sc.own),maj=majorsOf(MP.
  return[...maj,...all.filter(g=>!maj.includes(g)).sort((a,b)=>M.groups[a].n.localeCompare(M.groups[b].n))]}
 function mpMsg(t,err,id){const el=$(id||'mpmsg');el.textContent=t||'';el.className=err?'err':''}
 function mpShow(on){$('mp').classList.toggle('hide',!on)}
-function mpPane(lobby){$('mpmain').classList.toggle('hide',lobby);$('mplobby').classList.toggle('hide',!lobby);$('mpt').textContent=lobby?'Room':'Play online'}
+function mpPane(lobby){$('mpmain').classList.toggle('hide',lobby);$('mplobby').classList.toggle('hide',!lobby);$('mpt').textContent=lobby?'Room':'Multiplayer'}
 
 /* sending */
 function mpSend(m){if(!MP.on)return;if(MP.role=='host'){for(const c of MP.conns.values())if(c.open)c.send(m)}else if(MP.host&&MP.host.open)MP.host.send(m)}
@@ -2697,7 +2762,7 @@ function mpGo(scn,g,picks){if(!(g>=0)){mpLeave(true);return}MP.started=true;for(
  mpShow(false);selectScn(scn);pickI=scn;menuG=g;MP.lastUV=-1;begin();mpBadge();setTimeout(()=>mpUnitsOut(true),250)}
 function mpLeave(quiet){const was=MP.on;try{for(const c of MP.conns.values())c.close()}catch(e){}try{if(MP.host)MP.host.close()}catch(e){}try{if(MP.peer)MP.peer.destroy()}catch(e){}
  MP.on=false;MP.role=null;MP.started=false;MP.peer=null;MP.host=null;MP.conns=new Map();MP.players=[];MP.code='';
- mpPane(false);mpMsg('');mpShow(false);$('mpb').classList.add('hide');if(was&&state=='game')toMenu()}
+ mpPane(false);mpMsg('');mpShow(false);$('mpb').classList.add('hide');if(was&&state=='game')toMenu();homeShow(true)}
 
 /* clock */
 function mpClockCmd(p,s){if(MP.role=='host'){mpClockApply(p,s);mpSend({t:'clk',p:gpaused,s:gspeed,gt:GT})}else mpSend({t:'clkreq',p,s})}
@@ -2722,7 +2787,8 @@ function mpActIn(m){if(!ACTS[m.id]||!(m.a>=0)||!(m.tg>=0)||m.a==player)return;le
 setInterval(()=>{if(MP.on&&MP.started)mpUnitsOut()},80);
 
 /* wiring */
-function mpReady(){const b=$('mpopen');b.disabled=false;
+function mpReady(){const b=$('mpopen');b.disabled=false;$('hsp').disabled=false;$('hload').textContent='Map ready · '+P.length.toLocaleString()+' tiles';if(!new URLSearchParams(location.search).get('room'))$('hsp').focus({preventScroll:true});
+ $('hsp').onclick=()=>{homeShow(false);setTimeout(()=>$('begin').focus({preventScroll:true}),60)};$('homeback').onclick=()=>{homeShow(true);setTimeout(()=>$('hsp').focus({preventScroll:true}),60)};
  try{$('mpname0').value=localStorage.getItem('invicta.mp.name')||''}catch(e){}
  b.onclick=()=>{mpPane(MP.on);mpShow(true);if(!MP.on)setTimeout(()=>$('mpcode').focus(),30)};
  $('mpclose').onclick=()=>mpShow(false);
