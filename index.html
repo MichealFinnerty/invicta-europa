@@ -562,7 +562,7 @@ body.ab #toast{bottom:150px}body.fm #toast{bottom:246px}
    <div class="who" id="who"></div>
    <button id="begin" disabled>Loading map…</button>
    <div class="mpmenu"><button class="b" id="homeback">‹ Main menu</button></div>
-   <p class="foot">Left click selects (drag a box to select units) · middle mouse drag pans · wheel zooms · WASD or arrows pan · right-click moves the selected divisions · Z draws a front (click or Shift+click a border for the whole border with that nation, drag along it for part) · Space pauses · Esc clears.</p>
+   <p class="foot">Left click selects (drag a box to select units) · middle mouse drag pans · wheel zooms · WASD or arrows pan · right-click moves the selected divisions · Z draws a front (click or Shift+click a border for the whole front up to the sea or a neutral nation, drag along it for part) · Space pauses · Esc clears.</p>
    <p class="foot">Placeholder map and units. Geography from Natural Earth (public domain). Provinces follow 1939 administrative borders and are cut into tiles; nothing is taken from any other game.</p>
   </div>
  </div>
@@ -1151,7 +1151,7 @@ cv.addEventListener('pointermove',e=>{if(state!='game')return;const sx=e.clientX
  if(hu){t.style.display='block';t.style.left=(e.clientX+14)+'px';t.style.top=(e.clientY+14)+'px';t.textContent=(()=>{const n=stackOf(hu).units.length;return n>1?n+' × '+divName(hu.g,hu.tpl,1).slice(ORD(1).length+1)+' · '+M.groups[hu.g].n+' · '+PV[hu.p].name:hu.n+' · '+M.groups[hu.g].n+' · strength '+hu.s+'%'})()}else if(h>=0){const p=P[h];t.style.display='block';t.style.left=(e.clientX+14)+'px';t.style.top=(e.clientY+14)+'px';t.textContent=pickMode?M.groups[p.g].n+' · '+rankOf(p.g)+' · click to choose':PV[p.r].name+(M.pop?' · pop '+fmtPopS(M.pop[p.r]):'')+' · '+TN[p.t]+' · '+M.groups[p.g].n+' · tile #'+p.i}else t.style.display='none'});
 cv.addEventListener('pointerup',e=>{
  if(od||(om&&om.s)){omUp(e);return}
- if(fPaint){const q=fPaint;fPaint=null;if(fMode){if(q.r0<0)toast('Start on a lit border: click it for the whole border with that nation, or drag along it for part of it');else if(!q.moved)foeToggle(q.r0,q.erase);else if(q.e1>=0&&q.e1!==q.e0)segApply(q);else toast('Drag along the border to take just a stretch of it')}renderArmyBar();dirty=true;return}
+ if(fPaint){const q=fPaint;fPaint=null;if(fMode){if(q.r0<0)toast('Start on a lit border: click it for the whole front up to the sea or a neutral nation, or drag along it for part of it');else if(!q.moved)foeToggle(q.r0,q.erase);else if(q.e1>=0&&q.e1!==q.e0)segApply(q);else toast('Drag along the border to take just a stretch of it')}renderArmyBar();dirty=true;return}
  if(pan&&(e.button===1||pan.touch)){const tap=pan.touch&&!pan.moved;endPan();if(tap&&state=='game'){if(cMode)cClick(e.clientX,e.clientY,false);else clickSelect(e.clientX,e.clientY,e.ctrlKey||e.metaKey)}return}
  if(sb&&e.button===0){const b=sb;endBox();if(state=='game'){if(b.on){if(!pickMode)boxSelect(b)}else clickSelect(e.clientX,e.clientY,e.ctrlKey||e.metaKey)}dirty=true}});
 cv.addEventListener('pointercancel',()=>{fPaint=null;od=null;if(om)om.s=null;endPan();endBox();dirty=true});
@@ -1469,12 +1469,12 @@ function segApply(q){const A=fMode.a,R=RUNS[q.r0],ed=segEdgesOf(R,q.e0,q.e1);let
  for(const i of ed){km+=edgeKm(BE[i]);if(q.erase)A.fl.delete(i);else{A.fl.add(i);for(const o of ARMIES)if(o!==A&&o.g==A.g)o.fl.delete(i)}}
  A.path=null;toast((q.erase?'Front line removed: ':A.name+' holds ')+Math.round(km).toLocaleString()+' km of the border with '+gname(runFoe(A,R)));fAfter()}
 function frontAuto(A,mode){buildBorders();let n=0,km=0;
- for(const R of RUNS){if(R.g1!=A.g&&R.g2!=A.g)continue;const foe=runFoe(A,R);if(friendly(A.g,foe)||(mode=='war'&&!atWar(A.g,foe)))continue;n++;km+=R.km;for(const i of R.edges){A.fl.add(i);for(const o of ARMIES)if(o!==A&&o.g==A.g)o.fl.delete(i)}}
+ for(const R of RUNS){if(!R.own)continue;const foe=runFoe(A,R);if(friendly(A.g,foe)||(mode=='war'&&!atWar(A.g,foe)))continue;n++;km+=R.km;for(const i of R.edges){A.fl.add(i);for(const o of ARMIES)if(o!==A&&o.g==A.g)o.fl.delete(i)}}
  A.path=null;if(!n)toast(mode=='war'?'Your nation is not at war with a neighbour yet (Diplomacy: G). "All hostile" fronts every unfriendly border':'No hostile border to hold');
  else toast(A.name+' holds '+n+' border'+(n==1?'':'s')+' · '+Math.round(km).toLocaleString()+' km');fAfter()}
 /* an offensive line or spearhead with no front line behind it draws the front on the borders of the nations it enters, so it can be drawn straight away */
 function autoFront(A,tl){buildBorders();const foes=new Set(tl.map(t=>P[t].g).filter(g=>!friendly(A.g,g)));if(!foes.size)return false;ensureFront(A);let n=0;
- for(const R of RUNS){if(R.g1!=A.g&&R.g2!=A.g)continue;if(!foes.has(runFoe(A,R)))continue;n++;for(const i of R.edges){A.fl.add(i);for(const o of ARMIES)if(o!==A&&o.g==A.g)o.fl.delete(i)}}
+ for(const R of RUNS){if(!R.own)continue;if(![...R.foes].some(f=>foes.has(f)))continue;n++;for(const i of R.edges){A.fl.add(i);for(const o of ARMIES)if(o!==A&&o.g==A.g)o.fl.delete(i)}}
  if(!n)return false;for(const o of ARMIES)o.path=null;deployArmy(A);toast(A.name+' takes the border with '+[...foes].map(gname).join(', ')+' as its front line');return true}
 function fCmd(d){if(!fMode)return false;
  if(d=='fauto'){frontAuto(fMode.a,'all');return true}if(d=='fwar'){frontAuto(fMode.a,'war');return true}
@@ -1524,27 +1524,37 @@ function tileRings(t){let r=TRC.get(t);if(r)return r;r=M.tiles[t][4].map(a=>{let
 const dseg2=(px,py,x1,y1,x2,y2)=>{const dx=x2-x1,dy=y2-y1,L=dx*dx+dy*dy;let t=L?((px-x1)*dx+(py-y1)*dy)/L:0;t=t<0?0:t>1?1:t;const ex=x1+t*dx-px,ey=y1+t*dy-py;return ex*ex+ey*ey};
 const nearRing=(rings,x,y,e2)=>{for(const vs of rings)for(let k=0,n=vs.length;k<n;k++){const p=vs[k],q=vs[k+1<n?k+1:0];if(dseg2(x,y,p[0],p[1],q[0],q[1])<=e2)return true}return false};
 const edgeKm=e=>{const dx=e.x2-e.x1,dy=e.y2-e.y1,lat=(LN-(e.y1+e.y2)/2)*Math.PI/180;return Math.hypot(dx*111.32*Math.cos(lat),dy*110.57)};
-function buildBorders(){const key=scnI+':'+player;if(BE&&BKEY===key)return;BKEY=key;const g0=player;BE=[];
- for(let a=0;a<P.length;a++){const ga=P[a].g;for(const b of nbr[a]){if(b<a)continue;const gb=P[b].g;if(ga===gb||(ga!==g0&&gb!==g0))continue;const ra=tileRings(a),rb=tileRings(b);
+/* The front is the line between the friendly side (your nation, its faction, overlord and subjects) and a hostile or neutral nation. A run is one connected stretch of it
+   against the same foe (every foe you are at war with counts as one), so it ends where it meets the sea or a nation you are not fighting. */
+function bSig(){const g0=player;return scnI+':'+player+':'+ALIVE.map(g=>(g==g0||friendly(g0,g)?1:0)+(atWar(g0,g)?2:0)).join('')}
+const ekey=e=>e.a+'/'+e.b+'/'+Math.round(e.x1*500)+'/'+Math.round(e.y1*500)+'/'+Math.round(e.x2*500)+'/'+Math.round(e.y2*500);
+function litRuns(){const rs=[];RUNS.forEach((R,i)=>{if(R.own)rs.push(i)});const acc=new Path2D();for(const i of rs)acc.addPath(runPath(RUNS[i]));return{rs,acc}}
+function buildBorders(){const key=bSig();if(BE&&BKEY===key)return;
+ const held=BE?[...ARMIES,...GRPS].filter(x=>x.fl.size).map(x=>[x,[...x.fl].map(i=>BE[i]).filter(Boolean).map(ekey)]):[];
+ BKEY=key;const g0=player,FR=x=>x===g0||friendly(g0,x);BE=[];
+ for(let a=0;a<P.length;a++){const ga=P[a].g;for(const b of nbr[a]){if(b<a)continue;const gb=P[b].g;if(ga===gb||FR(ga)===FR(gb))continue;const ra=tileRings(a),rb=tileRings(b);
   for(const vs of ra)for(let k=0,n=vs.length;k<n;k++){const p=vs[k],q=vs[k+1<n?k+1:0],dx=q[0]-p[0],dy=q[1]-p[1],L=Math.hypot(dx,dy);if(!L)continue;const m=Math.max(1,Math.ceil(L/3)),f=[];
    for(let i=0;i<=m;i++)f.push(nearRing(rb,p[0]+dx*i/m,p[1]+dy*i/m,9));
-   let st=-1;for(let i=0;i<m;i++){const ok=f[i]&&f[i+1];if(ok&&st<0)st=i;if(st>=0&&(!ok||i==m-1)){const en=ok?m:i,t0=st/m,t1=en/m;BE.push({a,b,x1:(p[0]+dx*t0)*Q,y1:(p[1]+dy*t0)*Q,x2:(p[0]+dx*t1)*Q,y2:(p[1]+dy*t1)*Q});st=-1}}}}}
+   let st=-1;for(let i=0;i<m;i++){const ok=f[i]&&f[i+1];if(ok&&st<0)st=i;if(st>=0&&(!ok||i==m-1)){const en=ok?m:i,t0=st/m,t1=en/m;BE.push({a,b,f:FR(ga)?a:b,o:FR(ga)?b:a,x1:(p[0]+dx*t0)*Q,y1:(p[1]+dy*t0)*Q,x2:(p[0]+dx*t1)*Q,y2:(p[1]+dy*t1)*Q});st=-1}}}}}
  /* a "run" is one connected stretch of border between the same two nations; clicking a border in front mode paints a whole run */
- const par=BE.map((_,i)=>i),fd=i=>{while(par[i]!==i){par[i]=par[par[i]];i=par[i]}return i},H=new Map(),CS=.1,TH2=.03*.03;
- BE.forEach((e,i)=>{const ga=P[e.a].g,gb=P[e.b].g,pg=ga<gb?ga*256+gb:gb*256+ga;for(const[x,y]of[[e.x1,e.y1],[e.x2,e.y2]]){const cx=Math.floor(x/CS),cy=Math.floor(y/CS);
+ const par=BE.map((_,i)=>i),fd=i=>{while(par[i]!==i){par[i]=par[par[i]];i=par[i]}return i},H=new Map(),CS=.1,TH2=.045*.045;
+ BE.forEach((e,i)=>{const ga=P[e.a].g,gb=P[e.b].g,pg=(()=>{const fo=FR(ga)?gb:ga;return atWar(g0,fo)?'W':fo})();for(const[x,y]of[[e.x1,e.y1],[e.x2,e.y2]]){const cx=Math.floor(x/CS),cy=Math.floor(y/CS);
   for(let dx=-1;dx<=1;dx++)for(let dy=-1;dy<=1;dy++){const l=H.get(pg+':'+(cx+dx)+':'+(cy+dy));if(l)for(const o of l)if((o.x-x)**2+(o.y-y)**2<=TH2){const u=fd(i),v=fd(o.i);if(u!==v)par[u]=v}}
   const kk=pg+':'+cx+':'+cy;(H.get(kk)||H.set(kk,[]).get(kk)).push({i,x,y})}});
  const tot=new Map();BE.forEach((e,i)=>{const r=fd(i);tot.set(r,(tot.get(r)||0)+edgeKm(e))});
  const NB=[],NR=[];BE.forEach((e,i)=>{const r=fd(i);if(tot.get(r)>=2.5){NB.push(e);NR.push(r)}});BE=NB;
  RUN=new Int32Array(BE.length);RUNS=[];const rid=new Map();
- BE.forEach((e,i)=>{const r=NR[i];let id=rid.get(r);if(id===undefined){id=RUNS.length;rid.set(r,id);const ga=P[e.a].g,gb=P[e.b].g;RUNS.push({edges:[],g1:Math.min(ga,gb),g2:Math.max(ga,gb),len:0,km:0,path:null,mid:i})}
-  RUN[i]=id;const R=RUNS[id];R.edges.push(i);R.len+=Math.hypot(e.x2-e.x1,e.y2-e.y1);R.km+=edgeKm(e)});
+ BE.forEach((e,i)=>{const r=NR[i];let id=rid.get(r);if(id===undefined){id=RUNS.length;rid.set(r,id);RUNS.push({edges:[],foes:new Set(),own:false,foe:-1,len:0,km:0,path:null,mid:i})}
+  RUN[i]=id;const R=RUNS[id];R.edges.push(i);R.foes.add(P[e.o].g);if(P[e.f].g===g0)R.own=true;R.len+=Math.hypot(e.x2-e.x1,e.y2-e.y1);R.km+=edgeKm(e)});
  for(const R of RUNS){let sx=0,sy=0;for(const i of R.edges){const e=BE[i];sx+=e.x1+e.x2;sy+=e.y1+e.y2}sx/=2*R.edges.length;sy/=2*R.edges.length;let bd=1e9;for(const i of R.edges){const e=BE[i],d=((e.x1+e.x2)/2-sx)**2+((e.y1+e.y2)/2-sy)**2;if(d<bd){bd=d;R.mid=i}}}
- BGRID=new Map();BE.forEach((e,i)=>{for(let cx=Math.floor(Math.min(e.x1,e.x2)/.5);cx<=Math.floor(Math.max(e.x1,e.x2)/.5);cx++)for(let cy=Math.floor(Math.min(e.y1,e.y2)/.5);cy<=Math.floor(Math.max(e.y1,e.y2)/.5);cy++){const k=cx*4096+cy;(BGRID.get(k)||BGRID.set(k,[]).get(k)).push(i)}})}
+ for(const R of RUNS){R.foe=P[BE[R.mid].o].g;for(const i of R.edges)BE[i].ok=R.own}
+ BGRID=new Map();BE.forEach((e,i)=>{for(let cx=Math.floor(Math.min(e.x1,e.x2)/.5);cx<=Math.floor(Math.max(e.x1,e.x2)/.5);cx++)for(let cy=Math.floor(Math.min(e.y1,e.y2)/.5);cy<=Math.floor(Math.max(e.y1,e.y2)/.5);cy++){const k=cx*4096+cy;(BGRID.get(k)||BGRID.set(k,[]).get(k)).push(i)}});
+ if(held.length){const km=new Map();BE.forEach((e,i)=>km.set(ekey(e),i));for(const[x,ks]of held){x.fl=new Set(ks.map(k=>km.get(k)).filter(v=>v!==undefined));x.path=null}FRQ=true}
+ if(fMode){const L=litRuns();fMode.runs=L.rs;fMode.acc=L.acc;fHot=-1}}
 function nearEdges(x,y,r){const out=[],seen=new Set();
  for(let cx=Math.floor((x-r)/.5);cx<=Math.floor((x+r)/.5);cx++)for(let cy=Math.floor((y-r)/.5);cy<=Math.floor((y+r)/.5);cy++){const l=BGRID.get(cx*4096+cy);if(!l)continue;
   for(const i of l){if(seen.has(i))continue;seen.add(i);const e=BE[i],dx=e.x2-e.x1,dy=e.y2-e.y1,L2=dx*dx+dy*dy;let t=L2?((x-e.x1)*dx+(y-e.y1)*dy)/L2:0;t=t<0?0:t>1?1:t;const px=e.x1+t*dx-x,py=e.y1+t*dy-y;if(px*px+py*py<=r*r)out.push(i)}}return out}
-const frontOK=(A,e)=>{const ga=P[e.a].g,gb=P[e.b].g;return(ga==A.g||gb==A.g)&&!friendly(A.g,ga==A.g?gb:ga)};
+const frontOK=(A,e)=>e.ok&&!friendly(A.g,P[e.o].g);
 function brush(sx,sy,erase){const A=fMode.a,r=15/Z;let ch=false;
  for(const i of nearEdges((sx-ox)/Z,(sy-oy)/Z,r)){if(!frontOK(A,BE[i]))continue;
   if(erase){if(A.fl.delete(i))ch=true}else if(!A.fl.has(i)){A.fl.add(i);ch=true;for(const o of ARMIES)if(o!==A&&o.g==A.g&&o.fl.delete(i))o.path=null}}
@@ -1581,9 +1591,9 @@ function hotRun(sx,sy){const x=(sx-ox)/Z,y=(sy-oy)/Z,A=fMode.a;let best=-1,bd=1e
  for(const i of nearEdges(x,y,17/Z)){const e=BE[i];if(!frontOK(A,e))continue;const dx=e.x2-e.x1,dy=e.y2-e.y1,L2=dx*dx+dy*dy;let t=L2?((x-e.x1)*dx+(y-e.y1)*dy)/L2:0;t=t<0?0:t>1?1:t;const px=e.x1+t*dx-x,py=e.y1+t*dy-y,d=px*px+py*py;if(d<bd){bd=d;best=i}}
  HEDGE=best;return best<0?-1:RUN[best]}
 const runState=(A,R)=>{let n=0;for(const i of R.edges)if(A.fl.has(i))n++;return{n,m:R.edges.length}};
-const runFoe=(A,R)=>R.g1==A.g?R.g2:R.g1;
+const runFoe=(A,R)=>R.foe;
 /* shift+click: every stretch of border with that nation, however many pieces it is cut into by other nations' borders and junctions */
-const foeRuns=id=>{const A=fMode.a,foe=runFoe(A,RUNS[id]);return fMode.runs.filter(i=>runFoe(A,RUNS[i])==foe)};
+const foeRuns=id=>[id];
 const hotIds=()=>fHot<0?[]:foeRuns(fHot);
 function foeToggle(id,erase){const A=fMode.a,ids=foeRuns(id),foe=M.groups[runFoe(A,RUNS[id])].n;let n=0,m=0,km=0;
  for(const r of ids){const st=runState(A,RUNS[r]);n+=st.n;m+=st.m;km+=RUNS[r].km}
@@ -1618,7 +1628,7 @@ function frontWatch(){FRQ=false;if(FWBUSY||state!='game'||!BE||!ARMIES.length)re
 function deployArmy(A,auto){if(!A.fl.size||!BE)return;const list=frontList(A,!auto);if(!list.length)return;if(!auto)for(const u of list)u.adv=0;
  const seg=[];let total=0;for(const c of lineChains([...A.fl]))for(let i=0;i<c.eds.length;i++){const a=c.pts[i],b=c.pts[i+1],l=Math.hypot(b[0]-a[0],b[1]-a[1]);seg.push([c.eds[i],total,total+l]);total+=l}
  if(!seg.length||total<=0)return;
- const N=list.length,tg=[];let k=0;for(let j=0;j<N;j++){const d=total*(j+.5)/N;while(k<seg.length-1&&seg[k][2]<d)k++;const e=BE[seg[k][0]];tg.push(P[e.a].g==A.g?e.a:e.b)}
+ const N=list.length,tg=[];let k=0;for(let j=0;j<N;j++){const d=total*(j+.5)/N;while(k<seg.length-1&&seg[k][2]<d)k++;const e=BE[seg[k][0]];tg.push(e.f)}
  const dest=ospread(A,list,tg);
  const stuck=list.filter(u=>!dest.has(u)),r=issueMoves(list.filter(u=>dest.has(u)),u=>dest.get(u));r.fail+=stuck.length;for(const u of list)u.man=0;
  A.slot=new Map();for(const u of list)A.slot.set(u.id,dest.has(u)?dest.get(u):-1);A.fsig=frontSig(A,list);
@@ -1626,13 +1636,13 @@ function deployArmy(A,auto){if(!A.fl.size||!BE)return;const list=frontList(A,!au
  if(r.ok)toast(A.name+' · '+r.ok+(r.ok==1?' division':' divisions')+' moving to the front line · ETA '+fmtEta(r.maxH)+(r.fail?' · '+r.fail+' cannot reach it by land':'')+(gpaused?' · paused, press Space':''));
  else if(r.fail&&!r.still)toast('No land route to the front line');else toast(A.name+' is already on its front line'+(r.fail?' · '+r.fail+' cannot reach it by land':''))}
 function startFront(){if(state!='game'||player<0||pickMode)return;if(fMode){endFront(true);return}
- const G0=selGroup();if(G0){buildBorders();const rs=[];RUNS.forEach((R,i)=>{if(R.g1==G0.g||R.g2==G0.g)rs.push(i)});if(!rs.length){toast('This nation has no land border to hold a front on');return}
+ const G0=selGroup();if(G0){buildBorders();const rs=[];RUNS.forEach((R,i)=>{if(R.own)rs.push(i)});if(!rs.length){toast('This nation has no land border to hold a front on');return}
   if(om)endOrder(true);G0.fl=new Set();for(const a of grpArmies(G0)){ensureFront(a);for(const i of a.fl)G0.fl.add(i)}
   const acc=new Path2D();for(const i of rs)acc.addPath(runPath(RUNS[i]));fMode={a:G0,runs:rs,acc};fHot=-1;closeGenMenu();$('tip').style.display='none';cv.style.cursor='crosshair';renderFmode();dirty=true;return}
  const ar=[...new Set(selU.filter(u=>u.g==player).map(u=>u.army).filter(Boolean))];
  if(!ar.length){toast('Select divisions that are in an army first: select them and click +');return}
  if(ar.length>1){toast('Select divisions from a single army to paint its front line');return}
- buildBorders();const A0=ARMIES.find(a=>a.id==ar[0]),rs=[];RUNS.forEach((R,i)=>{if(R.g1==A0.g||R.g2==A0.g)rs.push(i)});
+ buildBorders();const A0=ARMIES.find(a=>a.id==ar[0]),rs=[];RUNS.forEach((R,i)=>{if(R.own)rs.push(i)});
  if(!rs.length){toast('This nation has no land border to hold a front on');return}
  if(om)endOrder(true);ensureFront(A0);
  const acc=new Path2D();for(const i of rs)acc.addPath(runPath(RUNS[i]));
@@ -1654,7 +1664,7 @@ function drawFronts(){if(!ARMIES.length&&!fMode)return;const c=ctx;
  /* name plates on the longer borders, on the neighbour's side */
  if(fMode){const A=fMode.a;c.font='500 10.5px Oswald,sans-serif';c.textAlign='left';c.textBaseline='middle';
   for(const id of fMode.runs){const R=RUNS[id];if(R.len*Z<110&&id!==fHot)continue;const e=BE[R.mid],mx=((e.x1+e.x2)/2)*Z+ox,my=((e.y1+e.y2)/2)*Z+oy;if(mx<-70||my<-30||mx>CW+70||my>CH+30)continue;
-   const g=runFoe(A,R),own=P[e.a].g==A.g?e.a:e.b,foe=own==e.a?e.b:e.a;let nx=-(e.y2-e.y1),ny=e.x2-e.x1;const L=Math.hypot(nx,ny)||1;nx/=L;ny/=L;if(nx*(P[foe].cx-P[own].cx)+ny*(P[foe].cy-P[own].cy)<0){nx=-nx;ny=-ny}
+   const g=runFoe(A,R),own=e.f,foe=e.o;let nx=-(e.y2-e.y1),ny=e.x2-e.x1;const L=Math.hypot(nx,ny)||1;nx/=L;ny/=L;if(nx*(P[foe].cx-P[own].cx)+ny*(P[foe].cy-P[own].cy)<0){nx=-nx;ny=-ny}
    const t=M.groups[g].n.toUpperCase(),w=c.measureText(t).width+28,x=mx+nx*22,y=my+ny*22;
    rr(c,x-w/2,y-9.5,w,19,4);c.fillStyle='rgba(10,12,16,.92)';c.fill();c.lineWidth=1;c.strokeStyle=id==fHot?'rgba(255,255,255,.95)':'rgba(255,255,255,.32)';c.stroke();
    c.beginPath();c.arc(x-w/2+9,y,4,0,6.2832);c.fillStyle='rgb('+GC[g].map(Math.round).join()+')';c.fill();c.lineWidth=1;c.strokeStyle='rgba(0,0,0,.7)';c.stroke();
@@ -2007,7 +2017,7 @@ const OIC={
 const OBTN=[['nav','Naval','Naval invasion: pick a port to launch from, then the enemy coast to land on',''],['navh','Harbour','Naval invasion with a floating harbour (needs one in the stockpile)',''],['par','Paradrop','Paradrop: pick an airfield, then a drop point in range',''],
  ['front','Front','Front line: paint it along a border','Z'],['off','Offensive','Offensive line: draw a line through the enemy tiles to take','X'],['spear','Spearhead','Spearhead: a narrow path to one objective','⇧X'],['fall','Fallback','Fallback line: a defensive line in your own territory','C'],['garr','Defense','Area defense: guard cities, ports and coast of whole provinces','V']];
 const ostat=(A,o)=>o.k=='front'?(()=>{const m=frontManned(A);return m.n&&m.on<m.n?'manning · '+m.on+'/'+m.n+' on post':'holding the border'})():o.k=='off'?['planned','advancing','taken'][o.st]:o.k=='spear'?['planned','advancing','reached'][o.st]:o.k=='fall'?'holding':o.k=='garr'?o.provs.size+' province'+(o.provs.size==1?'':'s')+(o.need?' · '+o.need+' sites':''):o.k=='nav'?['planned','preparing · '+Math.ceil((o.prep||0)*TICK_H/24)+' d','at sea','landed'][o.st]:['planned','flying','landed'][o.st];
-const ohint=()=>{const m=om;if(fMode)return'Click a lit border to paint the whole border with that nation (Shift+click does the same) · drag to paint part · Alt-drag trims it · Done (Z) sends the army to the line';if(!m)return delMode?'Click an order on the map to delete it · right-click the Delete button deletes them all':asgOn()?'Click an order on the map to assign the selected divisions to it · right-click an order selects its divisions':editOn()?'Drag a corner of a line to move it · Alt-drag along the front line trims it':'Pick an order, then draw it on the map';
+const ohint=()=>{const m=om;if(fMode)return'Click a lit border to paint the front up to the sea or a neutral nation, allies included (Shift+click does the same) · drag to paint part · Alt-drag trims it · Done (Z) sends the army to the line';if(!m)return delMode?'Click an order on the map to delete it · right-click the Delete button deletes them all':asgOn()?'Click an order on the map to assign the selected divisions to it · right-click an order selects its divisions':editOn()?'Drag a corner of a line to move it · Alt-drag along the front line trims it':'Pick an order, then draw it on the map';
  return m.k=='off'?'Drag a line through the enemy tiles you want to take · arrows from your front line are drawn for you':m.k=='spear'?'Drag a narrow path, tile after tile, through the enemy beyond your front line':m.k=='fall'?'Drag a line through territory you control · the divisions deploy behind it and hold':
   m.k=='garr'?'Click provinces to guard (drag to paint) · tick what the divisions should hold':m.k=='nav'?(m.base==null?'Click a port (turquoise stripes) to launch from':'Right-click the enemy coast tile to invade · up to '+NAVCAP+' divisions, '+NAVPLANS+' plan at a time'):(m.base==null?'Click an airfield (star) to fly from':'Right-click a drop point inside the range ('+PARARANGE+' km)')};
 function renderGroupBar(G){const el=$('obar');if(fMode&&fMode.a!==G){endFront(true);return}if(om){endOrder(true);return}
@@ -2946,6 +2956,6 @@ function mpReady(){const b=$('mpopen');b.disabled=false;$('hsp').disabled=false;
  /* typing in the room box must not trigger the title screen's shortcuts (Enter = begin, arrows = start date) */
  for(const ev of['keydown','keyup'])$('mp').addEventListener(ev,e=>{if(e.key=='Escape'&&ev=='keydown'&&!MP.on)mpShow(false);e.stopPropagation()});
  const room=new URLSearchParams(location.search).get('room');if(room&&/^[A-Za-z0-9]{5}$/.test(room)){mpPane(false);mpShow(true);$('mpcode').value=room.toUpperCase();$('mpcode').focus()}}
-window.__invicta={map:{get mi(){return mi},get DFOC(){return DFOC},setMap,dipCat,dFoc,showDipMap,diploAt,DC,S,ALIVE:()=>ALIVE,opinion,get DWk(){return DW.kind},get DWsel(){return DW.sel.dip}},cmd:{get GRPS(){return GRPS},groupAct,groupable,selGroup,makeUnit,splitGroup,grpArmies,ungroup,setGeneral,frontAuto,segApply,segEdgesOf,joinArmy,reinforce,depArmy,get DEPA(){return DEPA},planStat,createArmy,renderArmyBar,get HEDGE(){return HEDGE}},tl:{get P(){return P},get PV(){return PV},get nbr(){return nbr},gname,atWar,friendly},ord:{sel:l=>{selU=l;selP=-1;selT=-1;info();dirty=true},assignGeneral,genList,get A(){return selArmy()},AO,ordOf,unitsFor,pickOrder,execArmy,haltArmy,mkOff,mkSpear,mkFall,tryNav,tryPara,seaRoute,coastT,portSet,airSet,garrTiles,finishGarr,renderOrders,exercise,planDay,orderTick,dropOrder,dropAll,assignTo,unassignUnits,hitOrder,get om(){return om},set om(v){om=v},get delMode(){return delMode},set delMode(v){delMode=v},get asgTog(){return asgTog},set asgTog(v){asgTog=v},get editTog(){return editTog},set editTog(v){editTog=v},hold:()=>{asgHeld=true},release:()=>{asgHeld=false},ospread,newOrder,omDown,omMove,omUp,seaGrid,NAVCAP,PARARANGE,ARMIES:()=>ARMIES},bench:n=>{const t0=performance.now();for(let i=0;i<n;i++)draw();return(performance.now()-t0)/n},get Z(){return Z},get ox(){return ox},get oy(){return oy},step:stepCam,hold:k=>held.add(k),release:k=>held.delete(k),zoomBy,get vx(){return vx},get state(){return state},get ready(){return ready},cam:(cx,cy,z)=>{setCam(cx,cy,z);clampView()},begin,toMenu,tw:()=>!!tw,pick:i=>{pickI=i},get player(){return player},get pickMode(){return pickMode},get menuG(){return menuG},get cand(){return candG},choose:g=>{menuG=g;syncFlags();updateWho()},scn:selectScn,click:clickSelect,confirm:confirmPick,get units(){return UNITS},get stacks(){return stacks().list},findPath,orderMove,get moving(){return MOVING},provTile:nm=>{const v=PV.find(x=>x.name==nm);let b=v.tiles[0],bd=1e9;for(const t of v.tiles){const d=(P[t].cx-wx(v.lx))**2+(P[t].cy-wy(v.ly))**2;if(d<bd){bd=d;b=t}}return{t:b,cx:P[b].cx,cy:P[b].cy}},get armies(){return ARMIES},lineChains,deployArmy,get RUNS(){buildBorders();return RUNS},get fHot(){return fHot},hotRun,runToggle,get fMode(){return fMode},get BE(){buildBorders();return BE},tileG:t=>P[t].g,startFront,get gt(){return GT},get gpaused(){return gpaused},get gspeed(){return gspeed},get tickH(){return TICK_H},toggleClock,setSpeed,get selU(){return selU},get selP(){return selP},uL,uPos,sys:{adv:d=>{for(let i=0;i<d*TPD;i++){GT++;gameTick()}renderClock();dirty=true},get S(){return S()},get E(){return E()},DW,openDW,closeDW,renderDW,sysDay,runAct,declareWar,whitePeace,tryPeace,opinion,opParts,allow,qAdd,conBlock,rStart,GI,dayNow,facFill,newFaction,joinFac,dropFromFac,get ALIVE(){return ALIVE},TECH,eStats,prodDemand,hotWin,techStat,blockedReason,checkUnits,calcMods,supply,get INFM(){return INFM},get INFMAX(){return INFMAX},setLaw,buySlot,joinOK,afterDiplo,qDecon,qMove,conRate,conDay,startCMode,endCMode,cClick,get cMode(){return cMode},bldOf,tbOf,tbLvl,provCoastal,usedSlots,slotsOf,airTile,cgOf}};
+window.__invicta={map:{get mi(){return mi},get DFOC(){return DFOC},setMap,dipCat,dFoc,showDipMap,diploAt,DC,S,ALIVE:()=>ALIVE,opinion,get DWk(){return DW.kind},get DWsel(){return DW.sel.dip}},cmd:{get GRPS(){return GRPS},groupAct,groupable,selGroup,makeUnit,splitGroup,grpArmies,ungroup,setGeneral,frontAuto,segApply,segEdgesOf,joinArmy,reinforce,depArmy,get DEPA(){return DEPA},planStat,createArmy,renderArmyBar,get HEDGE(){return HEDGE}},tl:{get P(){return P},get PV(){return PV},get nbr(){return nbr},gname,atWar,friendly},ord:{sel:l=>{selU=l;selP=-1;selT=-1;info();dirty=true},assignGeneral,genList,get A(){return selArmy()},AO,ordOf,unitsFor,pickOrder,execArmy,haltArmy,mkOff,mkSpear,mkFall,tryNav,tryPara,seaRoute,coastT,portSet,airSet,garrTiles,finishGarr,renderOrders,exercise,planDay,orderTick,dropOrder,dropAll,assignTo,unassignUnits,hitOrder,get om(){return om},set om(v){om=v},get delMode(){return delMode},set delMode(v){delMode=v},get asgTog(){return asgTog},set asgTog(v){asgTog=v},get editTog(){return editTog},set editTog(v){editTog=v},hold:()=>{asgHeld=true},release:()=>{asgHeld=false},ospread,newOrder,omDown,omMove,omUp,seaGrid,NAVCAP,PARARANGE,ARMIES:()=>ARMIES},bench:n=>{const t0=performance.now();for(let i=0;i<n;i++)draw();return(performance.now()-t0)/n},get Z(){return Z},get ox(){return ox},get oy(){return oy},step:stepCam,hold:k=>held.add(k),release:k=>held.delete(k),zoomBy,get vx(){return vx},get state(){return state},get ready(){return ready},cam:(cx,cy,z)=>{setCam(cx,cy,z);clampView()},begin,toMenu,tw:()=>!!tw,pick:i=>{pickI=i},get player(){return player},get pickMode(){return pickMode},get menuG(){return menuG},get cand(){return candG},choose:g=>{menuG=g;syncFlags();updateWho()},scn:selectScn,click:clickSelect,confirm:confirmPick,get units(){return UNITS},get stacks(){return stacks().list},findPath,orderMove,get moving(){return MOVING},provTile:nm=>{const v=PV.find(x=>x.name==nm);let b=v.tiles[0],bd=1e9;for(const t of v.tiles){const d=(P[t].cx-wx(v.lx))**2+(P[t].cy-wy(v.ly))**2;if(d<bd){bd=d;b=t}}return{t:b,cx:P[b].cx,cy:P[b].cy}},get armies(){return ARMIES},lineChains,deployArmy,get RUNS(){buildBorders();return RUNS},get fHot(){return fHot},hotRun,runToggle,get fMode(){return fMode},get BE(){buildBorders();return BE},tileG:t=>P[t].g,startFront,get gt(){return GT},get gpaused(){return gpaused},get gspeed(){return gspeed},get tickH(){return TICK_H},toggleClock,setSpeed,get selU(){return selU},get selP(){return selP},uL,uPos,endFront,sys:{adv:d=>{for(let i=0;i<d*TPD;i++){GT++;gameTick()}renderClock();dirty=true},get S(){return S()},get E(){return E()},DW,openDW,closeDW,renderDW,sysDay,runAct,declareWar,whitePeace,tryPeace,opinion,opParts,allow,qAdd,conBlock,rStart,GI,dayNow,facFill,newFaction,joinFac,dropFromFac,get ALIVE(){return ALIVE},TECH,eStats,prodDemand,hotWin,techStat,blockedReason,checkUnits,calcMods,supply,get INFM(){return INFM},get INFMAX(){return INFMAX},setLaw,buySlot,joinOK,afterDiplo,qDecon,qMove,conRate,conDay,startCMode,endCMode,cClick,get cMode(){return cMode},bldOf,tbOf,tbLvl,provCoastal,usedSlots,slotsOf,airTile,cgOf}};
 })();
 </script></body></html>
