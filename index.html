@@ -1621,7 +1621,7 @@ function frontManned(A){const sl=A.slot;if(!sl)return{on:0,n:0};let on=0,n=0;for
 function frontWatch(){FRQ=false;if(FWBUSY||state!='game'||!BE||!ARMIES.length)return;FWBUSY=true;let ren=false;
  try{for(const A of ARMIES){if(!A.fl.size||A.g!==player)continue;const list=frontList(A);
   if(!list.length){A.fsig='';continue}
-  let ok=frontSig(A,list)===A.fsig;if(ok)for(const u of list){const t=A.slot&&A.slot.get(u.id);if(t===-1)continue;if(t==null||(u.mv?u.mv.dest!==t:u.t!==t)){ok=false;break}}
+  let ok=frontSig(A,list)===A.fsig;if(ok)for(const u of list){if(u.man&&u.mv)continue;const t=A.slot&&A.slot.get(u.id);if(t===-1)continue;if(t==null||(u.mv?u.mv.dest!==t:u.t!==t)){ok=false;break}}
   if(!ok)deployArmy(A,true);
   const m=frontManned(A),k=m.on+'/'+m.n;if(k!==A.fm){A.fm=k;ren=true}}}
  finally{FWBUSY=false}if(ren)renderOrders()}
@@ -1630,7 +1630,7 @@ function deployArmy(A,auto){if(!A.fl.size||!BE)return;const list=frontList(A,!au
  if(!seg.length||total<=0)return;
  const N=list.length,tg=[];let k=0;for(let j=0;j<N;j++){const d=total*(j+.5)/N;while(k<seg.length-1&&seg[k][2]<d)k++;const e=BE[seg[k][0]];tg.push(e.f)}
  const dest=ospread(A,list,tg);
- const stuck=list.filter(u=>!dest.has(u)),r=issueMoves(list.filter(u=>dest.has(u)),u=>dest.get(u));r.fail+=stuck.length;for(const u of list)u.man=0;
+ const stuck=list.filter(u=>!dest.has(u)),r=issueMoves(list.filter(u=>dest.has(u)&&!(u.man&&u.mv)),u=>dest.get(u));r.fail+=stuck.length;for(const u of list)if(!(u.man&&u.mv))u.man=0;
  A.slot=new Map();for(const u of list)A.slot.set(u.id,dest.has(u)?dest.get(u):-1);A.fsig=frontSig(A,list);
  if(auto){if(r.ok&&performance.now()-TOASTAT>2500&&GT-(A.ft===undefined?-99:A.ft)>=6){A.ft=GT;toast(A.name+' · '+r.ok+(r.ok==1?' division':' divisions')+' moving to man the front line'+(gpaused?' · paused, press Space':''))}renderOrders();return}
  if(r.ok)toast(A.name+' · '+r.ok+(r.ok==1?' division':' divisions')+' moving to the front line · ETA '+fmtEta(r.maxH)+(r.fail?' · '+r.fail+' cannot reach it by land':'')+(gpaused?' · paused, press Space':''));
@@ -2152,7 +2152,7 @@ function issueMoves(list,destOf){const cache=new Map(),was=new Set(list.filter(u
  MOVING=UNITS.filter(u=>u.mv).length;UVER++;dirty=true;info0();return{ok,fail,still,maxH}}
 function orderMove(dest){const list=selU.filter(u=>u.g==player&&!u.sea);if(!list.length||dest<0)return;
  {const og=P[dest].g;if(og!==player&&!allow(player)[og]){toast('No military access to '+M.groups[og].n+' — ask for it in Diplomacy (G)');return}}
- const offO=list.filter(u=>u.ord).length;if(offO)unassignUnits(list);
+ const onFront=u=>{const A=armyOf(u);return!!(A&&u.ord&&u.ord==AO(A).fid)},offL=list.filter(u=>u.ord&&!onFront(u)),offO=offL.length;if(offO)unassignUnits(offL);
  const{ok,fail,still,maxH}=issueMoves(list,()=>dest),nm=PV[P[dest].r].name;for(const u of list)u.man=1;
  if(ok)toast((ok==1?list.find(u=>u.mv).n:ok+' divisions')+' moving to '+nm+' · ETA '+fmtEta(maxH)+(fail?' · '+fail+' cannot reach it by land':'')+(offO?' · '+(offO==1?'off its order':offO+' taken off their orders'):'')+(gpaused?' · paused, press Space':''));
  else if(fail)toast('No land route to '+nm);else if(still)toast('Already there')}
