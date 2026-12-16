@@ -1395,7 +1395,8 @@ function makeUnit(g,tpl,pi){const n=UNITS.filter(u=>u.g==g&&u.tpl==tpl).length+1
  const u={id:++UID,g,tpl,n:divName(g,tpl,n),p:pi,ax:P[best].cx,ay:P[best].cy,s:100,t:best,spd:unitSpd(g,tpl),mv:null};UNITS.push(u);UVER++;dirty=true;if(typeof reinforce=='function')reinforce(u);return u}
 function buildUnits(){UNITS=[];UID=0;UVER++;selU=[];hoverU=null;const sc=M.scn[scnI];
  for(const k in START){const g=M.groups.findIndex(x=>x.k==k);if(g<0)continue;for(const tpl of['inf','arm'])for(const nm of START[k][tpl]){const v=PV.find(x=>x.name==nm);if(v&&sc.own[v.i]==g)makeUnit(g,tpl,v.i)}}dirty=true}
-const uL=()=>{const k=clamp(.5+(Z-14)/48,.55,1.45),w=38*k,h=26*k,lab=k>=.95,ech=k>=.8;return{k,w,h,lab,ech,sx:w+(ech?11:8),sy:h+(lab?30*k:19)}};
+const UCS=.5; /* counter size relative to the old one: a counter is now about a third of a tile wide, like in Hearts of Iron */
+const uL=()=>{const k0=clamp(.5+(Z-14)/48,.55,1.45),k=clamp(k0*UCS,.45,1.1),w=38*k,h=26*k,lab=k0>=.95,ech=k0>=.8;return{k,w,h,lab,ech,sx:w+(ech?7:5),sy:h+(lab?24*k:11)}};
 let LAY={key:'',m:null};
 /* Divisions of the same type standing on the same spot share ONE counter with the number of divisions beneath it. */
 let STK={v:-1,list:[],map:new Map()};
