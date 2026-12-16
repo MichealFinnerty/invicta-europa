@@ -34,6 +34,7 @@ portraits/GER/  (Germany)
     hermann-hoth.jpg    <- Hermann Hoth
     erich-hoepner.jpg    <- Erich Hoepner
     erwin-rommel.jpg    <- Erwin Rommel
+    walter-model.jpg    <- Walter Model
 
 portraits/SOV/  (Soviet Union)
     georgy-zhukov.jpg    <- Georgy Zhukov
