@@ -581,6 +581,8 @@ document.title=NAME;
 if(!window.MAP){$('menu').innerHTML='<p style="padding:20px">map-data.js is missing. Put it next to index.html.</p>';return}
 if(!window.SYS||!window.HOI4DIP){$('menu').innerHTML='<p style="padding:20px">data-systems.js or data-hoi4-diplomacy.js is missing. Put both next to index.html.</p>';return}
 const M=window.MAP,Q=M.q,LW=M.ext[0],LN=M.ext[3],WW=M.ext[2]-LW,HH=LN-M.ext[1],MG=2.6;
+/* the table: table.jpg is glued to the map. Its paper (734 x 599 px in the picture) is the map sheet; the sheet is EXT map units wider than the map to the west (open Atlantic) so it has the picture's proportions */
+const EXT=16.2,TPPU=7.36,TXC=(WW-EXT)/2,TYC=HH/2,TWU=1344/TPPU,THU=756/TPPU,TX0=TXC-674/TPPU,TY0=TYC-377.5/TPPU;
 const cv=$('c'),ctx=cv.getContext('2d');
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v)),ss=(a,b,x)=>{const k=clamp((x-a)/(b-a),0,1);return k*k*(3-2*k)},lerp=(a,b,t)=>a+(b-a)*t;
 const wx=lon=>lon-LW,wy=lat=>LN-lat;
@@ -789,8 +791,20 @@ function texFill(g,vb,Zs){const a=ss(36,76,Zs)*(mi==0?.8:1);if(a<.03)return;
  g.restore();
  while(tch.size>cap){const old=tch.keys().next().value,oc=tch.get(old);if(oc&&tpool.length<64)tpool.push(oc);tch.delete(old)}}
 /* ---------- table, props, paper ---------- */
-function drawTable(){const a=22*Z*dpr/512;try{woodPat.setTransform(new DOMMatrix([a,0,0,a,dpr*ox,dpr*oy]))}catch(e){}
+const tImg=new Image(),tObj=new Image();let tOK=false,oOK=false;
+const zminFn=()=>tOK?clamp(Math.max(CW/TWU,CH/THU),Zf*.5,Zf*.95):Zf*.5;
+tImg.onload=()=>{tOK=true;if(CW){zmin=zminFn();if(state=='game')Z=clamp(Z,zmin,400)}dirty=true};tObj.onload=()=>{oOK=true;dirty=true};tImg.src='table.jpg';tObj.src='table-objects.png';
+function drawTable(){
+ if(tOK){ctx.fillStyle='#120d09';ctx.fillRect(0,0,cv.width,cv.height);ctx.save();ctx.setTransform(dpr*Z,0,0,dpr*Z,dpr*ox,dpr*oy);ctx.imageSmoothingEnabled=true;ctx.imageSmoothingQuality='high';ctx.drawImage(tImg,TX0,TY0,TWU,THU);ctx.restore();return}
+ const a=22*Z*dpr/512;try{woodPat.setTransform(new DOMMatrix([a,0,0,a,dpr*ox,dpr*oy]))}catch(e){}
  ctx.fillStyle=woodPat;ctx.fillRect(0,0,cv.width,cv.height)}
+/* the paperweights, rulers and compasses lying on the corners of the sheet (cut out of the picture) go on top of the map */
+const OBJB=[[295,60,440,165],[960,70,1055,155],[285,605,385,700],[940,590,1060,700]];
+function drawObjs(){if(!oOK)return;ctx.save();ctx.setTransform(dpr*Z,0,0,dpr*Z,dpr*ox,dpr*oy);ctx.imageSmoothingEnabled=true;ctx.imageSmoothingQuality='high';
+ for(const [x0,y0,x1,y1] of OBJB){const dx=TX0+x0/TPPU,dy=TY0+y0/TPPU,dw=(x1-x0)/TPPU,dh=(y1-y0)/TPPU;
+  if((dx+dw)*Z+ox<-30||dx*Z+ox>CW+30||(dy+dh)*Z+oy<-30||dy*Z+oy>CH+30)continue;
+  ctx.drawImage(tObj,x0,y0,x1-x0,y1-y0,dx,dy,dw,dh)}
+ ctx.restore()}
 function pencil(x,y,ang,len,w){ctx.save();ctx.translate(x,y);ctx.rotate(ang);
  ctx.fillStyle='rgba(0,0,0,.3)';ctx.fillRect(.3,.45,len,w);
  ctx.fillStyle='#d6a528';ctx.fillRect(0,0,len*.8,w);ctx.fillStyle='#a77b17';ctx.fillRect(0,w*.65,len*.8,w*.35);
@@ -836,24 +850,47 @@ function drawProps(){const L=-MG,R=WW+MG,B=HH+MG;
  cup(L-10,HH*.72,2.5);pencil(L-15,HH*.5,-.25,15,1.15);ashtray(L-22,HH*.9,2.7);
  inkwell(R+10,9,2.7);pen(R+5,22,.9,13);pencil(R+5,HH*.82,-.38,16,1.2);
  dividers(R+15,HH*.38,1.15);ashtray(R+22,HH*.62,2.6);tokens(WW*.22,B+6);folder(WW*.62,B+5.5,.06,12,8,'#9aa07a')}
-function drawPaper(){const L=-MG,T0=-MG,w=WW+2*MG,h=HH+2*MG,lw=v=>Math.max(v,1.1/Z);
- ctx.save();ctx.shadowColor='rgba(0,0,0,.6)';ctx.shadowBlur=26*dpr;ctx.shadowOffsetY=9*dpr;ctx.fillStyle='#d8c493';ctx.fillRect(L,T0,w,h);ctx.restore();
+function drawPaper(){const L=-MG-EXT,T0=-MG,w=WW+2*MG+EXT,h=HH+2*MG,lw=v=>Math.max(v,1.1/Z),xl=-.2-EXT*T;
+ ctx.save();ctx.shadowColor=tOK?'rgba(0,0,0,.35)':'rgba(0,0,0,.6)';ctx.shadowBlur=(tOK?10:26)*dpr;ctx.shadowOffsetY=(tOK?4:9)*dpr;ctx.fillStyle='#d8c493';ctx.fillRect(L,T0,w,h);ctx.restore();
  const g=ctx.createLinearGradient(L,T0,L+w,T0+h);g.addColorStop(0,'#eadcb4');g.addColorStop(.5,'#e0cc9c');g.addColorStop(1,'#d5bd88');ctx.fillStyle=g;ctx.fillRect(L,T0,w,h);
  ctx.strokeStyle='rgba(95,70,35,.45)';ctx.lineWidth=lw(.05);ctx.strokeRect(L,T0,w,h);
- ctx.strokeStyle='#2a1f12';ctx.lineWidth=lw(.16);ctx.strokeRect(-.2,-.2,WW+.4,HH+.4);ctx.lineWidth=lw(.05);ctx.strokeRect(-.85,-.85,WW+1.7,HH+1.7);
+ ctx.strokeStyle='#2a1f12';ctx.lineWidth=lw(.16);ctx.strokeRect(xl,-.2,WW+.2-xl,HH+.4);ctx.lineWidth=lw(.05);ctx.strokeRect(xl-.65,-.85,WW+.85-xl+.65,HH+1.7);
  ctx.lineWidth=lw(.04);ctx.beginPath();
- for(let lo=Math.ceil(M.ext[0]/5)*5;lo<=M.ext[2];lo+=5){const x=lo-LW,l=lo%10==0?1.25:.7;for(const [a,b] of [[-.2,-.2-l],[HH+.2,HH+.2+l]]){ctx.moveTo(x,a);ctx.lineTo(x,b)}}
- for(let la=Math.ceil(M.ext[1]/5)*5;la<=M.ext[3];la+=5){const y=LN-la,l=la%10==0?1.25:.7;for(const [a,b] of [[-.2,-.2-l],[WW+.2,WW+.2+l]]){ctx.moveTo(a,y);ctx.lineTo(b,y)}}
+ for(let lo=Math.ceil((M.ext[0]+xl)/5)*5;lo<=M.ext[2];lo+=5){const x=lo-LW,l=lo%10==0?1.25:.7;for(const [a,b] of [[-.2,-.2-l],[HH+.2,HH+.2+l]]){ctx.moveTo(x,a);ctx.lineTo(x,b)}}
+ for(let la=Math.ceil(M.ext[1]/5)*5;la<=M.ext[3];la+=5){const y=LN-la,l=la%10==0?1.25:.7;for(const [a,b] of [[xl,xl-l],[WW+.2,WW+.2+l]]){ctx.moveTo(a,y);ctx.lineTo(b,y)}}
  ctx.stroke();
  if(Z*.8>=7){ctx.fillStyle='#3a2b17';ctx.font='500 .8px '+FM;ctx.textAlign='center';ctx.textBaseline='middle';
-  for(let lo=Math.ceil(M.ext[0]/10)*10;lo<=M.ext[2];lo+=10){const x=lo-LW,s=Math.abs(lo)+'°'+(lo<0?'W':lo>0?'E':'');ctx.fillText(s,x,-1.7);ctx.fillText(s,x,HH+1.7)}
-  for(let la=Math.ceil(M.ext[1]/10)*10;la<=M.ext[3];la+=10){const y=LN-la,s=Math.abs(la)+'°'+(la<0?'S':la>0?'N':'');ctx.fillText(s,-1.75,y);ctx.fillText(s,WW+1.75,y)}}}
+  for(let lo=Math.ceil((M.ext[0]+xl+.6)/10)*10;lo<=M.ext[2];lo+=10){const x=lo-LW,s=Math.abs(lo)+'°'+(lo<0?'W':lo>0?'E':'');ctx.fillText(s,x,-1.7);ctx.fillText(s,x,HH+1.7)}
+  for(let la=Math.ceil(M.ext[1]/10)*10;la<=M.ext[3];la+=10){const y=LN-la,s=Math.abs(la)+'°'+(la<0?'S':la>0?'N':'');ctx.fillText(s,xl-1.55,y);ctx.fillText(s,WW+1.75,y)}}}
 function rose(x,y,r){ctx.save();ctx.translate(x,y);ctx.globalAlpha=.6;ctx.strokeStyle='#1c2330';ctx.lineWidth=Math.max(.06,1/Z);
  ctx.beginPath();ctx.arc(0,0,r*.72,0,7);ctx.stroke();ctx.beginPath();ctx.arc(0,0,r*.62,0,7);ctx.stroke();
  for(let k=0;k<8;k++){const a=k*Math.PI/4-Math.PI/2,len=k%2?r*.62:r,wd=k%2?.12:.17,ca=Math.cos(a),sa=Math.sin(a),px=-sa,py=ca;
   ctx.fillStyle='#10161f';ctx.beginPath();ctx.moveTo(ca*len,sa*len);ctx.lineTo(px*r*wd,py*r*wd);ctx.lineTo(0,0);ctx.fill();
   ctx.fillStyle='#efe6cc';ctx.beginPath();ctx.moveTo(ca*len,sa*len);ctx.lineTo(-px*r*wd,-py*r*wd);ctx.lineTo(0,0);ctx.fill();ctx.stroke()}
  ctx.fillStyle='#10161f';ctx.font='700 '+(r*.34)+'px '+FD;ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText('N',0,-r*1.28);ctx.restore()}
+/* ---------- the map as it looks at table level: an old printed sheet (pale sea, cream land tinted by country, brown province lines, red country borders, graticule) ---------- */
+const VS=16,VSEA0='#c9dddd',VSEA1='#b4ccd2',VLAND='#e8dcb8';
+function vintage(){if(layers.vint&&layers.vint.s===scnI)return layers.vint.c;
+ const S=VS,c=document.createElement('canvas');c.width=Math.ceil((WW+EXT)*S);c.height=Math.ceil(HH*S);const g=c.getContext('2d');g.setTransform(S,0,0,S,EXT*S,0);g.lineJoin='round';g.lineCap='round';const u=1/S;
+ const sg=g.createLinearGradient(0,0,0,HH);sg.addColorStop(0,VSEA0);sg.addColorStop(1,VSEA1);g.fillStyle=sg;g.fillRect(-EXT,0,WW+EXT,HH);
+ g.strokeStyle='rgba(120,160,175,.16)';for(const k of [.75,.42,.2]){g.lineWidth=k;g.stroke(coastP)}
+ g.fillStyle=VLAND;g.fill(landP,'evenodd');
+ const tint=M.groups.map(q=>{const r=RGB(q.c);return 'rgba('+r[0]+','+r[1]+','+r[2]+',.4)'});
+ for(const p of P){g.fillStyle=tint[p.g];g.fill(p.path,'evenodd')}
+ g.strokeStyle='rgba(112,86,50,.30)';g.lineWidth=1.1*u;g.stroke(stP);
+ g.strokeStyle='rgba(70,104,120,.38)';g.lineWidth=.9*u;g.beginPath();
+ for(let lo=Math.ceil((M.ext[0]-EXT)/5)*5;lo<=M.ext[2];lo+=5){g.moveTo(lo-LW,0);g.lineTo(lo-LW,HH)}for(let la=Math.ceil(M.ext[1]/5)*5;la<=M.ext[3];la+=5){g.moveTo(-EXT,LN-la);g.lineTo(WW,LN-la)}g.stroke();
+ g.fillStyle=VSEA1;g.fill(lakeP,'evenodd');g.strokeStyle='rgba(70,95,105,.7)';g.lineWidth=.9*u;g.stroke(lakeP);
+ g.strokeStyle='rgba(96,142,168,.85)';g.lineWidth=1.3*u;g.stroke(rivP[0]);if(rivP[1]){g.lineWidth=.9*u;g.stroke(rivP[1])}
+ g.strokeStyle='rgba(255,246,222,.5)';g.lineWidth=4*u;g.stroke(scnP[scnI]);g.strokeStyle='rgba(150,52,38,.92)';g.lineWidth=1.9*u;g.stroke(scnP[scnI]);
+ g.setLineDash([5*u,3*u]);g.strokeStyle='rgba(170,48,34,.9)';g.lineWidth=1.6*u;g.stroke(impP);g.setLineDash([]);
+ g.strokeStyle='rgba(58,66,70,.9)';g.lineWidth=1.5*u;g.stroke(coastP);
+ layers.vint={s:scnI,c};return c}
+function drawVint(){if(T<.004)return;const xl=-EXT*T;
+ ctx.save();ctx.beginPath();ctx.rect(xl,0,WW-xl,HH);ctx.clip();
+ if(xl<0){const sg=ctx.createLinearGradient(0,0,0,HH);sg.addColorStop(0,'#42729d');sg.addColorStop(1,'#2a4d72');ctx.fillStyle=sg;ctx.fillRect(xl,0,-xl,HH)}
+ ctx.globalAlpha=T;ctx.imageSmoothingEnabled=true;ctx.imageSmoothingQuality='high';ctx.drawImage(vintage(),-EXT,0,WW+EXT,HH);ctx.globalAlpha=1;
+ rose(3.9,27,3.6);ctx.restore()}
 /* ---------- map ---------- */
 const GLOW=[[.6,'rgba(160,205,235,.07)'],[.34,'rgba(160,205,235,.09)'],[.17,'rgba(160,205,235,.13)']];
 function paintGeo(g,Zs,vb){const px=1/Zs;
@@ -892,7 +929,7 @@ function ovl(kind,S){const par=kind=='P'?(mi==2?1:0):kind=='B'?scnI:0,key=kind+S
  else if(kind=='V'){drawRiv(g,u,RW,S==30?3:2,c=>g.stroke(rivP[c]))}
  else{g.strokeStyle='rgba(14,26,40,.9)';g.lineWidth=1.1*u;g.stroke(coastP)}
  ov[key]={par,c};return c}
-let preT=0;function prebake(){clearTimeout(preT);const jobs=[()=>layer(10),()=>ovl('P',10),()=>ovl('B',10),()=>ovl('V',10),()=>ovl('C',10),()=>layer(30),()=>ovl('P',30),()=>ovl('B',30),()=>ovl('V',30),()=>ovl('C',30)];
+let preT=0;function prebake(){clearTimeout(preT);const jobs=[()=>vintage(),()=>layer(10),()=>ovl('P',10),()=>ovl('B',10),()=>ovl('V',10),()=>ovl('C',10),()=>layer(30),()=>ovl('P',30),()=>ovl('B',30),()=>ovl('V',30),()=>ovl('C',30)];
  const next=()=>{const j=jobs.shift();if(!j)return;try{j()}catch(e){}preT=setTimeout(next,160)};preT=setTimeout(next,400)}
 function drawMap(vb){
  ctx.save();ctx.beginPath();ctx.rect(0,0,WW,HH);ctx.clip();
@@ -907,14 +944,12 @@ function drawMap(vb){
   if(showRiv){const rp=Math.max(pad,6*px);drawRiv(ctx,px,Z<40?RW:RWZ,Z<16?2:3,c=>strokeCh(ctx,rivC[c],vb,rp))}
   ctx.strokeStyle='rgba(14,26,40,.9)';ctx.lineWidth=1.1*px;strokeCh(ctx,coastC,vb,pad)}
  ctx.lineJoin='round';ctx.lineCap='round';ctx.strokeStyle='rgba(206,46,38,.95)';ctx.lineWidth=2.4*px;ctx.stroke(impP);   // impassable Sahara: red outline (outer edge of all Saharas, none between two of them)
- rose(3.9,27,3.6);
- if(T>.01){ctx.globalCompositeOperation='multiply';ctx.fillStyle='rgba(232,208,166,'+(.62*T)+')';ctx.fillRect(0,0,WW,HH);ctx.globalCompositeOperation='source-over'}
  ctx.restore()}
-function drawFolds(){const k=.2+.55*T,L=-MG,w=WW+2*MG,h=HH+2*MG;ctx.save();ctx.beginPath();ctx.rect(L,L,w,h);ctx.clip();
- for(const [x0,y0,x1,y1] of [[WW/2,L,WW/2,L+h],[L,HH/2,L+w,HH/2]]){const v=x0==x1;
+function drawFolds(){const k=.2+.55*T,L=-MG,LX=-MG-EXT,w=WW+2*MG+EXT,h=HH+2*MG,CX=LX+w/2;ctx.save();ctx.beginPath();ctx.rect(LX,L,w,h);ctx.clip();
+ for(const [x0,y0,x1,y1] of [[CX,L,CX,L+h],[LX,HH/2,LX+w,HH/2]]){const v=x0==x1;
   const g=v?ctx.createLinearGradient(x0-1.4,0,x0+1.4,0):ctx.createLinearGradient(0,y0-1.4,0,y0+1.4);g.addColorStop(0,'rgba(255,248,225,0)');g.addColorStop(.46,'rgba(255,248,225,'+(.1*k)+')');g.addColorStop(.5,'rgba(60,40,15,'+(.3*k)+')');g.addColorStop(.54,'rgba(255,248,225,'+(.14*k)+')');g.addColorStop(1,'rgba(255,248,225,0)');
   ctx.fillStyle=g;if(v)ctx.fillRect(x0-1.4,y0,2.8,h);else ctx.fillRect(x0,y0-1.4,w,2.8)}
- const e=ctx.createRadialGradient(WW/2,HH/2,Math.min(WW,HH)*.35,WW/2,HH/2,Math.max(WW,HH)*.8);e.addColorStop(0,'rgba(90,60,25,0)');e.addColorStop(1,'rgba(90,60,25,'+(.28*T)+')');ctx.fillStyle=e;ctx.fillRect(L,L,w,h);ctx.restore()}
+ const e=ctx.createRadialGradient(CX,HH/2,Math.min(WW,HH)*.35,CX,HH/2,Math.max(w,h)*.8);e.addColorStop(0,'rgba(90,60,25,0)');e.addColorStop(1,'rgba(90,60,25,'+(.28*T)+')');ctx.fillStyle=e;ctx.fillRect(LX,L,w,h);ctx.restore()}
 function drawLabels(){ctx.setTransform(dpr,0,0,dpr,0,0);const sc=M.scn[scnI];
  for(const l of sc.labs){const s=l[4]*Z;if(s<9)continue;const al=s>160?Math.max(0,1-(s-160)/160):1,t=(l[5]||M.groups[l[0]].n).toUpperCase();if(l[6])pathText(t,s,l[6],al);else spaced(t,s,s*.36,wx(l[1])*Z+ox,wy(l[2])*Z+oy,l[3],al)}
  /* province names are deliberately not drawn: the map shows country names and cities only (a province's name is in the tooltip / panel) */
@@ -925,6 +960,7 @@ function drawLabels(){ctx.setTransform(dpr,0,0,dpr,0,0);const sc=M.scn[scnI];
 function vpMark(x,y,v){const r=v.k==2?7.5:v.vp>=8?6.5:5;ctx.beginPath();for(let k=0;k<10;k++){const a=-Math.PI/2+k*Math.PI/5,q=k%2?r*.45:r;ctx.lineTo(x+Math.cos(a)*q,y+Math.sin(a)*q)}ctx.closePath();ctx.fillStyle='#f2c744';ctx.strokeStyle='rgba(20,14,4,.9)';ctx.lineWidth=1.2;ctx.lineJoin='round';ctx.fill();ctx.stroke();
  ctx.font='500 11px '+FM;ctx.textAlign='left';ctx.textBaseline='middle';ctx.lineWidth=3;ctx.strokeStyle='rgba(0,0,0,.8)';ctx.strokeText(v.vp,x+r+3,y);ctx.fillStyle='#f6e08a';ctx.fillText(v.vp,x+r+3,y)}
 /* a country name that follows its land: the letters are laid along a smoothed spine (lon/lat points in P), spread evenly to fill its length, each turned to the local direction */
+const labCol=al=>{const t=ss(.3,.7,T);return ['rgba('+Math.round(lerp(8,238,t))+','+Math.round(lerp(10,226,t))+','+Math.round(lerp(16,190,t))+','+(lerp(.7,.5,t)*al)+')','rgba('+Math.round(lerp(240,62,t))+','+Math.round(lerp(242,42,t))+','+Math.round(lerp(246,24,t))+','+(lerp(.76,.88,t)*al)+')']};
 function pathText(txt,s,P,al){const pts=[];for(let i=0;i<P.length;i+=2)pts.push([wx(P[i])*Z+ox,wy(P[i+1])*Z+oy]);
  let x0=1e9,x1=-1e9,y0=1e9,y1=-1e9;for(const p of pts){x0=Math.min(x0,p[0]);x1=Math.max(x1,p[0]);y0=Math.min(y0,p[1]);y1=Math.max(y1,p[1])}
  if(x1<-s||x0>CW+s||y1<-s||y0>CH+s)return;
@@ -932,18 +968,18 @@ function pathText(txt,s,P,al){const pts=[];for(let i=0;i<P.length;i+=2)pts.push(
  const cum=[0];for(let i=1;i<pts.length;i++)cum.push(cum[i-1]+Math.hypot(pts[i][0]-pts[i-1][0],pts[i][1]-pts[i-1][1]));
  const L=cum[cum.length-1];ctx.save();ctx.font='400 '+(s*1.3)+'px '+FC;ctx.textBaseline='middle';ctx.textAlign='center';
  const ch=[...txt],w=ch.map(c=>ctx.measureText(c).width),tw=w.reduce((a,b)=>a+b,0),gap=ch.length>1?Math.max(s*.2,(L-tw)/(ch.length-1)):0;
- const at=u=>{u=Math.max(0,Math.min(L,u));let k=1;while(k<cum.length-1&&cum[k]<u)k++;const t=(u-cum[k-1])/((cum[k]-cum[k-1])||1);return [pts[k-1][0]+(pts[k][0]-pts[k-1][0])*t,pts[k-1][1]+(pts[k][1]-pts[k-1][1])*t]};
- ctx.lineJoin='round';ctx.lineWidth=Math.max(2,s*.12);ctx.strokeStyle='rgba(8,10,16,'+(.7*al)+')';ctx.fillStyle='rgba(240,242,246,'+(.76*al)+')';
+ const at=u=>{const o=u<0?u:u>L?u-L:0;u=Math.max(0,Math.min(L,u));let k=1;while(k<cum.length-1&&cum[k]<u)k++;const t=(u-cum[k-1])/((cum[k]-cum[k-1])||1);let x=pts[k-1][0]+(pts[k][0]-pts[k-1][0])*t,y=pts[k-1][1]+(pts[k][1]-pts[k-1][1])*t;if(o){const dx=pts[k][0]-pts[k-1][0],dy=pts[k][1]-pts[k-1][1],d=Math.hypot(dx,dy)||1;x+=dx/d*o;y+=dy/d*o}return [x,y]};
+ ctx.lineJoin='round';ctx.lineWidth=Math.max(2,s*.12);{const lc=labCol(al);ctx.strokeStyle=lc[0];ctx.fillStyle=lc[1]}
  let u=0;for(let i=0;i<ch.length;i++){const m=u+w[i]/2,a=at(m-w[i]/2),b=at(m+w[i]/2),p=at(m);ctx.save();ctx.translate(p[0],p[1]);ctx.rotate(Math.atan2(b[1]-a[1],b[0]-a[0]));ctx.strokeText(ch[i],0,0);ctx.fillText(ch[i],0,0);ctx.restore();u+=w[i]+gap}
  ctx.restore()}
 function spaced(txt,size,sp,x,y,ang,al){ctx.save();ctx.translate(x,y);ctx.rotate(ang*Math.PI/180);ctx.font='400 '+(size*1.3)+'px '+FC;ctx.textBaseline='middle';ctx.textAlign='left';
- const ch=[...txt],w=ch.map(c=>ctx.measureText(c).width),tot=w.reduce((a,b)=>a+b,0)+sp*(ch.length-1);let x0=-tot/2;ctx.lineJoin='round';ctx.lineWidth=Math.max(2,size*.12);ctx.strokeStyle='rgba(8,10,16,'+(.7*al)+')';ctx.fillStyle='rgba(240,242,246,'+(.76*al)+')';
+ const ch=[...txt],w=ch.map(c=>ctx.measureText(c).width),tot=w.reduce((a,b)=>a+b,0)+sp*(ch.length-1);let x0=-tot/2;ctx.lineJoin='round';ctx.lineWidth=Math.max(2,size*.12);{const lc=labCol(al);ctx.strokeStyle=lc[0];ctx.fillStyle=lc[1]}
  ch.forEach((c,i)=>{ctx.strokeText(c,x0,0);ctx.fillText(c,x0,0);x0+=w[i]+sp});ctx.restore()}
-function draw(){if(FRQ)frontWatch();dirty=false;T=ss(Zf,Zf*.55,Z);
+function draw(){if(FRQ)frontWatch();dirty=false;T=ss(Zf*1.8,Zf*1.02,Z);
  ctx.setTransform(1,0,0,1,0,0);drawTable();
  ctx.setTransform(dpr*Z,0,0,dpr*Z,dpr*ox,dpr*oy);ctx.lineJoin='round';ctx.lineCap='butt';
- drawProps();drawPaper();
- if(ready){drawMap({x0:-ox/Z,y0:-oy/Z,x1:(CW-ox)/Z,y1:(CH-oy)/Z});
+ if(!tOK)drawProps();drawPaper();
+ if(ready){drawMap({x0:-ox/Z,y0:-oy/Z,x1:(CW-ox)/Z,y1:(CH-oy)/Z});drawVint();
   if(state=='menu'){if(menuG>=0){ctx.fillStyle='rgba(214,181,96,.45)';ctx.fill(countryPath(menuG),'evenodd')}if(menuHG>=0&&menuHG!=menuG){ctx.fillStyle='rgba(255,255,255,.34)';ctx.fill(countryPath(menuHG),'evenodd')}}
   if(state=='game'&&pickMode){if(hover>=0){ctx.fillStyle='rgba(255,255,255,.16)';ctx.fill(countryPath(P[hover].g),'evenodd')}if(candG>=0){ctx.fillStyle='rgba(214,181,96,.34)';ctx.fill(countryPath(candG),'evenodd')}}
   if(state=='game'&&!pickMode){const px=1/Z;
@@ -953,9 +989,10 @@ function draw(){if(FRQ)frontWatch();dirty=false;T=ss(Zf,Zf*.55,Z);
    if(hover>=0&&hover!=selT){ctx.fillStyle='rgba(255,255,255,.16)';ctx.fill(P[hover].path,'evenodd')}}}
  drawFolds();
  if(ready&&showLab&&state=='game')drawLabels();
+ drawObjs();
  if(ready&&state=='game'&&!pickMode){drawCMode();drawFronts();drawOrders();drawPaths();drawUnits()}
  ctx.setTransform(1,0,0,1,0,0);ctx.globalAlpha=.07;ctx.fillStyle=noisePat;ctx.fillRect(0,0,cv.width,cv.height);ctx.globalAlpha=1;
- ctx.setTransform(dpr,0,0,dpr,0,0);const v=ctx.createRadialGradient(CW/2,CH/2,Math.min(CW,CH)*.3,CW/2,CH/2,Math.max(CW,CH)*.72);v.addColorStop(0,'rgba(0,0,0,0)');v.addColorStop(1,'rgba(0,0,0,'+(.3+.28*T)+')');ctx.fillStyle=v;ctx.fillRect(0,0,CW,CH);
+ ctx.setTransform(dpr,0,0,dpr,0,0);const v=ctx.createRadialGradient(CW/2,CH/2,Math.min(CW,CH)*.3,CW/2,CH/2,Math.max(CW,CH)*.72);v.addColorStop(0,'rgba(0,0,0,0)');v.addColorStop(1,'rgba(0,0,0,'+(tOK?.2+.08*T:.3+.28*T)+')');ctx.fillStyle=v;ctx.fillRect(0,0,CW,CH);
  if(sb&&sb.on){const x=Math.min(sb.x,sb.x1),y=Math.min(sb.y,sb.y1),w=Math.abs(sb.x1-sb.x),h=Math.abs(sb.y1-sb.y);ctx.fillStyle='rgba(255,255,255,.10)';ctx.fillRect(x,y,w,h);ctx.strokeStyle='#fff';ctx.lineWidth=1.5;ctx.strokeRect(x+.5,y+.5,w,h)}}
 /* ---------- camera ---------- */
 let zt=null,zax=0,zay=0,vx=0,vy=0,lastTs=0,fastKey=false;const held=new Set(),PANK={arrowleft:'L',a:'L',arrowright:'R',d:'R',arrowup:'U',w:'U',arrowdown:'D',s:'D'};
@@ -974,13 +1011,13 @@ function setCam(cx,cy,z,free){zt=null;Z=free?clamp(z,.5,400):clamp(z,zmin,400);o
 function clampView(){const pw=(WW+MG)*Z,pl=MG*Z,hi=CW*.25+pl,lo=CW*.75-pw;ox=lo>hi?clamp(ox,hi,lo):clamp(ox,lo,hi);
  const ph=(HH+MG)*Z,hiY=CH*.25+pl,loY=CH*.75-ph;oy=loY>hiY?clamp(oy,hiY,loY):clamp(oy,loY,hiY)}
 function zoomAt(sx,sy,f){const z=clamp(Z*f,zmin,400);ox=sx-(sx-ox)/Z*z;oy=sy-(sy-oy)/Z*z;Z=z;clampView();dirty=true}
-function fit(){zt=null;vx=vy=0;Z=Zf;ox=CW/2-WW/2*Z;oy=(CH+46)/2-HH/2*Z;dirty=true}
+function fit(){zt=null;vx=vy=0;Z=Zf;ox=CW/2-(WW-EXT)/2*Z;oy=(CH+46)/2-HH/2*Z;dirty=true}
 function resize(){dpr=Math.min(2,window.devicePixelRatio||1);CW=innerWidth;CH=innerHeight;cv.width=Math.round(CW*dpr);cv.height=Math.round(CH*dpr);
- Zf=Math.min(CW/(WW+2*MG+4),(CH-52)/(HH+2*MG+2));zmin=Zf*.5;if(state=='game'){Z=clamp(Z,zmin,400);clampView()}else{layoutMenu();const c=menuCam(performance.now());setCam(c.cx,c.cy,c.z,true)}dirty=true}
+ Zf=Math.min(CW/(WW+2*MG+4),(CH-52)/(HH+2*MG+2));zmin=zminFn();if(state=='game'){Z=clamp(Z,zmin,400);clampView()}else{layoutMenu();const c=menuCam(performance.now());setCam(c.cx,c.cy,c.z,true)}dirty=true}
 const menuCam=n=>{const r=$('mapslot').getBoundingClientRect(),z=Math.max(.5,Math.min(r.width/(WW+2*MG+3),r.height/(HH+2*MG+3)))*(1+.012*Math.sin(n/5000)),
  sx=r.left+r.width/2,sy=r.top+r.height/2;
  return{cx:WW/2+1.2*Math.sin(n/9000)-(sx-CW/2)/z,cy:HH/2+.7*Math.cos(n/7000)-(sy-CH/2)/z,z}};
-const fitCam=()=>({cx:WW/2,cy:HH/2-23/Zf,z:Zf});
+const fitCam=()=>({cx:(WW-EXT)/2,cy:HH/2-23/Zf,z:Zf});
 function capCam(g){const sc=M.scn[scnI],v=VPS.find(c=>c.k==2&&sc.own[c.p]==g);if(v)return{cx:v.x,cy:v.y,z:Zf*2.2};
  let sx=0,sy=0,n=0;for(const t of P)if(t.g==g){sx+=t.cx;sy+=t.cy;n++}return n?{cx:sx/n,cy:sy/n,z:Zf*2.2}:fitCam()}
 let lastHdr=-1;
@@ -2968,6 +3005,6 @@ function mpReady(){const b=$('mpopen');b.disabled=false;$('hsp').disabled=false;
  /* typing in the room box must not trigger the title screen's shortcuts (Enter = begin, arrows = start date) */
  for(const ev of['keydown','keyup'])$('mp').addEventListener(ev,e=>{if(e.key=='Escape'&&ev=='keydown'&&!MP.on)mpShow(false);e.stopPropagation()});
  const room=new URLSearchParams(location.search).get('room');if(room&&/^[A-Za-z0-9]{5}$/.test(room)){mpPane(false);mpShow(true);$('mpcode').value=room.toUpperCase();$('mpcode').focus()}}
-window.__invicta={units2:{get Zf(){return Zf},ZH,ZS,uVis,mergeR,stacks,get Z(){return Z},setZ:z=>{Z=z;dirty=true;layers={}}},map:{get mi(){return mi},get DFOC(){return DFOC},setMap,dipCat,dFoc,showDipMap,diploAt,DC,S,ALIVE:()=>ALIVE,opinion,get DWk(){return DW.kind},get DWsel(){return DW.sel.dip}},cmd:{get GRPS(){return GRPS},groupAct,groupable,selGroup,makeUnit,splitGroup,grpArmies,ungroup,setGeneral,frontAuto,segApply,segEdgesOf,joinArmy,reinforce,depArmy,get DEPA(){return DEPA},planStat,createArmy,renderArmyBar,get HEDGE(){return HEDGE}},tl:{get P(){return P},get PV(){return PV},get nbr(){return nbr},gname,atWar,friendly},ord:{sel:l=>{selU=l;selP=-1;selT=-1;info();dirty=true},assignGeneral,genList,get A(){return selArmy()},AO,ordOf,unitsFor,pickOrder,execArmy,haltArmy,mkOff,mkSpear,mkFall,tryNav,tryPara,seaRoute,coastT,portSet,airSet,garrTiles,finishGarr,renderOrders,exercise,planDay,orderTick,dropOrder,dropAll,assignTo,unassignUnits,hitOrder,get om(){return om},set om(v){om=v},get delMode(){return delMode},set delMode(v){delMode=v},get asgTog(){return asgTog},set asgTog(v){asgTog=v},get editTog(){return editTog},set editTog(v){editTog=v},hold:()=>{asgHeld=true},release:()=>{asgHeld=false},ospread,newOrder,omDown,omMove,omUp,seaGrid,NAVCAP,PARARANGE,ARMIES:()=>ARMIES},bench:n=>{const t0=performance.now();for(let i=0;i<n;i++)draw();return(performance.now()-t0)/n},get Z(){return Z},get ox(){return ox},get oy(){return oy},step:stepCam,hold:k=>held.add(k),release:k=>held.delete(k),zoomBy,get vx(){return vx},get state(){return state},get ready(){return ready},cam:(cx,cy,z)=>{setCam(cx,cy,z);clampView()},begin,toMenu,tw:()=>!!tw,pick:i=>{pickI=i},get player(){return player},get pickMode(){return pickMode},get menuG(){return menuG},get cand(){return candG},choose:g=>{menuG=g;syncFlags();updateWho()},scn:selectScn,click:clickSelect,confirm:confirmPick,get units(){return UNITS},get stacks(){return stacks().list},findPath,orderMove,get moving(){return MOVING},provTile:nm=>{const v=PV.find(x=>x.name==nm);let b=v.tiles[0],bd=1e9;for(const t of v.tiles){const d=(P[t].cx-wx(v.lx))**2+(P[t].cy-wy(v.ly))**2;if(d<bd){bd=d;b=t}}return{t:b,cx:P[b].cx,cy:P[b].cy}},get armies(){return ARMIES},lineChains,deployArmy,get RUNS(){buildBorders();return RUNS},get fHot(){return fHot},hotRun,runToggle,get fMode(){return fMode},get BE(){buildBorders();return BE},tileG:t=>P[t].g,startFront,get gt(){return GT},get gpaused(){return gpaused},get gspeed(){return gspeed},get tickH(){return TICK_H},toggleClock,setSpeed,get selU(){return selU},get selP(){return selP},uL,uPos,endFront,sys:{adv:d=>{for(let i=0;i<d*TPD;i++){GT++;gameTick()}renderClock();dirty=true},get S(){return S()},get E(){return E()},DW,openDW,closeDW,renderDW,sysDay,runAct,declareWar,whitePeace,tryPeace,opinion,opParts,allow,qAdd,conBlock,rStart,GI,dayNow,facFill,newFaction,joinFac,dropFromFac,get ALIVE(){return ALIVE},TECH,eStats,prodDemand,hotWin,techStat,blockedReason,checkUnits,calcMods,supply,get INFM(){return INFM},get INFMAX(){return INFMAX},setLaw,buySlot,joinOK,afterDiplo,qDecon,qMove,conRate,conDay,startCMode,endCMode,cClick,get cMode(){return cMode},bldOf,tbOf,tbLvl,provCoastal,usedSlots,slotsOf,airTile,cgOf}};
+window.__invicta={tbl:{get T(){return T},get tOK(){return tOK},get oOK(){return oOK},get zmin(){return zmin},get Zf(){return Zf},EXT,TX0,TY0,TWU,THU,vintage,setZ:(z,cx,cy)=>{Z=z;ox=CW/2-cx*Z;oy=CH/2-cy*Z;dirty=true}},units2:{get Zf(){return Zf},ZH,ZS,uVis,mergeR,stacks,get Z(){return Z},setZ:z=>{Z=z;dirty=true;layers={}}},map:{get mi(){return mi},get DFOC(){return DFOC},setMap,dipCat,dFoc,showDipMap,diploAt,DC,S,ALIVE:()=>ALIVE,opinion,get DWk(){return DW.kind},get DWsel(){return DW.sel.dip}},cmd:{get GRPS(){return GRPS},groupAct,groupable,selGroup,makeUnit,splitGroup,grpArmies,ungroup,setGeneral,frontAuto,segApply,segEdgesOf,joinArmy,reinforce,depArmy,get DEPA(){return DEPA},planStat,createArmy,renderArmyBar,get HEDGE(){return HEDGE}},tl:{get P(){return P},get PV(){return PV},get nbr(){return nbr},gname,atWar,friendly},ord:{sel:l=>{selU=l;selP=-1;selT=-1;info();dirty=true},assignGeneral,genList,get A(){return selArmy()},AO,ordOf,unitsFor,pickOrder,execArmy,haltArmy,mkOff,mkSpear,mkFall,tryNav,tryPara,seaRoute,coastT,portSet,airSet,garrTiles,finishGarr,renderOrders,exercise,planDay,orderTick,dropOrder,dropAll,assignTo,unassignUnits,hitOrder,get om(){return om},set om(v){om=v},get delMode(){return delMode},set delMode(v){delMode=v},get asgTog(){return asgTog},set asgTog(v){asgTog=v},get editTog(){return editTog},set editTog(v){editTog=v},hold:()=>{asgHeld=true},release:()=>{asgHeld=false},ospread,newOrder,omDown,omMove,omUp,seaGrid,NAVCAP,PARARANGE,ARMIES:()=>ARMIES},bench:n=>{const t0=performance.now();for(let i=0;i<n;i++)draw();return(performance.now()-t0)/n},get Z(){return Z},get ox(){return ox},get oy(){return oy},step:stepCam,hold:k=>held.add(k),release:k=>held.delete(k),zoomBy,get vx(){return vx},get state(){return state},get ready(){return ready},cam:(cx,cy,z)=>{setCam(cx,cy,z);clampView()},begin,toMenu,tw:()=>!!tw,pick:i=>{pickI=i},get player(){return player},get pickMode(){return pickMode},get menuG(){return menuG},get cand(){return candG},choose:g=>{menuG=g;syncFlags();updateWho()},scn:selectScn,click:clickSelect,confirm:confirmPick,get units(){return UNITS},get stacks(){return stacks().list},findPath,orderMove,get moving(){return MOVING},provTile:nm=>{const v=PV.find(x=>x.name==nm);let b=v.tiles[0],bd=1e9;for(const t of v.tiles){const d=(P[t].cx-wx(v.lx))**2+(P[t].cy-wy(v.ly))**2;if(d<bd){bd=d;b=t}}return{t:b,cx:P[b].cx,cy:P[b].cy}},get armies(){return ARMIES},lineChains,deployArmy,get RUNS(){buildBorders();return RUNS},get fHot(){return fHot},hotRun,runToggle,get fMode(){return fMode},get BE(){buildBorders();return BE},tileG:t=>P[t].g,startFront,get gt(){return GT},get gpaused(){return gpaused},get gspeed(){return gspeed},get tickH(){return TICK_H},toggleClock,setSpeed,get selU(){return selU},get selP(){return selP},uL,uPos,endFront,sys:{adv:d=>{for(let i=0;i<d*TPD;i++){GT++;gameTick()}renderClock();dirty=true},get S(){return S()},get E(){return E()},DW,openDW,closeDW,renderDW,sysDay,runAct,declareWar,whitePeace,tryPeace,opinion,opParts,allow,qAdd,conBlock,rStart,GI,dayNow,facFill,newFaction,joinFac,dropFromFac,get ALIVE(){return ALIVE},TECH,eStats,prodDemand,hotWin,techStat,blockedReason,checkUnits,calcMods,supply,get INFM(){return INFM},get INFMAX(){return INFMAX},setLaw,buySlot,joinOK,afterDiplo,qDecon,qMove,conRate,conDay,startCMode,endCMode,cClick,get cMode(){return cMode},bldOf,tbOf,tbLvl,provCoastal,usedSlots,slotsOf,airTile,cgOf}};
 })();
 </script></body></html>
