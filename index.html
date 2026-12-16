@@ -803,7 +803,7 @@ const OBJB=[[295,60,440,165],[960,70,1055,155],[285,605,385,700],[940,590,1060,7
 function drawObjs(){if(!oOK)return;ctx.save();ctx.setTransform(dpr*Z,0,0,dpr*Z,dpr*ox,dpr*oy);ctx.imageSmoothingEnabled=true;ctx.imageSmoothingQuality='high';
  for(const [x0,y0,x1,y1] of OBJB){const dx=TX0+x0/TPPU,dy=TY0+y0/TPPU,dw=(x1-x0)/TPPU,dh=(y1-y0)/TPPU;
   if((dx+dw)*Z+ox<-30||dx*Z+ox>CW+30||(dy+dh)*Z+oy<-30||dy*Z+oy>CH+30)continue;
-  ctx.drawImage(tObj,x0,y0,x1-x0,y1-y0,dx,dy,dw,dh)}
+  const q=tObj.naturalWidth/1344;ctx.drawImage(tObj,x0*q,y0*q,(x1-x0)*q,(y1-y0)*q,dx,dy,dw,dh)}
  ctx.restore()}
 function pencil(x,y,ang,len,w){ctx.save();ctx.translate(x,y);ctx.rotate(ang);
  ctx.fillStyle='rgba(0,0,0,.3)';ctx.fillRect(.3,.45,len,w);
