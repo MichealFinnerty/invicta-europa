@@ -392,6 +392,55 @@ h1{font:700 var(--h1fs)/1 var(--f-head);letter-spacing:.1em}
 .lw2.sel{border-color:#d6b560;background:#2b2619}.lw2.off{opacity:.45}
 @media (max-width:760px){#dw.con{width:100vw}.cwr{width:196px}.cgi{grid-template-columns:repeat(3,1fr)}.cs{gap:8px}}
 body.cdock #toast{left:calc(50vw + 360px)}
+/* ===== HOI4 Recruit & Deploy (#bar) ===== */
+#bar{left:0;top:132px;bottom:0;max-height:none;width:min(900px,100vw);flex-direction:row;background:#12100d;border:1px solid #4d4128;border-left:0;border-bottom:0;border-radius:0 12px 0 0;overflow:hidden;box-shadow:inset 0 0 0 1px rgba(176,140,70,.2),12px 0 44px rgba(0,0,0,.55)}
+.rdcol{flex:none;width:520px;display:flex;flex-direction:column;min-height:0;background:linear-gradient(#18150f,#0f0d0a);border-right:1px solid #2c261b}
+.rdcor{flex:1;min-width:0;display:flex;flex-direction:column;min-height:0;background:#0b0a09}
+.rdhead{flex:none;display:flex;align-items:center;height:48px;padding:0 10px 0 18px;background:linear-gradient(#2c2924,#1a1815);border-bottom:1px solid #3d3626}
+.rdhead>b{font:300 22px var(--hf);letter-spacing:.2em;font-variant:small-caps;color:#eee8d8;flex:1;white-space:nowrap}
+#bar #barx{width:32px;height:30px;border-radius:0;background:linear-gradient(#6a4c28,#37270f);border:1px solid #9a7a44;color:#f5dc9a;font-size:15px}
+#bar #barx:hover{background:linear-gradient(#8a3a30,#4a1a16);border-color:#d6806a}
+.rdlbody{flex:1;min-height:0;overflow-y:auto;padding:8px 8px 14px}
+.rrow{display:flex;align-items:center;height:44px;margin-bottom:4px;background:var(--rc);border:1px solid rgba(0,0,0,.65);box-shadow:inset 0 0 0 1px rgba(255,255,255,.07);cursor:pointer}
+.rrow:hover{filter:brightness(1.12)}.rrow.sel{filter:brightness(1.3);box-shadow:inset 0 0 0 1px rgba(255,255,255,.2)}
+.rri{flex:none;width:92px;height:100%;display:grid;place-items:center;background:linear-gradient(rgba(0,0,0,.4),rgba(0,0,0,.12));border-right:1px solid rgba(0,0,0,.6)}.rri svg{width:30px;height:30px}
+.rrl{flex:none;width:158px;margin:0 12px;height:22px;display:grid;place-items:center;background:#070706;border:1px solid #1f1d19;font:700 12px var(--hf);color:#f2efe6;white-space:nowrap}
+.rrb{display:flex;align-items:center;gap:7px;flex:1;min-width:0}.crate{flex:none;width:24px;height:22px}
+.rbar{flex:none;width:90px;height:9px;background:#0a0a09;border:1px solid #2c2a25;position:relative}.rbar u{position:absolute;left:0;top:0;bottom:0;background:linear-gradient(#7ac04e,#3f7f2c);text-decoration:none}
+.rrd{flex:none;display:flex;gap:7px;padding:0 14px 0 6px}.rrd i{display:block;width:14px;height:14px;border-radius:50%;background:#171614;border:1px solid #4a463d;cursor:pointer}.rrd i.on{background:radial-gradient(#f6d36a,#c8942a);border-color:#f0d58a}
+.rsh{display:flex;align-items:center;gap:8px;width:100%;margin:12px 0 5px;padding:4px 4px 5px;border:0;border-bottom:1px solid #332c1e;background:none;color:#d8d0b8;font:600 13px var(--hf);text-align:left;cursor:default}
+.rsh span{flex:1}.rsh small{font:400 12px var(--hf);color:#8d8672}.rsh.dp{cursor:pointer}.rsh.dp:hover{color:#f1e6c2}
+#bar .qi{padding:6px 8px;margin-bottom:5px;background:#1a1712;border:1px solid #3a3326;border-radius:0}
+#bar .qi .qt{font:600 12.5px var(--hf);letter-spacing:0;text-transform:none}
+#bar .qt .nato{flex:none;width:34px;height:23px}#bar .qt span:not(.nato){flex:1;min-width:0}
+.dpr .b{padding:3px 9px;font:600 11px var(--hf);letter-spacing:.04em}
+#bar .qm{display:flex;align-items:center;gap:8px;margin:4px 0}.qto{flex:1;min-width:0;height:24px;background:#0d0c0a;color:#e6e0cf;border:1px solid #3d382c;font:400 12px var(--hf)}.qm .qs{flex:none;font:400 11.5px var(--hf);color:#a29b86}
+#bar .mt{font:italic 400 12px var(--f-doc);color:#7f7b6e;margin:6px 4px}
+.dpl{max-height:300px;overflow-y:auto}.dpr{display:flex;align-items:center;gap:8px;padding:4px 6px;border-bottom:1px solid #26221a;font:400 12.5px var(--hf);color:#e6e0cf}
+.dpr .nato{width:30px;height:20px}.dpr .dn{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.dpr .dl{flex:1;min-width:0;color:#a29b86;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.dpr .ds{width:38px;text-align:right;color:#8fd19e}
+.rdrb{flex:1;min-height:0;display:flex;flex-direction:column}
+.tth{flex:none;padding:9px 10px 8px;background:#0f0d0a;border-bottom:1px solid #2c261b}
+.tthr{display:flex;align-items:center;gap:8px}
+.tsort{flex:none;width:38px;height:32px;display:grid;place-items:center;background:linear-gradient(#2a2822,#171612);border:1px solid #4a463c;cursor:pointer}
+.tcnt{display:flex;align-items:center;gap:6px;flex:1;font:600 14px var(--hf);color:#e8e4d8}
+.tdes{flex:none;height:30px;padding:0 14px;background:linear-gradient(#4b5747,#2b3328);border:1px solid #7c8a72;font:700 12.5px var(--hf);color:#f2efe6;cursor:pointer}.tdes:hover{border-color:#c8d6bc}
+.tchk{display:flex;align-items:center;gap:10px;margin-top:9px;font:600 13px var(--hf);color:#f2efe6;cursor:pointer}.tchk em{font-style:normal;color:#f0c040}
+.tchk i{flex:none;width:26px;height:26px;background:#131210;border:1px solid #4a463c;display:grid;place-items:center}.tchk i.on::after{content:'✓';color:#e8e4d8;font-size:15px}
+.tlist{flex:1;min-height:0;overflow-y:auto;padding:8px}
+.tcard{display:flex;gap:6px;margin-bottom:4px;padding:4px;background:linear-gradient(#242119,#14120e);border:1px solid #4a4538;box-shadow:inset 0 0 0 1px rgba(255,255,255,.05)}
+.tic2{flex:none;width:78px;height:58px;display:grid;place-items:center;background:linear-gradient(#35332d,#1a1915);border:1px solid #55503f}.tic2 svg{width:46px;height:34px}
+.tbd{flex:1;min-width:0;display:flex;flex-direction:column;gap:4px}
+.tnm{position:relative;height:26px;display:grid;place-items:center;padding:0 24px;background:#0b0b0a;border:1px solid #26241f;font:700 13px var(--hf);color:#f2efe6;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tnm .dot{position:absolute;right:8px;top:8px;width:11px;height:11px;border-radius:50%;background:radial-gradient(#a8e692,#2f7a2a)}.tnm .dot.bad{background:radial-gradient(#ff9a8a,#9a2a22)}
+.tbt{display:flex;gap:3px}.tbt button{height:24px;background:linear-gradient(#2e2c26,#1c1b17);border:1px solid #4a463c;color:#e8e4d8;font:700 12px var(--hf);cursor:pointer}
+.tbt button:hover:not(:disabled){border-color:#d6b560;color:#f5dc9a}.tbt .trn{flex:1.9}.tbt .edt{flex:1}.tbt .dcm{width:28px;opacity:.45;cursor:default}
+.tdet{flex:1;min-height:0;overflow-y:auto;padding:10px 12px}
+.tbk{height:26px;padding:0 12px;background:linear-gradient(#2e2c26,#1c1b17);border:1px solid #4a463c;color:#e8e4d8;font:600 12.5px var(--hf);cursor:pointer;margin-bottom:10px}.tbk:hover{border-color:#d6b560}
+#bar .dh h3{font:600 17px var(--hf);letter-spacing:0;text-transform:none}#bar .sg{grid-template-columns:repeat(2,minmax(0,1fr))}
+#bar .sg div{background:#14120e;border:1px solid #2f2a1f;border-radius:0}#bar .sg em{font:400 11px var(--hf);letter-spacing:0;text-transform:none}
+body.bdock #toast{left:calc(50vw + 450px)}
+@media (max-width:900px){#bar{flex-direction:column;overflow-y:auto}.rdcol{width:auto}.rdcor{flex:none}}
+
 /* HOI4 look pass */
 html{--hf:'Segoe UI',Tahoma,'Helvetica Neue',Arial,sans-serif}
 #dw.con{background:#1c1a17;border-color:#51442b}
@@ -706,11 +755,9 @@ body.ab #toast{bottom:150px}body.fm #toast{bottom:246px}
   <span id="stats"></span>
  </div>
 </div>
-<div id="bar" class="hide" role="dialog" aria-label="Barracks">
- <div class="wh"><div class="wt"><b>Barracks</b><span>Recruit &amp; deploy</span></div>
-  <div class="tabs"><button class="tab on" data-act="tab" data-id="rd">Recruit &amp; Deploy</button><button class="tab" data-act="tab" data-id="dep">Deployed</button></div>
-  <div class="wmp" id="barmp"></div><button id="barx" aria-label="Close">✕</button></div>
- <div class="wb" id="barbody"></div>
+<div id="bar" class="hide" role="dialog" aria-label="Recruit &amp; Deploy">
+ <div class="rdcol"><div class="rdhead"><b>Recruit &amp; Deploy</b><button id="barx" aria-label="Close">✕</button></div><div class="rdlbody" id="barbody"></div></div>
+ <div class="rdcor"><div class="rdhead"><b>Division Templates</b></div><div id="bartpl" class="rdrb"></div></div>
 </div>
 <div id="dw" class="hide" role="dialog" aria-label="Department window">
  <div class="wh"><div class="wt" id="dwt"></div><div class="tabs" id="dwtabs"></div><div class="wmp" id="dwmp"></div><button id="dwx" aria-label="Close">✕</button></div>
@@ -1474,7 +1521,7 @@ const nato=s=>'<span class="nato"><svg viewBox="0 0 38 26" preserveAspectRatio="
 const SLOTS=10,BAR={},ORD=n=>n+((n%100>=11&&n%100<=13)?'th':['th','st','nd','rd'][n%10]||'th');
 function ownedProvs(g){const cap=VPS.find(c=>c.k==2&&M.scn[scnI].own[c.p]==g),l=PV.filter(v=>v.tiles.length&&P[v.tiles[0]].g==g).sort((a,b)=>M.pop[b.i]-M.pop[a.i]);
  if(cap){const i=l.findIndex(v=>v.i==cap.p);if(i>0)l.unshift(l.splice(i,1)[0])}return l}
-function barState(g){const key=scnI+':'+g;if(BAR[key])return BAR[key];const pop=natPop(g)[0]*1000;return BAR[key]={pool:Math.round(pop*.055/100)*100,queue:[],tpl:'inf',n:1,to:-1,tab:'rd'}}
+function barState(g){const key=scnI+':'+g;if(BAR[key])return BAR[key];const pop=natPop(g)[0]*1000;return BAR[key]={pool:Math.round(pop*.055/100)*100,queue:[],tpl:'inf',n:1,to:-1,tab:'rd',cat:'ops',pri:{},edit:null,dep:false,decom:false}}
 function renderRes(){if(player<0)return;const e=E(),st=barState(player),res=st.queue.reduce((a,q)=>a+TPL.find(x=>x.id==q.tpl).men*q.n,0),T=eStats(e),sup=supply(e);prodDemand(e);
  $('hres').innerHTML=RES.map(r=>{let v,tip;
   if(r.k=='pp'){v=fmtS(Math.floor(e.pp));tip=r.n+'\n'+Math.floor(e.pp).toLocaleString()+'  (+'+ppGain(e).toFixed(1)+' / day)'}
@@ -1486,42 +1533,66 @@ function renderRes(){if(player<0)return;const e=E(),st=barState(player),res=st.q
  const bd=document.querySelector('.hi[data-d="barracks"] .bd');if(bd){bd.textContent=st.queue.length;bd.style.display=st.queue.length?'':'none'}}
 function renderHud(){const h=$('hnat');$('hudr').classList.toggle('nopl',player<0);if(player<0){h.classList.add('hide');openBar(false);closeDW();return}
  const m=M.groups[player];h.classList.remove('hide');$('hban').innerHTML=bannerSVG(m.k,m.c)+'<span class="nm">'+m.n+'</span>';renderRes();if(!$('bar').classList.contains('hide'))renderBar()}
-function openBar(on){const w=$('bar'),open=on===undefined?w.classList.contains('hide'):on,b=document.querySelector('.hi[data-d="barracks"]');w.classList.toggle('hide',!open);if(b)b.classList.toggle('on',open);if(open){closeDW();renderBar()}}
+function openBar(on){const w=$('bar'),open=on===undefined?w.classList.contains('hide'):on,b=document.querySelector('.hi[data-d="barracks"]');w.classList.toggle('hide',!open);document.body.classList.toggle('bdock',open);if(b)b.classList.toggle('on',open);if(open){closeDW();renderBar()}}
 const closeBar=()=>openBar(false);
 function locate(pi,uid,tile){const u=uid?UNITS.find(x=>x.id==uid):null,v=PV[pi];if(!v||tw)return;closeBar();if(u){selU=[u];selP=-1;selT=-1}else{selU=[];selP=pi;selT=tile!=null?tile:v.tiles[0]}info();dirty=true;const cx=u?u.ax:tile!=null?P[tile].cx:wx(v.lx),cy=u?u.ay:tile!=null?P[tile].cy:wy(v.ly);tween(()=>({cx,cy,z:Math.max(Zf*3,Z)}),900,()=>{clampView()})}
-function renderBar(){const g=player;if(g<0)return;const st=barState(g),own=ownedProvs(g),k=M.groups[g].k,t=TPL.find(x=>x.id==st.tpl),pm=Math.max(natPop(g)[0]/1000,.05),s=Math.pow(pm,.72);
+const TORD=['inf','arm','mot','mtn','cav','mar','par','gar'],TDE={inf:'Infanterie-Division',arm:'Panzer-Division',mot:'Infanterie-Division (mot.)',mtn:'Gebirgs-Division',cav:'Kavallerie-Division',mar:'Marine-Division',par:'Fallschirmjäger-Division',gar:'Sicherungs-Division'};
+const tplName=(g,id)=>M.groups[g].k=='GER'?TDE[id]:TPL.find(x=>x.id==id).n;
+const RCAT=[['rein','Reinforcements','#3a342d'],['upg','Upgrades','#4a2e28'],['trk','Supply Trucks','#38382c'],['ops','Operations','#2f3347'],['gar','Garrisons','#3c332b'],['raid','Raids','#4a2b27']];
+const RS='<svg viewBox="0 0 24 24" fill="none" stroke="#d9dccf" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round">';
+const RIC={rein:'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10.5" fill="#d9dccf"/><path d="M12 6v12M6 12h12" stroke="#2b2f2a" stroke-width="3.6"/></svg>',
+ upg:RS+'<path d="M12 2l5 6h-3.2v4h-3.6V8H7z" fill="#e8c24a" stroke="#e8c24a"/><path d="M3 21h18l-1.6-4.5H4.6zM8 16.5v-3h8l1.6 3"/></svg>',
+ trk:RS+'<path d="M2 17V8h11v9M13 11h4.5L21 14v3h-2"/><circle cx="6.5" cy="17.5" r="2"/><circle cx="16.5" cy="17.5" r="2"/></svg>',
+ ops:RS+'<path d="M1.5 12S5.5 5 12 5s10.5 7 10.5 7-4 7-10.5 7S1.5 12 1.5 12z"/><circle cx="12" cy="12" r="3.2"/></svg>',
+ gar:RS+'<path d="M12 2l5 6h-3.2v3h-3.6V8H7z" fill="#e8c24a" stroke="#e8c24a"/><path d="M5 21c0-5 3-8 7-8s7 3 7 8z"/></svg>',
+ raid:RS+'<circle cx="12" cy="12" r="6.5"/><path d="M12 2v6M12 16v6M2 12h6M16 12h6"/></svg>'};
+const TS='<svg viewBox="0 0 48 36" fill="#8fa592">';
+const TIC2={inf:TS+'<path d="M5 25c0-10 8-17 19-17s19 7 19 17z"/><path d="M2 25h44v4H2z"/></svg>',
+ arm:TS+'<path d="M3 27h42l-4 7H7z"/><path d="M12 27v-7h19l6 7z"/><path d="M22 20v-6h14" fill="none" stroke="#8fa592" stroke-width="3"/></svg>',
+ mot:TS+'<path d="M3 26V11h22v15zM25 16h9l7 6v4H25z"/><circle cx="11" cy="28" r="4"/><circle cx="34" cy="28" r="4"/></svg>',
+ mtn:TS+'<path d="M2 31l13-21 9 13 6-8 16 16z"/></svg>',
+ cav:TS+'<path d="M14 32l3-12-5-4 3-7 7 3 6-3 7 8-3 6-7 1-3 8z"/></svg>',
+ mar:TS+'<g fill="none" stroke="#8fa592" stroke-width="3.4" stroke-linecap="round"><circle cx="24" cy="8" r="3.4"/><path d="M24 12v20M16 18h16M8 24c1 7 8 9 16 9s15-2 16-9"/></g></svg>',
+ par:TS+'<path d="M5 17a19 12 0 0138 0z"/><path d="M5 17l17 14M43 17L26 31M24 17v14" stroke="#8fa592" stroke-width="2"/><rect x="20" y="30" width="8" height="5"/></svg>',
+ gar:TS+'<path d="M24 3l15 5v10c0 9-6 14-15 17-9-3-15-8-15-17V8z"/></svg>'};
+const CRATE='<svg class="crate" viewBox="0 0 24 22"><path d="M2 6l10-4 10 4v11l-10 4-10-4z" fill="#b0824d"/><path d="M2 6l10 4 10-4M12 10v11" stroke="#4e3219" stroke-width="1.4" fill="none"/></svg>';
+const SORTI='<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#b9b4a2" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h11M4 18h6"/></svg>';
+const WINGI='<svg viewBox="0 0 24 24" width="22" height="22" fill="#cfd3c4"><path d="M12 3l3 7 7-2-4 6 4 6-7-2-3 7-3-7-7 2 4-6-4-6 7 2z" opacity=".85"/></svg>';
+function trainWhy(g,id,n){const st=barState(g),t=TPL.find(x=>x.id==id);if(st.queue.length>=SLOTS)return'All '+SLOTS+' training slots are in use.';if(st.to<0)return'You have no province to deploy to.';if(t.men*n>st.pool)return'Not enough manpower: '+(t.men*n).toLocaleString()+' needed, '+st.pool.toLocaleString()+' available.';const s=eqShort(t,n);if(s.length)return'Not enough '+s.join(', ').toLowerCase()+' in the stockpile. Build more in Production (P).';return''}
+function renderBar(){const g=player;if(g<0)return;const st=barState(g),own=ownedProvs(g);
  if(st.to<0||!own.some(v=>v.i==st.to))st.to=own.length?own[0].i:-1;
- const resv=st.queue.reduce((a,q)=>a+TPL.find(x=>x.id==q.tpl).men*q.n,0);
- $('barmp').innerHTML='Manpower <b>'+st.pool.toLocaleString()+'</b> &nbsp;·&nbsp; In training <b>'+resv.toLocaleString()+'</b> &nbsp;·&nbsp; Slots <b>'+st.queue.length+' / '+SLOTS+'</b>';
- document.querySelectorAll('#bar .tab').forEach(x=>x.classList.toggle('on',x.dataset.id==st.tab));
- let h='';const dep=UNITS.filter(u=>u.g==g);
- if(st.tab=='rd'){
-  const need=t.men*st.n,full=st.queue.length>=SLOTS,short=need>st.pool,eqs=eqShort(t,st.n);
-  h='<div class="rd"><div class="pn"><h5>Division templates</h5>'+TPL.map(x=>'<button class="tpl'+(x.id==st.tpl?' sel':'')+'" data-act="tpl" data-id="'+x.id+'">'+nato(x.sym)+'<span><span class="tn">'+x.n.replace(' Division','')+'</span><span class="tc">'+x.men.toLocaleString()+' men · '+x.days+' d</span></span></button>').join('')+'</div>'
-  +'<div class="pn"><div class="dh">'+nato(t.sym)+'<div><h3>'+t.n+'</h3><p>'+t.c+' · '+t.men.toLocaleString()+' men</p></div></div>'
-  +'<div class="sg">'+STAT.map((n,i)=>'<div><em>'+n+'</em><b>'+techStat(i,t.st[i],t.id)+'</b></div>').join('')+'</div>'
-  +'<table class="eq"><thead><tr><th>Equipment</th><th>Needed</th><th>In stock</th></tr></thead><tbody>'+t.eq.map(([n,a])=>{const need2=a*st.n,stock=eqStock(n);return'<tr><td>'+n+'</td><td>'+need2.toLocaleString()+'</td><td class="'+(stock>=need2?'ok':'no')+'">'+stock.toLocaleString()+'</td></tr>'}).join('')+'</tbody></table>'
-  +'<div class="rec"><label>Divisions<span class="stp"><button data-act="dec" aria-label="Fewer">−</button><output>'+st.n+'</output><button data-act="inc" aria-label="More">+</button></span></label>'
-  +'<label>Deploy to<select id="barto">'+own.map(v=>'<option value="'+v.i+'"'+(v.i==st.to?' selected':'')+'>'+v.name+' — '+fmtPop(M.pop[v.i])+'</option>').join('')+'</select></label>'
-  +'<div class="sum">Manpower cost <b class="'+(short?'no':'')+'">'+need.toLocaleString()+'</b><br>Training time <b>'+t.days+' days</b></div>'
-  +'<button class="go" data-act="go"'+(short||full||st.to<0||eqs.length?' disabled':'')+'>Recruit &amp; Deploy</button></div>'
-  +(short?'<p class="mt" style="margin-top:8px">Not enough manpower for this order.</p>':eqs.length?'<p class="mt" style="margin-top:8px">Not enough '+eqs.join(', ').toLowerCase()+' in the stockpile. Build more in Production (P).</p>':full?'<p class="mt" style="margin-top:8px">All training slots are in use.</p>':'')+'</div>'
-  +'<div class="pn"><h5>Training queue ('+st.queue.length+' / '+SLOTS+')</h5>'+(st.queue.length?st.queue.map((q,i)=>{const x=TPL.find(y=>y.id==q.tpl);return'<div class="qi"><div class="qt"><span>'+q.n+'× '+x.n.replace(' Division','')+'</span><button class="qx" data-act="skip" data-i="'+i+'" aria-label="Finish now" title="Prototype: finish training now">»</button><button class="qx" data-act="cancel" data-i="'+i+'" aria-label="Cancel" title="Cancel and refund manpower">✕</button></div><div class="qs">Deploys to '+PV[q.to].name+' · '+Math.ceil(q.left)+' days left</div><div class="pg"><i style="width:'+Math.round(100*(1-q.left/q.total))+'%"></i></div></div>'}).join(''):'<p class="mt">Nothing in training.</p>')+'</div></div>'}
- else{
-  h='<div class="pn"><h5>Deployed divisions ('+dep.length+')</h5>'+(dep.length?'<table class="dt"><thead><tr><th>Division</th><th>Location</th><th>Strength</th><th></th></tr></thead><tbody>'+dep.map(d=>'<tr><td>'+nato(TPL.find(x=>x.id==d.tpl).sym)+d.n+'</td><td>'+PV[d.p].name+'</td><td>'+d.s+'%</td><td><button class="b lk" data-act="loc" data-p="'+d.p+'" data-u="'+d.id+'">Locate</button></td></tr>').join('')+'</tbody></table>':'<p class="mt">No divisions deployed.</p>')+'</div>'}
- $('barbody').innerHTML=h}
+ const dep=UNITS.filter(u=>u.g==g),avg=dep.length?dep.reduce((a,u)=>a+u.s,0)/dep.length/100:0,fill={rein:avg,trk:clamp(eqStock('Trucks')/Math.max(1,dep.length*24),0,1)},
+  tipc={rein:'Reinforcements: average strength of your deployed divisions is '+Math.round(avg*100)+'%',trk:'Supply trucks: '+eqStock('Trucks').toLocaleString()+' in the stockpile'};
+ let L=RCAT.map(([id,n,col])=>{const lv=st.pri[id]==null?1:st.pri[id];return'<div class="rrow'+(st.cat==id?' sel':'')+'" style="--rc:'+col+'" data-act="rcat" data-id="'+id+'" title="'+esc(tipc[id]||n+' is not in the game yet')+'"><div class="rri">'+RIC[id]+'</div><div class="rrl">'+n+'</div><div class="rrb">'+CRATE+'<span class="rbar"><u style="width:'+Math.round(100*(fill[id]||0))+'%"></u></span></div><div class="rrd" title="Priority (not simulated yet)">'+[0,1,2].map(v=>'<i class="'+(v==lv?'on':'')+'" data-act="rpri" data-id="'+id+'" data-v="'+v+'"></i>').join('')+'</div></div>'}).join('');
+ L+='<div class="rsh"><span>Training</span><small>'+st.queue.length+' / '+SLOTS+'</small></div>'+(st.queue.length?st.queue.map((q,i)=>{const x=TPL.find(y=>y.id==q.tpl);return'<div class="qi"><div class="qt">'+nato(x.sym)+'<span>'+q.n+'× '+esc(tplName(g,q.tpl))+'</span><button class="qx" data-act="skip" data-i="'+i+'" aria-label="Finish now" title="Prototype: finish training now">»</button><button class="qx" data-act="cancel" data-i="'+i+'" aria-label="Cancel" title="Cancel and refund manpower">✕</button></div><div class="qm"><select class="qto" data-i="'+i+'" title="Where the division deploys">'+own.map(v=>'<option value="'+v.i+'"'+(v.i==q.to?' selected':'')+'>'+esc(v.name)+'</option>').join('')+'</select><span class="qs">'+Math.ceil(q.left)+' days left</span></div><div class="pg"><i style="width:'+Math.round(100*(1-q.left/q.total))+'%"></i></div></div>'}).join(''):'<p class="mt">Nothing in training. Press Train on a template.</p>');
+ L+='<button class="rsh dp" data-act="depT"><span>Deployed divisions</span><small>'+dep.length+'</small><i class="ca'+(st.dep?' o':'')+'"></i></button>'+(st.dep?(dep.length?'<div class="dpl">'+dep.map(d=>'<div class="dpr">'+nato(TPL.find(x=>x.id==d.tpl).sym)+'<span class="dn">'+esc(d.n)+'</span><span class="dl">'+esc(PV[d.p].name)+'</span><span class="ds">'+d.s+'%</span><button class="b lk" data-act="loc" data-p="'+d.p+'" data-u="'+d.id+'">Locate</button></div>').join('')+'</div>':'<p class="mt">No divisions deployed.</p>'):'');
+ $('barbody').innerHTML=L;
+ const hdr='<div class="tth"><div class="tthr"><button class="tsort" data-act="noop" title="Sorting is not in the game yet">'+SORTI+'</button><span class="tcnt">'+WINGI+TORD.length+'/24</span><button class="tdes" data-act="designer">Division Designer</button></div><div class="tchk" data-act="decT"><i class="'+(st.decom?'on':'')+'"></i><span>Show <em>decommissioned</em> templates</span></div></div>';
+ let R;
+ if(st.edit){const t=TPL.find(x=>x.id==st.edit);
+  R='<div class="tdet"><button class="tbk" data-act="tback">‹ Back to templates</button><div class="dh">'+nato(t.sym)+'<div><h3>'+esc(tplName(g,t.id))+'</h3><p>'+t.c+' · '+t.men.toLocaleString()+' men · '+t.days+' days</p></div></div>'
+   +'<div class="sg">'+STAT.map((n,i)=>'<div><em>'+n+'</em><b>'+techStat(i,t.st[i],t.id)+'</b></div>').join('')+'</div>'
+   +'<table class="eq"><thead><tr><th>Equipment (one division)</th><th>Needed</th><th>In stock</th></tr></thead><tbody>'+t.eq.map(([n,a])=>{const stock=eqStock(n);return'<tr><td>'+n+'</td><td>'+a.toLocaleString()+'</td><td class="'+(stock>=a?'ok':'no')+'">'+stock.toLocaleString()+'</td></tr>'}).join('')+'</tbody></table>'
+   +'<p class="mt" style="margin-top:10px">The Division Designer is not built yet, so templates cannot be changed.</p></div>'}
+ else R='<div class="tlist">'+TORD.map(id=>{const x=TPL.find(y=>y.id==id),why=trainWhy(g,id,1);return'<div class="tcard"><div class="tic2">'+TIC2[id]+'</div><div class="tbd"><div class="tnm">'+esc(tplName(g,id))+'<i class="dot'+(why?' bad':'')+'" title="'+esc(why||'Ready to train')+'"></i></div><div class="tbt"><button class="trn" data-act="train" data-id="'+id+'" title="Train one division ('+x.men.toLocaleString()+' men, '+x.days+' days). Shift+Click trains up to 5 at once.">Train</button><button class="edt" data-act="edit" data-id="'+id+'">Edit</button><button class="dcm" disabled title="Templates cannot be decommissioned yet">⊘</button></div></div></div>'}).join('')+'</div>';
+ $('bartpl').innerHTML=hdr+R}
 function initHud(){
  $('hdept').innerHTML=DEPT.map(([d,n])=>'<button class="hi" data-d="'+d+'" data-tip="'+n+'" aria-label="'+n+'">'+IC[d]+(d=='barracks'?'<i class="bd" style="display:none"></i>':'')+'</button>').join('');
  $('hdept').onclick=e=>{const b=e.target.closest('.hi');if(!b||player<0)return;const d=b.dataset.d;if(d=='barracks'){closeDW();openBar()}else if(DEPTK[d]){openDW(DEPTK[d])}else{closeBar();closeDW();toast(b.dataset.tip+' — not built yet')}};
  $('barx').onclick=closeBar;
  $('bar').addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(!b||player<0)return;const g=player,st=barState(g),a=b.dataset.act;
-  if(a=='tab')st.tab=b.dataset.id;else if(a=='tpl')st.tpl=b.dataset.id;else if(a=='inc')st.n=Math.min(10,st.n+1);else if(a=='dec')st.n=Math.max(1,st.n-1);
-  else if(a=='go'){const t=TPL.find(x=>x.id==st.tpl),men=t.men*st.n;if(st.queue.length>=SLOTS||men>st.pool||st.to<0||eqShort(t,st.n).length)return;st.pool-=men;{const e_=E();for(const[q_,a_]of t.eq)e_.eq[q_]-=a_*st.n}st.queue.push({tpl:t.id,n:st.n,to:st.to,total:t.days,left:t.days});toast('Recruiting '+st.n+'× '+t.n+' · '+PV[st.to].name);renderRes()}
+  if(a=='rcat')st.cat=b.dataset.id;else if(a=='rpri')st.pri[b.dataset.id]=+b.dataset.v;
+  else if(a=='train'){const id=b.dataset.id,t=TPL.find(x=>x.id==id);let n=0;for(let k=e.shiftKey?5:1;k>=1;k--)if(!trainWhy(g,id,k)){n=k;break}
+   if(!n){toast(trainWhy(g,id,1));return}
+   st.pool-=t.men*n;{const e_=E();for(const[q_,a_]of t.eq)e_.eq[q_]-=a_*n}st.queue.push({tpl:id,n,to:st.to,total:t.days,left:t.days});toast('Training '+n+'× '+tplName(g,id)+' · deploys to '+PV[st.to].name);renderRes()}
+  else if(a=='edit')st.edit=b.dataset.id;else if(a=='tback')st.edit=null;
+  else if(a=='designer'){toast('Division Designer — not built yet');return}else if(a=='noop')return;
+  else if(a=='decT')st.decom=!st.decom;else if(a=='depT')st.dep=!st.dep;
   else if(a=='skip'){const q=st.queue.splice(+b.dataset.i,1)[0];if(q){for(let i=0;i<q.n;i++)makeUnit(g,q.tpl,q.to);toast(q.n+'× '+TPL.find(x=>x.id==q.tpl).n+' deployed · '+PV[q.to].name);renderRes()}}
   else if(a=='cancel'){const q=st.queue.splice(+b.dataset.i,1)[0];if(q){const t_=TPL.find(x=>x.id==q.tpl);st.pool+=t_.men*q.n;const e_=E();for(const[q2,a2]of t_.eq)e_.eq[q2]=(e_.eq[q2]||0)+a2*q.n;renderRes()}}
   else if(a=='loc'){locate(+b.dataset.p,+b.dataset.u);return}
   renderBar()});
- $('bar').addEventListener('change',e=>{if(e.target.id=='barto'&&player>=0){barState(player).to=+e.target.value;renderBar()}})}
+ $('bar').addEventListener('change',e=>{if(e.target.classList.contains('qto')&&player>=0){const q=barState(player).queue[+e.target.dataset.i];if(q)q.to=+e.target.value}})}
 /* ---------- units on the map: flat map counters (nation colour plate + military symbol + division marks + strength bar) ---------- */
 const START={GER:{inf:['Ermland-Masuren','Hinterpommern','Brandenburg','Lower Silesia','Upper Silesia'],arm:['Hinterpommern','Brandenburg','Lower Silesia','Upper Silesia','Ermland-Masuren']}};
 let UNITS=[],UID=0,UVER=0,hoverU=null;
@@ -1628,7 +1699,7 @@ function gameTick(){moveUnits();orderTick();frontWatch();if(GT%TPD===0){sysDay()
    if(q.k<=0){st.queue.splice(i,1);for(let j=0;j<q.n;j++)makeUnit(g,q.tpl,q.to);if(g==player)toast(q.n+'× '+TPL.find(x=>x.id==q.tpl).n+' finished training · '+PV[q.to].name);done=true}}}
  if(done){renderRes();if(!$('bar').classList.contains('hide'))renderBar()}else refreshQueue()}
 function refreshQueue(){if(player<0||$('bar').classList.contains('hide'))return;const st=barState(player),rows=$('bar').querySelectorAll('.qi');if(rows.length!=st.queue.length)return;
- st.queue.forEach((q,i)=>{const r=rows[i];r.querySelector('.qs').textContent='Deploys to '+PV[q.to].name+' · '+Math.ceil(q.left)+' days left';r.querySelector('.pg i').style.width=Math.round(100*(1-q.left/q.total))+'%'})}
+ st.queue.forEach((q,i)=>{const r=rows[i];r.querySelector('.qs').textContent=Math.ceil(q.left)+' days left';r.querySelector('.pg i').style.width=Math.round(100*(1-q.left/q.total))+'%'})}
 $('gspd').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.id=='gpp')toggleClock();else setSpeed(+b.dataset.s);b.blur()});
 renderClock();
 /* ---------- generals, armies and front lines ----------
