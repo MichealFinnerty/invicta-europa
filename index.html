@@ -2836,7 +2836,7 @@ function orderMove(dest,append){const list=selU.filter(u=>u.g==player&&!u.sea);i
  const ext=append?list.filter(u=>u.mv):[],nm=PV[P[dest].r].name;
  if(ext.length){const rest=list.filter(u=>!u.mv),e=extendMoves(ext,dest);let r={ok:0,fail:0,still:0,maxH:0};if(rest.length)r=issueMoves(rest,()=>dest);
   const ok=e.ok+r.ok,fail=e.fail+r.fail;MOVING=UNITS.filter(u=>u.mv).length;for(const u of list)u.man=1;
-  if(ok)toast((ok==1?list.find(u=>u.mv).n:ok+' divisions')+' will go on to '+nm+(e.ok?' after their current target':'')+' · ETA '+fmtEta(Math.max(e.hrs,r.maxH))+(fail?' · '+fail+' cannot reach it by land':'')+');
+  if(ok)toast((ok==1?list.find(u=>u.mv).n:ok+' divisions')+' will go on to '+nm+(e.ok?' after their current target':'')+' · ETA '+fmtEta(Math.max(e.hrs,r.maxH))+(fail?' · '+fail+' cannot reach it by land':''));
   else if(fail)toast('No land route to '+nm);else toast('Already heading there');return}
  const{ok,fail,still,maxH}=issueMoves(list,()=>dest);for(const u of list)u.man=1;
  if(ok)toast((ok==1?list.find(u=>u.mv).n:ok+' divisions')+' moving to '+nm+' · ETA '+fmtEta(maxH)+(fail?' · '+fail+' cannot reach it by land':'')+(offO?' · '+(offO==1?'off its order':offO+' taken off their orders'):'')+(gpaused?' · paused, press Space':''));
