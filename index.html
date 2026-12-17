@@ -348,7 +348,7 @@ h1{font:700 var(--h1fs)/1 var(--f-head);letter-spacing:.1em}
 .cs4{display:flex;align-items:center;gap:6px;padding:3px 12px 3px 6px;border-radius:14px;background:#0e1012;border:1px solid #3b3d41}.cs4 b{color:#8fd19e;font-size:13px}
 .cth{flex:none;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1.6fr) 40px 92px;align-items:center;padding:6px 10px;background:linear-gradient(#26282b,#1e2023);border-bottom:1px solid #3a372f;font:500 12px var(--f-head);letter-spacing:.07em;text-transform:uppercase;color:#d2cab6}
 .cth svg{display:inline-block;width:14px;height:14px;color:#e69a2e;vertical-align:-2px;margin-right:2px}.cth span:nth-child(3){text-align:center}
-.ctb{flex:1.2;min-height:90px;overflow-y:auto}
+.ctb{flex:1;min-height:90px;overflow-y:auto}
 .ctr{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1.6fr) 40px 92px;align-items:center;min-height:42px;padding:2px 10px;border-bottom:1px solid #23252a;background:#191b1e;font:400 13px var(--f-head);color:#e6dfcd;letter-spacing:.02em}
 .ctr:nth-child(even){background:#16181b}.ctr:hover{background:#202328}.ctr .lnk{color:#e6dfcd;font:500 13px var(--f-head);letter-spacing:.03em;text-transform:uppercase}.ctr .lnk:hover{color:#f0c96a}
 .ctl{display:flex;flex-direction:column;min-width:0;padding-right:8px}.ctl .lnk{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:100%}.ctl small,.ctt small{display:block;font:400 10.5px var(--f-data);color:#8c8778;letter-spacing:0;text-transform:none}
@@ -386,6 +386,7 @@ h1{font:700 var(--h1fs)/1 var(--f-head);letter-spacing:.1em}
 .lw2:hover{border-color:#8a7440}.lw2 b{font:500 12.5px var(--f-head);letter-spacing:.05em;text-transform:uppercase}.lw2 em{font:400 10.5px var(--f-data);color:#9d9888;font-style:normal;margin-top:1px}
 .lw2.sel{border-color:#d6b560;background:#2b2619}.lw2.off{opacity:.45}
 @media (max-width:760px){#dw.con{width:100vw}.cwr{width:196px}.cgi{grid-template-columns:repeat(3,1fr)}.cs{gap:8px}}
+body.cdock #toast{left:calc(50vw + 340px)}
 @media (max-width:1720px){#hnat{max-width:calc(100vw - 330px);gap:8px}#hbar{gap:6px;padding:6px 10px 7px 8px}.hi{width:38px;height:38px}.hi svg{width:21px;height:21px}#hdept{gap:4px}.rc{padding:0 6px 0 5px;gap:4px;font-size:12px;height:28px}.rc svg{width:14px;height:14px}#hres{gap:3px}}
 @media (max-width:1100px){.rd{grid-template-columns:200px minmax(0,1fr)}.rd>.pn:last-child{grid-column:1/-1}}
 body.ab #toast{bottom:150px}body.fm #toast{bottom:246px}
@@ -1374,6 +1375,7 @@ addEventListener('keydown',e=>{const k=e.key.toLowerCase();
  if((e.code=='Space'||e.key==' ')&&state=='game'&&!/^(INPUT|SELECT|TEXTAREA)$/.test(e.target.tagName||'')&&!e.ctrlKey&&!e.metaKey&&!e.altKey){e.preventDefault();if(!e.repeat)toggleClock();return}
  if(state=='game'){if(k=='escape'&&!$('gmenu').classList.contains('hide')){closeGenMenu();return}if(k=='escape'&&cMode){endCMode();return}if(k=='escape'&&fMode){endFront(true);return}if(k=='z'&&!e.ctrlKey&&!e.metaKey&&!e.altKey&&!e.repeat&&!/^(INPUT|SELECT|TEXTAREA)$/.test(e.target.tagName||'')){e.preventDefault();startFront();return}
   if(!e.ctrlKey&&!e.metaKey&&!e.altKey&&!e.repeat&&player>=0&&!fMode&&!/^(INPUT|SELECT|TEXTAREA)$/.test(e.target.tagName||'')){const hk=k=='b'?'bar':DWKEY[k];if(hk){e.preventDefault();hotWin(hk);return}}
+  if(k=='escape'&&cMode&&DW.kind=='con'&&!$('dw').classList.contains('hide')){endCMode();return}
   if(k=='escape'&&DW.kind!==null&&!$('dw').classList.contains('hide')){closeDW();return}
   if(k=='escape'&&!$('bar').classList.contains('hide')){closeBar();return}if(e.target.closest&&(e.target.closest('#bar')||e.target.closest('#dw')))return}
  if(state=='menu'){if(k=='enter'&&!e.target.closest('button'))begin();else if(k=='arrowleft'||k=='arrowright'){const n=M.scn.length;pickI=(pickI+(k=='arrowright'?1:n-1))%n;const c=$('cards').children[pickI];if(c)c.click()}return}
@@ -2802,11 +2804,11 @@ const DEPTK={diplomacy:'dip',factions:'fac',construction:'con',production:'prod'
 const DWT={dip:['Diplomacy','Relations, wars and diplomatic actions'],fac:['Factions','Alliances and the faction map'],con:['Construction','Factories, infrastructure and economy law'],prod:['Production','Equipment lines and stockpiles'],res:['Research','Technology and research slots']};
 const DWKEY={g:'dip',f:'fac',c:'con',p:'prod',t:'res'};
 function openDW(kind,on){const w=$('dw'),open=on===undefined?(DW.kind!==kind||w.classList.contains('hide')):on;
- if(open&&cMode)endCMode(true);
+ if(cMode)endCMode(true);
  if(open){if(DW.kind!==kind)DW.q='';closeBar();DW.kind=kind;w.classList.remove('hide')}else{DW.kind=null;w.classList.add('hide')}
  syncDept();if(open)renderDW()}
 const closeDW=()=>{const a=document.activeElement,w=$('dw');if(a&&a!==document.body&&w&&w.contains(a))a.blur();openDW(null,false)};
-function syncDept(){const vis=DW.kind&&!$('dw').classList.contains('hide');document.querySelectorAll('#hdept .hi').forEach(b=>{const k=DEPTK[b.dataset.d];if(k)b.classList.toggle('on',!!vis&&DW.kind===k)})}
+function syncDept(){const vis=DW.kind&&!$('dw').classList.contains('hide');document.body.classList.toggle('cdock',!!vis&&DW.kind=='con');document.querySelectorAll('#hdept .hi').forEach(b=>{const k=DEPTK[b.dataset.d];if(k)b.classList.toggle('on',!!vis&&DW.kind===k)})}
 function hotWin(kind){if(kind=='bar'){closeDW();openBar();return}openDW(kind)}
 function refreshDW(force){if(DW.kind===null||$('dw').classList.contains('hide'))return;const a=document.activeElement;
  if(!force&&a&&a.closest&&a.closest('#dw')&&/^(INPUT|SELECT)$/.test(a.tagName))return;renderDW()}
@@ -2901,7 +2903,7 @@ const BIC={
 const bico=id=>'<svg class="bg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round">'+(BIC[id]||BIC.civ)+'</svg>';
 const CGR=[['st','State Buildings','infra',['infra','air','aa','radar']],['sh','Shared Buildings','civ',['civ','mil','dock','syn','c2m','m2c']],['pv','Province Buildings','fort',['fort','cfort','naval']],['ex','Experimental Facilities','rct',['rct','rkt','air','mil']],['lw','Economy Law','law',null]];
 const btTip=id=>{const B=BT[id];return B.n+' · '+fmt0(B.cost)+(B.step?' + '+fmt0(B.step)+' per level':'')+' points'+(B.max?' · up to level '+B.max:'')+(B.coastal?' · coastal only':'')+(B.fx?' — '+B.fx:'')};
-function rCon(e){const st=eStats(e),own=ownedProvs(player),q=(DW.q||'').toLowerCase(),L=lawOf(e),s=S(),C=SYS.construction,sp=clamp(e.mods.buildSpeed,C.speedMin,C.speedMax),bt=DW.bt||'',cg=DW.cg||(DW.cg={});
+function rCon(e){const st=eStats(e),L=lawOf(e),s=S(),C=SYS.construction,sp=clamp(e.mods.buildSpeed,C.speedMin,C.speedMax),bt=cMode?cMode.k:'',cg=DW.cg||(DW.cg={});
  const ctl=(t,c)=>'<span class="'+c+'" title="Factory priorities are not in the game yet">'+t+'</span>';
  const head='<div class="cwh"><b>Construction</b><span class="cwg">'+ctl('<i>'+bico('civ')+'</i>','cwi')+ctl('−','cwb')+ctl('0','cwn')+ctl('+','cwb')+ctl('Priority','cwp')+'</span><button class="cwx" data-act="dwclose" aria-label="Close">✕</button></div>';
  const stats='<div class="cs"><div class="cs1" title="Civilian factories in use / owned (consumer goods count as in use)"><i>'+bico('civ')+'</i><b>'+(st.used+st.cg)+'/'+st.civ+'</b></div>'
@@ -2914,36 +2916,37 @@ function rCon(e){const st=eStats(e),own=ownedProvs(player),q=(DW.q||'').toLowerC
    return'<div class="ctr"><span class="ctl"><button class="lnk" data-act="qloc" data-i="'+i+'" title="Show on the map">'+esc(PV[x.p].name)+'</button>'+(at?'<small>'+at.slice(3)+'</small>':'')+'</span>'
     +'<span class="ctt" title="'+esc(rate>0?Math.round(rate)+' points/day · '+days+' days left · '+fmt0(x.prog)+' / '+fmt0(x.cost):'Waiting for free civilian factories')+'"><i>'+bico(BT[x.t].conv?(x.t=='c2m'?'c2m':'m2c'):x.t)+'</i><em>'+esc(BT[x.t].n)+'<small>'+(x.lv?'level '+x.lv+' · ':'')+(rate>0?days+' days':'waiting')+'</small></em><u style="width:'+Math.round(100*x.prog/x.cost)+'%"></u></span>'
     +'<span class="ctf2'+(rate>0?'':' dim')+'">'+(x.fac||0)+'</span><span class="ctp">'+(i?'<button data-act="qtop" data-i="'+i+'" title="Move to the top of the queue">⤒</button><button data-act="qup" data-i="'+i+'" title="Move up the queue">▲</button>':'<b></b><b></b>')+(i<n-1?'<button data-act="qdn" data-i="'+i+'" title="Move down the queue">▼</button>':'<b></b>')+'<button class="x" data-act="qdel" data-i="'+i+'" title="Remove from the queue (progress is lost)">✕</button></span></div>'}).join('');
- let pick='';
- if(bt&&BT[bt]&&!BT[bt].tile){const B=BT[bt],cv=!!B.conv,pr=own.filter(v=>!q||v.name.toLowerCase().includes(q)).map(v=>{const b=bldOf(e,v.i);if(!b)return'';const co=provCoastal(v.i),qn=e.cq.filter(x=>x.p==v.i&&x.t==bt).length,why=conBlock(e,v.i,bt),sl=slotsOf(v),dec=B.slot&&b[bt]>0,cur=cv?(bt=='c2m'?b.civ:b.mil):b[bt];
-   return'<div class="cpr"><span class="ctl"><button class="lnk" data-act="loc" data-p="'+v.i+'" title="Show on the map">'+esc(v.name)+'</button></span><span class="cpn">'+(B.slot||cv?usedSlots(b)+' / '+sl:'–')+'</span><span class="cpn">'+((B.coastal&&!co)?'–':cur+(qn?'<i>+'+qn+'</i>':''))+'</span><span class="ctp">'
-    +'<button class="pb'+(why?' off':'')+'" data-act="'+(cv?'cv':'qb')+'" data-p="'+v.i+'" data-t="'+bt+'" title="'+esc(why||(cv?B.n:'Add '+B.n)+' ('+fmt0(B.cost)+' points)'+(cv?'':' · Shift-click adds 5'))+'">'+(cv?(bt=='c2m'?'→M':'→C'):'+')+'</button>'+(B.slot?'<button class="pb mn'+(dec?'':' off')+'" data-act="dec" data-p="'+v.i+'" data-t="'+bt+'" title="Demolish one '+esc(B.n.toLowerCase())+'">−</button>':'')+'</span></div>'}).join('');
-  pick='<div class="cpk"><div class="cpkh"><i>'+bico(bt)+'</i><div><b>Build: '+esc(B.n)+'</b><small>'+esc(btTip(bt))+'</small></div><input id="dwq" type="search" placeholder="Filter…" value="'+esc(DW.q||'')+'" autocomplete="off"><button class="cwx s" data-act="btool" data-id="" aria-label="Close picker" title="Close">✕</button></div>'
-   +'<div class="cth cpt"><span>Province</span><span>Slots</span><span>Built</span><span></span></div><div class="cpl" data-sc="cp">'+(pr||'<p class="cem">No provinces match.</p>')+'</div></div>'}
- const left='<div class="cwl">'+stats+th+'<div class="ctb" data-sc="cq">'+rows+(n?'':'<p class="cem">Nothing under construction. Pick a building on the right, then a province.</p>')+'</div>'+pick+'</div>';
+ const left='<div class="cwl">'+stats+th+'<div class="ctb" data-sc="cq">'+rows+(n?'':'<p class="cem">Nothing under construction. Pick a building on the right, then click one of your provinces on the map.</p>')+'</div></div>';
  const grp=CGR.map(([k,nm,ic,ids])=>{const op=cg[k]!==0;let body='';
   if(k=='lw')body=SYS.laws.map(l=>{const bad=l.id!=e.law&&(s.tension<l.tension?'Needs world tension '+l.tension+'%':e.pp<l.pp?'Costs '+l.pp+' political power':'');
    return'<button class="lw2'+(l.id==e.law?' sel':'')+(bad?' off':'')+'" data-act="law" data-id="'+l.id+'" title="'+esc(bad||'')+'"><b>'+l.n+'</b><em>'+pct(l.cg)+' consumer goods'+(l.milOut?' · +'+pct(l.milOut)+' output':'')+(l.buildSpeed?' · +'+pct(l.buildSpeed)+' build':'')+' · '+(l.id==e.law?'active':l.pp+' PP · tension '+l.tension+'%')+'</em></button>'}).join('');
   else if(k=='ex')body='<div class="cgi">'+ids.map(id=>'<button class="bi off" disabled title="Experimental facilities are not in the game yet">'+bico(id)+'</button>').join('')+'</div>';
-  else body='<div class="cgi">'+ids.map(id=>{const B=BT[id];return'<button class="bi'+(bt==id?' on':'')+'" data-act="'+(B.tile?'cbuild':'btool')+'" data-id="'+id+'" data-k="'+id+'" title="'+esc(btTip(id))+'">'+bico(id)+'</button>'}).join('')+'</div>';
+  else body='<div class="cgi">'+ids.map(id=>{const B=BT[id];return'<button class="bi'+(bt==id?' on':'')+'" data-act="btool" data-id="'+id+'" data-k="'+id+'" title="'+esc(btTip(id))+'">'+bico(id)+'</button>'}).join('')+'</div>';
   return'<div class="cgp"><button class="cgt" data-act="cgrp" data-k="'+k+'"><span class="cge">'+bico(ic)+'</span><b>'+nm+'</b><i class="ca'+(op?' o':'')+'"></i></button>'+(op?'<div class="cgb">'+body+'</div>':'')+'</div>'}).join('');
  return{tabs:'',mp:'',html:head+'<div class="cwm">'+left+'<div class="cwr" data-sc="cr">'+grp+'</div></div>'}}
 /* ---- map building mode: forts, coastal forts and naval bases sit on single tiles ---- */
-function startCMode(k){if(state!='game'||player<0||pickMode)return;if(fMode)endFront(true);if(om)endOrder(true);closeDW();closeBar();selU=[];selP=-1;selT=-1;info();cMode={k};cHot=-1;$('tip').style.display='none';cv.style.cursor='crosshair';coastT();renderCmode();dirty=true}
-function endCMode(quiet){if(!cMode)return;cMode=null;cHot=-1;$('tip').style.display='none';cv.style.cursor='';renderCmode();dirty=true;if(!quiet&&player>=0&&state=='game'){DW.tab.con='tile';openDW('con',true)}}
-function renderCmode(){const el=$('cmode');if(!cMode||player<0){el.classList.add('hide');el.innerHTML='';return}const e=E(),B=BT[cMode.k];
+function startCMode(k){if(state!='game'||player<0||pickMode)return;if(fMode)endFront(true);if(om)endOrder(true);const keep=DW.kind=='con'&&!$('dw').classList.contains('hide');if(!keep)closeDW();closeBar();selU=[];selP=-1;selT=-1;info();cMode={k,p:!BT[k].tile};cHot=-1;$('tip').style.display='none';cv.style.cursor='crosshair';coastT();renderCmode();dirty=true;if(keep)renderDW()}
+function endCMode(quiet){if(!cMode)return;cMode=null;cHot=-1;$('tip').style.display='none';cv.style.cursor='';renderCmode();dirty=true;if(player>=0&&state=='game'){if(DW.kind=='con'&&!$('dw').classList.contains('hide'))renderDW();else if(!quiet)openDW('con',true)}}
+function renderCmode(){const el=$('cmode');if(!cMode||player<0){el.classList.add('hide');el.innerHTML='';return}const e=E(),B=BT[cMode.k],dock=DW.kind=='con'&&!$('dw').classList.contains('hide');el.style.left=dock?'calc(50vw + 340px)':'';el.style.maxWidth=dock?'calc(100vw - 720px)':'';
+ if(cMode.p){el.innerHTML='<button class="pri" data-k="done">Done (Esc)</button><em>Click one of your provinces to queue: '+esc(B.n)+' · Shift-click queues up to 5 · right-click or Esc to finish · '+e.cq.length+' in the queue, '+eStats(e).free+' civilian factories free</em>';el.classList.remove('hide');return}
  el.innerHTML=TBLD.map(k=>'<button data-k="'+k+'" class="'+(k==cMode.k?'on':'')+'">'+BT[k].n+'</button>').join('')+'<button class="pri" data-k="done">Done (Esc)</button>'
   +'<em>Click one of your '+(B.coastal?'coastal ':'')+'tiles to queue a '+B.n.toLowerCase()+' · Shift-click queues up to 5 levels · right-click or Esc to finish · '+e.cq.length+' in the queue, '+eStats(e).free+' civilian factories free</em>';el.classList.remove('hide')}
-function cClick(sx,sy,more){const t=pick(sx,sy);if(t<0||!cMode)return;const e=E(),p=P[t].r,k=cMode.k,B=BT[k],why=conBlock(e,p,k,t);if(why){toast(why);return}
+function cClick(sx,sy,more){const t=pick(sx,sy);if(t<0||!cMode)return;
+ if(cMode.p){const e=E(),r=P[t].r,k=cMode.k,B=BT[k],why=conBlock(e,r,k);if(why){toast(why);return}const m=qAdd(e,r,k,more?5:1);if(m){toast(m);return}toast(B.n+' queued · '+PV[r].name);cMode.key=null;renderCmode();dirty=true;refreshDW(true);return}const e=E(),p=P[t].r,k=cMode.k,B=BT[k],why=conBlock(e,p,k,t);if(why){toast(why);return}
  const r=qAdd(e,p,k,more?5:1,t);if(r){toast(r);return}
  toast(B.n+' queued · '+PV[p].name+' · up to level '+(tbLvl(e,t,k)+qSame(e,k,p,t)));renderCmode();dirty=true;refreshDW(false)}
-function cTip(ev,h){const t=$('tip');if(h<0||!cMode){t.style.display='none';return}const e=E(),p=P[h].r,k=cMode.k,B=BT[k],why=conBlock(e,p,k,h),lv=tbLvl(e,h,k),qn=qSame(e,k,p,h);
+function cTip(ev,h){const t=$('tip');if(h<0||!cMode){t.style.display='none';return}
+ if(cMode.p){const e=E(),r=P[h].r,k=cMode.k,B=BT[k],b=bldOf(e,r),why=conBlock(e,r,k),qn=e.cq.filter(x=>x.p==r&&x.t==k).length;t.style.display='block';t.style.left=(ev.clientX+14)+'px';t.style.top=(ev.clientY+14)+'px';
+  t.textContent=PV[r].name+(b?' · slots '+usedSlots(b)+' / '+slotsOf(PV[r])+' · '+(B.conv?(k=='c2m'?'civilian factories ':'military factories ')+(k=='c2m'?b.civ:b.mil):B.n+' '+b[k])+(qn?' (+'+qn+' queued)':''):'')+(why?' · '+why:' · click: '+(B.conv?B.n:'add one')+' for '+fmt0(B.cost)+' points · Shift-click adds 5');return}const e=E(),p=P[h].r,k=cMode.k,B=BT[k],why=conBlock(e,p,k,h),lv=tbLvl(e,h,k),qn=qSame(e,k,p,h);
  t.style.display='block';t.style.left=(ev.clientX+14)+'px';t.style.top=(ev.clientY+14)+'px';
  t.textContent=PV[p].name+' · tile #'+h+' · '+TN[P[h].t]+' · '+B.n+' '+lv+(qn?' (+'+qn+' queued)':'')+(why?' · '+why:' · click: level '+(lv+qn+1)+' for '+fmt0(B.step?B.cost+B.step*(lv+qn):B.cost)+' points')}
 function drawCMode(){if(player<0)return;const e=E();if(!e||(!cMode&&Z<Zf*2))return;const c=ctx,B=cMode?BT[cMode.k]:null,x0=-ox/Z,x1=(CW-ox)/Z,y0=-oy/Z,y1=(CH-oy)/Z;
  if(cMode){const cf=B.coastal?coastT():null;c.setTransform(dpr,0,0,dpr,0,0);c.fillStyle='rgba(7,9,15,.36)';c.fillRect(0,0,CW,CH);c.setTransform(dpr*Z,0,0,dpr*Z,dpr*ox,dpr*oy);
-  for(const p of P){if(p.g!==player||p.x1<x0||p.x0>x1||p.y1<y0||p.y0>y1||(cf&&!cf[p.i]))continue;c.fillStyle=tbLvl(e,p.i,cMode.k)+qSame(e,cMode.k,p.r,p.i)>=B.max?'rgba(150,160,175,.32)':'rgba(120,230,150,.36)';c.fill(p.path)}
-  if(cHot>=0&&P[cHot]){c.fillStyle='rgba(255,255,255,.28)';c.fill(P[cHot].path);c.lineWidth=2/Z;c.strokeStyle='#fff';c.stroke(P[cHot].path)}}
+  if(cMode.p){const key=e.cq.length+'|'+cMode.k+'|'+dayNow();if(cMode.key!==key){cMode.key=key;cMode.ok=new Uint8Array(PV.length);for(const v of ownedProvs(player))cMode.ok[v.i]=conBlock(e,v.i,cMode.k)?0:1}
+   for(const p of P){if(p.g!==player||p.x1<x0||p.x0>x1||p.y1<y0||p.y0>y1)continue;c.fillStyle=cMode.ok[p.r]?'rgba(120,230,150,.36)':'rgba(150,160,175,.3)';c.fill(p.path)}
+   if(cHot>=0&&P[cHot]){c.fillStyle='rgba(255,255,255,.26)';for(const t of PV[P[cHot].r].tiles)c.fill(P[t].path);c.lineWidth=2/Z;c.strokeStyle='#fff';c.stroke(P[cHot].path)}}
+  else{for(const p of P){if(p.g!==player||p.x1<x0||p.x0>x1||p.y1<y0||p.y0>y1||(cf&&!cf[p.i]))continue;c.fillStyle=tbLvl(e,p.i,cMode.k)+qSame(e,cMode.k,p.r,p.i)>=B.max?'rgba(150,160,175,.32)':'rgba(120,230,150,.36)';c.fill(p.path)}
+   if(cHot>=0&&P[cHot]){c.fillStyle='rgba(255,255,255,.28)';c.fill(P[cHot].path);c.lineWidth=2/Z;c.strokeStyle='#fff';c.stroke(P[cHot].path)}}}
  c.setTransform(dpr,0,0,dpr,0,0);c.font='600 10px Oswald,sans-serif';c.textAlign='center';c.textBaseline='middle';
  const tiles=new Set(Object.keys(e.tb).map(Number));for(const x of e.cq)if(x.tile!=null)tiles.add(x.tile);
  for(const t of tiles){const p=P[t],sx=p.cx*Z+ox,sy=p.cy*Z+oy;if(sx<-40||sy<-40||sx>CW+40||sy>CH+40)continue;const r=e.tb[t]||{fort:0,cfort:0,naval:0},parts=[];
@@ -3009,7 +3012,7 @@ $('dw').addEventListener('click',ev=>{const b=ev.target.closest('[data-act]');if
   case'cv':{const r=qAdd(e,+b.dataset.p,b.dataset.t,1);if(r)toast(r);break}
   case'dec':qDecon(e,+b.dataset.p,b.dataset.t);break;
   case'cbuild':startCMode(b.dataset.k);return;
-  case'btool':DW.bt=(DW.bt==b.dataset.id?'':b.dataset.id);DW.q='';break;
+  case'btool':if(cMode&&cMode.k==b.dataset.id)endCMode(true);else startCMode(b.dataset.id);return;
   case'cgrp':DW.cg[b.dataset.k]=DW.cg[b.dataset.k]===0?1:0;break;
   case'dwclose':closeDW();return;
   case'tloc':locate(P[+b.dataset.t].r,0,+b.dataset.t);return;
