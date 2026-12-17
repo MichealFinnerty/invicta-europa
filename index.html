@@ -1684,7 +1684,7 @@ function boxSelect(b){const X0=(Math.min(b.x,b.x1)-ox)/Z,X1=(Math.max(b.x,b.x1)-
  selP=-1;selT=-1;selU=unitsInBox(b);info();
  toast(selU.length?selU.length+(selU.length==1?' unit':' units')+' selected':'No units of yours in the box')}
 const endPan=()=>{pan=null;cv.classList.remove('drag')},endBox=()=>{sb=null;cv.classList.remove('box')};
-cv.addEventListener('mousedown',e=>{if(e.button===1)e.preventDefault()});cv.addEventListener('auxclick',e=>{if(e.button===1)e.preventDefault()});cv.addEventListener('contextmenu',e=>{e.preventDefault();if(cMode&&state=='game'){if(cMode.p&&cRemove(e.clientX,e.clientY,e.shiftKey))return;endCMode();return}if(state!='game'||tw||pickMode||fMode||om||od||omCtxHot())return;if(e.altKey||!selU.some(u=>u.g==player)){diploAt(e.clientX,e.clientY);return}if(asgOn()){const A=selArmy(),id=A?hitOrder(e.clientX,e.clientY,A):0;if(id){selectOrderUnits(A,ordOf(A,id));return}}const h=pick(e.clientX,e.clientY);if(h<0){toast('Divisions cannot move there');return}orderMove(h)});
+cv.addEventListener('mousedown',e=>{if(e.button===1)e.preventDefault()});cv.addEventListener('auxclick',e=>{if(e.button===1)e.preventDefault()});cv.addEventListener('contextmenu',e=>{e.preventDefault();if(cMode&&state=='game'){if(cMode.p&&cRemove(e.clientX,e.clientY,e.shiftKey))return;endCMode();return}if(state!='game'||tw||pickMode||fMode||om||od||omCtxHot())return;if(e.altKey||!selU.some(u=>u.g==player)){diploAt(e.clientX,e.clientY);return}if(asgOn()){const A=selArmy(),id=A?hitOrder(e.clientX,e.clientY,A):0;if(id){selectOrderUnits(A,ordOf(A,id));return}}const h=pick(e.clientX,e.clientY);if(h<0){toast('Divisions cannot move there');return}orderMove(h,!e.shiftKey)});
 cv.addEventListener('pointerdown',e=>{if(state!='game'||tw)return;
  if(cMode&&e.button===0&&e.pointerType!='touch'){e.preventDefault();cMods=e.ctrlKey||e.metaKey?1:0;cClick(e.clientX,e.clientY,e.shiftKey);return}
  if(!fMode&&om&&(e.button===0||e.button===2)){e.preventDefault();omDown(e);return}
@@ -2822,10 +2822,23 @@ function issueMoves(list,destOf){const cache=new Map(),was=new Set(list.filter(u
  for(const u of list){const r=planFor(u,destOf(u),cache);if(r===null)fail++;else if(r==0&&!u.mv)still++;else{ok++;if(r>maxH)maxH=r}}
  for(const u of list)if(u.mv&&!was.has(u)){u.px=u.ax;u.py=u.ay}
  MOVING=UNITS.filter(u=>u.mv).length;UVER++;dirty=true;info0();return{ok,fail,still,maxH}}
-function orderMove(dest){const list=selU.filter(u=>u.g==player&&!u.sea);if(!list.length||dest<0)return;
+/* A division that is already moving keeps its order when you right-click again: the new tile is added to the END of its route
+   (original target first, then the new one), still one order. Hold Shift to replace the order instead. */
+function extendMoves(list,dest){const cache=new Map();let ok=0,fail=0,same=0,hrs=0;
+ for(const u of list){const m=u.mv;if(m.dest==dest){same++;continue}
+  const k=m.dest+'_'+dest+'_'+u.spd+'_'+u.g;if(!cache.has(k))cache.set(k,findPath(m.dest,dest,u.spd,false,u.g));const r=cache.get(k);
+  if(!r){fail++;continue}
+  (m.wp||(m.wp=[])).push(m.dest);for(let i=1;i<r.tiles.length;i++)m.path.push(r.tiles[i]);m.dest=dest;u.man=1;ok++;const h=remainingHours(u);if(h>hrs)hrs=h}
+ if(ok){UVER++;dirty=true;info0()}return{ok,fail,same,hrs}}
+function orderMove(dest,append){const list=selU.filter(u=>u.g==player&&!u.sea);if(!list.length||dest<0)return;
  {const og=P[dest].g;if(og!==player&&!allow(player)[og]){toast('No military access to '+M.groups[og].n+' — ask for it in Diplomacy (G)');return}}
  const onFront=u=>{const A=armyOf(u);return!!(A&&u.ord&&u.ord==AO(A).fid)},offL=list.filter(u=>u.ord&&!onFront(u)),offO=offL.length;if(offO)unassignUnits(offL);
- const{ok,fail,still,maxH}=issueMoves(list,()=>dest),nm=PV[P[dest].r].name;for(const u of list)u.man=1;
+ const ext=append?list.filter(u=>u.mv):[],nm=PV[P[dest].r].name;
+ if(ext.length){const rest=list.filter(u=>!u.mv),e=extendMoves(ext,dest);let r={ok:0,fail:0,still:0,maxH:0};if(rest.length)r=issueMoves(rest,()=>dest);
+  const ok=e.ok+r.ok,fail=e.fail+r.fail;MOVING=UNITS.filter(u=>u.mv).length;for(const u of list)u.man=1;
+  if(ok)toast((ok==1?list.find(u=>u.mv).n:ok+' divisions')+' will go on to '+nm+(e.ok?' after their current target':'')+' · ETA '+fmtEta(Math.max(e.hrs,r.maxH))+(fail?' · '+fail+' cannot reach it by land':'')+' · Shift+right-click replaces the order');
+  else if(fail)toast('No land route to '+nm);else toast('Already heading there');return}
+ const{ok,fail,still,maxH}=issueMoves(list,()=>dest);for(const u of list)u.man=1;
  if(ok)toast((ok==1?list.find(u=>u.mv).n:ok+' divisions')+' moving to '+nm+' · ETA '+fmtEta(maxH)+(fail?' · '+fail+' cannot reach it by land':'')+(offO?' · '+(offO==1?'off its order':offO+' taken off their orders'):'')+(gpaused?' · paused, press Space':''));
  else if(fail)toast('No land route to '+nm);else if(still)toast('Already there')}
 /* one clock tick: advance every moving division by 2 hours of travel */
@@ -2842,6 +2855,8 @@ function drawPaths(){if(!selU.some(u=>u.mv))return;const c=ctx;c.setTransform(dp
   for(const u of selU){const m=u.mv;if(!m)continue;const[x,y]=dpos(u);c.moveTo(x,y);c.lineTo(P[m.to].cx,P[m.to].cy);for(const t of m.path)c.lineTo(P[t].cx,P[t].cy)}
   c.lineWidth=(casing?4.6:2.2)/Z;c.strokeStyle=casing?'rgba(6,8,12,.75)':'#f4e9b8';c.setLineDash(casing?[]:[7/Z,5/Z]);c.stroke()}
  c.setLineDash([]);c.setTransform(dpr,0,0,dpr,0,0);const seen=new Set();
+ for(const u of selU){const m=u.mv;if(!m||!m.wp)continue;for(const w of m.wp){if(seen.has(w)||!(w==m.to||m.path.includes(w)))continue;seen.add(w);const x=P[w].cx*Z+ox,y=P[w].cy*Z+oy;
+  c.beginPath();c.arc(x,y,5,0,6.2832);c.lineWidth=3;c.strokeStyle='rgba(6,8,12,.85)';c.stroke();c.lineWidth=1.6;c.strokeStyle='#f4e9b8';c.stroke()}}
  for(const u of selU){const m=u.mv;if(!m||seen.has(m.dest))continue;seen.add(m.dest);const x=P[m.dest].cx*Z+ox,y=P[m.dest].cy*Z+oy;
   c.beginPath();c.arc(x,y,7,0,6.2832);c.lineWidth=3.4;c.strokeStyle='rgba(6,8,12,.85)';c.stroke();c.lineWidth=1.8;c.strokeStyle='#f4e9b8';c.stroke();c.beginPath();c.arc(x,y,2.6,0,6.2832);c.fillStyle='#f4e9b8';c.fill()}}
 /* ---------- SYSTEMS (prototype): diplomacy, factions, construction, production, research ----------
