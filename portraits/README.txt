@@ -1,6 +1,10 @@
 PORTRAITS FOR GENERALS
 ======================
 
+NAMING RULE: portraits/<NATION>/<full name, lowercase, spaces -> hyphens, accents removed>.jpg
+(.jpg, .png or .webp - NOT .jpeg). E.g. "Günther von Kluge" -> gunther-von-kluge.jpg.
+The general must also be in the GENS list in index.html (ask Claude to add new ones).
+
 Where each general's picture comes from, in this order:
   1. portraits/<NATION>/<file name below>   (.jpg, .png or .webp, any size; 4:5 portrait crops look best, e.g. 400x500)
   2. portraits/generic/generic-NN.svg        (12 generic officers drawn for the game; picked by general)
@@ -35,6 +39,12 @@ portraits/GER/  (Germany)
     erich-hoepner.jpg    <- Erich Hoepner
     erwin-rommel.jpg    <- Erwin Rommel
     walter-model.jpg    <- Walter Model
+    albert-kesselring.jpg    <- Albert Kesselring
+    friedrich-paulus.jpg    <- Friedrich Paulus
+    hasso-von-manteuffel.jpg    <- Hasso von Manteuffel
+    wolfram-von-richthofen.jpg    <- Wolfram von Richthofen
+    hugo-sperrle.jpg    <- Hugo Sperrle
+    kurt-student.jpg    <- Kurt Student
 
 portraits/SOV/  (Soviet Union)
     georgy-zhukov.jpg    <- Georgy Zhukov
