@@ -816,14 +816,13 @@ body.ab #toast{bottom:150px}body.fm #toast{bottom:246px}
 </div>
 <noscript><p style="position:fixed;top:40%;width:100%;text-align:center">This game needs JavaScript.</p></noscript>
 <script>
-/* ---------- main menu backdrop: Germany (black) vs Soviet Union (red), looping map animation ----------
-   Territory map in the style of a day-by-day war map: the colour of the ground changes as the front moves, units are
-   NATO divisional counters (X = infantry, oval = armour, XX above the box = division). No flags.
-   One loop = 66 s:
-     front line -> Soviet pincers wrap round a German salient and close the ring (the Germans are encircled)
-     -> German reserves strike round the outside (backhand blow) and cut off the Soviet pincers, which are now
-     the ones encircled -> the pocket shrinks and the Soviet counters are destroyed -> the Germans walk back to the
-     line, fresh Soviet divisions march in -> repeat.
+/* ---------- main menu backdrop: Germany (black) vs Soviet Union (red), looping day-by-day war map ----------
+   Modelled on the "Third Battle of Kharkov" map video: a long front line made of unit counters that moves day by day
+   across the real geography, with a date, casualty counts, army strengths and a caption bar.
+   Germany = black, Soviet Union = red. Units are NATO divisional counters (X = infantry, oval = armour, XX = division). No flags.
+   Loop (86 s):  the Red Army drives west -> Soviet pincers swing round the German garrison at Kharkov and close the ring
+   (the Germans are encircled) -> German panzer groups strike round the outside (backhand blow) and cut the Soviet pincers
+   off -> the pocket shrinks and the Soviet counters are destroyed -> Kharkov is retaken, the front is restored -> repeat.
    Change SPEED to make the whole thing slower (<1) or faster (>1). */
 (()=>{
 'use strict';
@@ -832,11 +831,9 @@ const cv=document.getElementById('hbattle'),home=document.getElementById('home')
 if(!cv||!home||!cv.getContext)return;
 const g=cv.getContext('2d');
 const TAU=Math.PI*2;
-/* world: 1100 x 640 units = the map panel. The German salient sits at C. */
-const W=1100,H=640,WCX=550,WCY=320,C=[470,320];
-const RX=118,RY=112,ORX=340,ORY=285;           /* Soviet inner ring / German outer ring radii */
-const tB0=7,tB1=23,tC1=29,tD1=43,tE1=58,tR0=59.5,tR1=64.5,tI0=61,LOOP=66;
-const RED='#8e1e1a',BLK='#141518',CREAM='#f1e8cf',CNT=['#08080a','#d4362e'];   /* territory colours, counter fills */
+const W=1200,H=640,WCX=600,WCY=320,LOOP=86;
+const RED='#8b1c18',BLK='#121317',CREAM='#f1e8cf',GOLD='#d6b560',CNT=['#08080a','#d4362e'],WATER='#3a72b0';
+const FS='"IBM Plex Sans","Segoe UI",Roboto,Helvetica,Arial,sans-serif';
 
 const lerp=(a,b,t)=>a+(b-a)*t,clamp=(x,a=0,b=1)=>x<a?a:x>b?b:x;
 const sm=t=>{t=clamp(t);return t*t*(3-2*t)},sine=t=>.5-.5*Math.cos(Math.PI*clamp(t));
@@ -844,80 +841,117 @@ const rnd=(a,b)=>a+Math.random()*(b-a);
 function rng(s){return()=>{s|=0;s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
 const R=rng(1943);
 
+/* ---------- geometry of the Kharkov encirclement ---------- */
+const PK=[600,338],PRX=50,PRY=54;               /* German garrison pocket (Kharkov) */
+const SRX=92,SRY=96;                            /* ring of Soviet pincer counters */
+const BRX=138,BRY=140,BW=38;                    /* German panzer band (centre line, width) */
+const IRX=BRX-BW/2,IRY=BRY-BW/2,ORX=BRX+BW/2,ORY=BRY+BW/2;
+const tPk0=32,tSA0=36,tSA1=46,tBd0=47,tBd1=58,tSeal=58,tCon=12,tCap=55.5,tFade=70.5;
+const rho=t=>t<tSeal?1:1-.64*sine((t-tSeal)/tCon);
+
 /* ---------- paths ---------- */
 function mkPath(pts){const cum=[0];for(let i=1;i<pts.length;i++)cum.push(cum[i-1]+Math.hypot(pts[i][0]-pts[i-1][0],pts[i][1]-pts[i-1][1]));return{pts,cum,L:cum[cum.length-1]}}
 function atPath(p,s){s=clamp(s,0,p.L);let lo=0,hi=p.cum.length-1;while(hi-lo>1){const m=(lo+hi)>>1;if(p.cum[m]<=s)lo=m;else hi=m}
  const a=p.pts[lo],b=p.pts[hi],sg=p.cum[hi]-p.cum[lo]||1,f=(s-p.cum[lo])/sg;return[a[0]+(b[0]-a[0])*f,a[1]+(b[1]-a[1])*f]}
-function ringPt(deg,rx,ry){const a=deg*Math.PI/180;return[C[0]+rx*Math.cos(a),C[1]+ry*Math.sin(a)]}
+function ringPt(deg,rx,ry){const a=deg*Math.PI/180;return[PK[0]+rx*Math.cos(a),PK[1]+ry*Math.sin(a)]}
 function bez(p0,p1,p2,p3,n){const o=[];for(let i=0;i<=n;i++){const t=i/n,u=1-t;o.push([u*u*u*p0[0]+3*u*u*t*p1[0]+3*u*t*t*p2[0]+t*t*t*p3[0],u*u*u*p0[1]+3*u*u*t*p1[1]+3*u*t*t*p2[1]+t*t*t*p3[1]])}return o}
-function outerPath(a0,a1){const pts=[],n=Math.ceil(Math.abs(a1-a0)/3),d=a1>a0?1:-1;for(let i=0;i<=n;i++)pts.push(ringPt(a0+d*Math.min(Math.abs(a1-a0),i*3),ORX,ORY));return mkPath(pts)}
-function armPath(flip){const f=p=>flip?[p[0],2*WCY-p[1]]:p,pts=[];
- for(const p of bez([692,112],[664,160],[622,226],[576,238],18))pts.push(f(p));
- for(const p of bez([576,238],[540,240],[505,208],[470,208],10).slice(1))pts.push(f(p));
- for(let a=265;a>=180;a-=5)pts.push(f(ringPt(a,RX,RY)));
+const flipY=p=>[p[0],2*PK[1]-p[1]];
+function armPath(flip){const f=flip?flipY:p=>p,pts=[];
+ for(const p of bez([505,198],[528,204],[544,226],ringPt(-118,SRX,SRY),14))pts.push(f(p));
+ for(let a=-114;a<=-8;a+=4)pts.push(f(ringPt(a,SRX,SRY)));
  return mkPath(pts)}
-const ARMP=[armPath(0),armPath(1)],NP=outerPath(215,360),SP=outerPath(145,0);
+function bandPath(flip){const f=flip?flipY:p=>p,pts=[];for(let a=-150;a<=-7;a+=3)pts.push(f(ringPt(a,BRX,BRY)));return mkPath(pts)}
+const ARMP=[armPath(0),armPath(1)],BANDP=[bandPath(0),bandPath(1)];
+
+/* ---------- the front line, from the video (image coordinates x0.9 = world) ---------- */
+const RAW={
+f05:[[700,-10],[712,40],[728,95],[765,140],[798,178],[822,212],[832,262],[826,306],[816,352],[800,400],[788,440],[780,480],[778,520],[795,560],[820,578],[850,560],[895,548],[940,565],[990,590],[1040,610],[1095,645],[1130,690],[1150,740]],
+f09:[[606,-10],[618,40],[618,95],[624,150],[640,195],[662,240],[684,285],[694,335],[700,390],[702,435],[700,490],[690,540],[690,580],[708,610],[748,595],[790,575],[822,548],[868,528],[915,548],[960,568],[1010,585],[1070,612],[1110,660],[1130,720]],
+f13:[[576,-10],[582,45],[592,100],[572,148],[546,190],[550,240],[562,290],[590,330],[625,368],[660,400],[680,440],[680,490],[680,540],[685,590],[715,612],[755,605],[795,580],[822,548],[868,532],[908,545],[955,572],[1005,600],[1035,640],[1050,700],[1052,740]],
+f15:[[576,-10],[590,50],[590,100],[560,132],[522,160],[514,205],[530,250],[560,300],[598,345],[610,400],[616,450],[612,495],[598,560],[622,600],[690,614],[745,606],[790,585],[825,548],[870,536],[915,570],[958,620],[990,650],[1002,720]],
+f20:[[590,-10],[606,40],[590,100],[526,132],[514,175],[534,222],[544,272],[558,322],[556,372],[542,430],[522,480],[516,525],[540,572],[572,596],[620,610],[690,610],[740,600],[790,572],[815,532],[868,530],[900,558],[900,620],[902,690],[900,740]],
+f23:[[582,-10],[600,60],[590,110],[530,150],[512,190],[530,240],[560,290],[566,340],[560,400],[546,460],[520,520],[540,572],[582,582],[640,586],[700,580],[760,575],[800,576],[832,578],[900,580],[922,610],[926,650],[926,740]],
+f04:[[488,-10],[500,40],[496,100],[482,150],[490,200],[520,240],[546,280],[560,340],[572,400],[592,422],[640,442],[700,470],[742,500],[782,532],[850,556],[890,580],[922,602],[926,650],[926,740]],
+f14:[[452,-10],[466,50],[466,100],[452,150],[470,200],[520,250],[560,300],[600,332],[628,372],[662,410],[700,450],[722,490],[762,520],[830,550],[880,566],[910,592],[920,640],[926,740]]};
+const NP=64;
+const cvt=a=>a.map(p=>[p[0]*.9,p[1]*.9]);
+function resample(pts,N){const c=[0];for(let i=1;i<pts.length;i++)c.push(c[i-1]+Math.hypot(pts[i][0]-pts[i-1][0],pts[i][1]-pts[i-1][1]));
+ const L=c[c.length-1],o=[];let j=0;for(let i=0;i<N;i++){const s=L*i/(N-1);while(j<c.length-2&&c[j+1]<s)j++;const f=(s-c[j])/((c[j+1]-c[j])||1);o.push([pts[j][0]+(pts[j+1][0]-pts[j][0])*f,pts[j][1]+(pts[j+1][1]-pts[j][1])*f])}return o}
+/* after the pocket is destroyed the front runs round the German bulge at Kharkov: splice the bulge ellipse into the line */
+function withBlob(d){const inside=p=>((p[0]-PK[0])/ORX)**2+((p[1]-PK[1])/ORY)**2<1;let i1=-1,i2=-1;
+ d.forEach((p,i)=>{if(inside(p)){if(i1<0)i1=i;i2=i}});if(i1<1)return d;
+ const a1=Math.atan2(d[i1][1]-PK[1],d[i1][0]-PK[0]),a2=Math.atan2(d[i2][1]-PK[1],d[i2][0]-PK[0]),arc=[];
+ for(let k=0;k<=28;k++){const a=lerp(a1,a2,k/28);arc.push([PK[0]+ORX*Math.cos(a),PK[1]+ORY*Math.sin(a)])}
+ return d.slice(0,i1).concat(arc,d.slice(i2+1))}
+const F={};for(const k in RAW)F[k]=resample(cvt(RAW[k]),NP);
+F.aft=resample(withBlob(resample(cvt(RAW.f14),300)),NP);
+const FK=[[0,F.f05],[9,F.f09],[15,F.f13],[19,F.f15],[27,F.f20],[32,F.f23],[56,F.f23],[66,F.f04],[76,F.aft],[LOOP,F.aft]];
+function buildFront(t){let i=0;while(i<FK.length-2&&FK[i+1][0]<=t)i++;
+ const a=FK[i],b=FK[i+1],f=clamp((t-a[0])/(b[0]-a[0])),e=lerp(f,sm(f),.5);
+ const P=a[1].map((p,j)=>[lerp(p[0],b[1][j][0],e),lerp(p[1],b[1][j][1],e)]),cum=[0];
+ for(let j=1;j<NP;j++)cum.push(cum[j-1]+Math.hypot(P[j][0]-P[j-1][0],P[j][1]-P[j-1][1]));
+ return{P,cum,L:cum[NP-1]}}
+/* a point on the front at fraction f of its length, pushed off it by `off` towards the German side (positive) */
+function onFront(Fr,f,off){const s=clamp(f)*Fr.L;let lo=0,hi=NP-1;while(hi-lo>1){const m=(lo+hi)>>1;if(Fr.cum[m]<=s)lo=m;else hi=m}
+ const a=Fr.P[lo],b=Fr.P[hi],sg=Fr.cum[hi]-Fr.cum[lo]||1,q=(s-Fr.cum[lo])/sg;
+ const p0=Fr.P[Math.max(lo-2,0)],p1=Fr.P[Math.min(hi+2,NP-1)],dx=p1[0]-p0[0],dy=p1[1]-p0[1],d=Math.hypot(dx,dy)||1;
+ return[a[0]+(b[0]-a[0])*q-dy/d*off,a[1]+(b[1]-a[1])*q+dx/d*off]}
+function frontXat(Fr,y){for(let i=1;i<NP;i++){const a=Fr.P[i-1],b=Fr.P[i];if((a[1]-y)*(b[1]-y)<=0&&a[1]!==b[1])return lerp(a[0],b[0],(y-a[1])/(b[1]-a[1]))}return Fr.P[NP>>1][0]}
+
+/* ---------- date, casualties, strengths (values read off the video) ---------- */
+const DK=[[0,4,261647,493012,2795,10482],[9,8,274708,485175,5930,22237],[15,12,284113,479532,8187,30702],[19,14,288889,476667,9333,35000],
+ [27,19,302605,461750,12782,49950],[32,22,307000,447833,14100,58300],[66,31,321118,407946,18336,84643],[76,41,330000,372151,24045,113279],[LOOP,41,330000,372151,24045,113279]];
+function dataAt(t){let i=0;while(i<DK.length-2&&DK[i+1][0]<=t)i++;const a=DK[i],b=DK[i+1],f=clamp((t-a[0])/(b[0]-a[0]));
+ const o=[];for(let k=1;k<6;k++)o.push(lerp(a[k],b[k],f));return o}
+const fmt=n=>Math.round(n).toLocaleString('en-US');
+function dateStr(day){const d=Math.floor(day+.0001);return'1943 / '+(d<28?'02':'03')+' / '+String(d<28?d+1:d-27).padStart(2,'0')}
+const CAPS=[[0,9,'After Stalingrad the Red Army drives west along a 400 km front.'],[9,19,'Kursk and Belgorod fall. Stavka thinks the Germans are in full retreat.'],
+ [19,31,'Kharkov falls. Manstein sends the 4th Panzer Army into the Soviet flank.'],[31,36,'The Soviet spearheads are 300 km past their railheads and short of fuel.'],
+ [36,46,'The Red Army swings pincers round the German garrison at Kharkov.'],[46,54,'The ring closes. Kharkov is cut off.'],[54,58,'Manstein turns his panzer corps north, behind the pincers.'],
+ [58,71,'Now the pincers are the ones encircled, and they are destroyed.'],[71,LOOP,'Kharkov is retaken and the front is restored.']];
 
 /* ---------- units (each one is a division counter) ---------- */
 const U=[],GER=[],SOV=[];
-function mk(side,type,o){const u=Object.assign({side,type,x:0,y:0,alive:true,was:true,alpha:1,dieT:1e9,dl:R()*.8,init:false},o);U.push(u);(side?SOV:GER).push(u);return u}
-const stageAt=(k,x0,y0,flip,gap,nT)=>{let x,y;if(k<nT){x=x0+k*gap;y=y0}else{x=x0+(k-nT)*gap+gap/2;y=y0+26}return[x,flip?2*WCY-y:y]};
-/* Soviet centre facing the salient: 8 infantry + 2 armour */
-for(let c=0;c<2;c++)for(let r=0;r<4;r++)mk(1,'inf',{kind:'c',bx:562+c*30,by:268+r*28});
-mk(1,'arm',{kind:'c',bx:636,by:292});mk(1,'arm',{kind:'c',bx:636,by:348});
-/* Soviet pincer arms: 4 armour + 3 infantry each, queued behind the line */
-ARMP.forEach((P,flip)=>{for(let k=0;k<7;k++)mk(1,k<4?'arm':'inf',{kind:'a',k,P,L:P.L,D:k*30+(flip?36:8),stage:stageAt(k,650,62,flip,30,4)})});
-/* German salient: hex lattice inside an ellipse, three of them armour */
-{const pts=[];for(let row=-2;row<=2;row++)for(let col=-3;col<=3;col++){const xo=col*38+((row&1)?19:0),yo=row*31;if((xo/64)**2+(yo/72)**2<=1)pts.push([xo,yo])}
- const order=pts.map((p,i)=>i).sort((i,j)=>(pts[i][0]>0?1000:0)+Math.abs(pts[i][1])*2+Math.abs(pts[i][0]+15)-((pts[j][0]>0?1000:0)+Math.abs(pts[j][1])*2+Math.abs(pts[j][0]+15)));
- const arm=new Set(order.slice(0,3));
- pts.forEach((p,i)=>mk(0,arm.has(i)?'arm':'inf',{kind:'p',ox:p[0],oy:p[1],home:[465+p[0],320+p[1]]}))}
-/* German reserves: two panzer groups waiting in the rear (north-west / south-west) and a thin rear line to the west */
-for(const[P,flip]of[[NP,0],[SP,1]]){const n=7;for(let k=0;k<n;k++){const sEnd=(P.L-14)-k*((P.L-14-60)/(n-1)),st=stageAt(k,96,60,flip,30,3);
- mk(0,k<3?'arm':'inf',{kind:'r',k,P,sEnd,stage:st,home:st,del:k*.7,dur:2.5+7*sEnd/(P.L-14)})}}
-for(let j=0;j<8;j++){const p=ringPt(156+j*48/7,ORX,ORY);mk(0,'inf',{kind:'r',k:j,P:null,pEnd:p,stage:p,home:p})}
-const NLEAD=GER.find(u=>u.P===NP&&u.k===0),SLEAD=GER.find(u=>u.P===SP&&u.k===0);
-/* when each Soviet unit is destroyed */
-for(const u of SOV){if(u.kind==='a')u.dieT=45+u.k*.9+R()*.5;else u.dieT=53.5+(u.bx-560)*.03+R()*1.2}
-
-/* ---------- unit positions as a function of time ---------- */
-const rho=t=>t<tD1?1:1-.52*sine((t-tD1)/(tE1-tD1));
-function posSov(u,t){
- if(t>=tI0){const h=u.kind==='c'?[u.bx,u.by]:u.stage,d=clamp((t-tI0-u.dl*.3)/(LOOP-tI0-.5));return[h[0]+(1-sm(d))*330,h[1]]}
- if(u.kind==='c')return[u.bx-14*sm((t-tB0)/(tB1-tB0)),u.by];
- const head=(u.L-8)*sine((t-tB0)/(tB1-tB0)),s=head-u.D;let p;
- if(s<=-30)p=u.stage;
- else if(s<0){const f=sm((s+30)/30),q=atPath(u.P,0);p=[lerp(u.stage[0],q[0],f),lerp(u.stage[1],q[1],f)]}
- else p=atPath(u.P,s);
- const k=1-.06*sm((t-tB1)/(tC1-tB1));return[C[0]+(p[0]-C[0])*k,C[1]+(p[1]-C[1])*k]}
-function gerRaw(u,t){let p;
- if(u.kind==='p'){const sh=1-.08*sm((t-tB0)/(tB1-tB0));let k=sh,cx=465;if(t>tD1+.5){const e=sm((t-tD1-.5)/9);k=sh+.33*e;cx=465-50*e}p=[cx+u.ox*k,320+u.oy*k]}
- else{
-  if(!u.P)p=u.pEnd;
-  else if(t<tC1+u.del)p=u.stage;
-  else{const q=sine((t-tC1-u.del)/u.dur),pp=atPath(u.P,u.sEnd*q),f=sm(q*6);p=[lerp(u.stage[0],pp[0],f),lerp(u.stage[1],pp[1],f)]}
-  const r=rho(t);p=[C[0]+(p[0]-C[0])*r,C[1]+(p[1]-C[1])*r]}
- return p}
-function posGer(u,t){let p=gerRaw(u,Math.min(t,tE1));
- if(t>=tR0){const f=sm((t-tR0-u.dl)/(tR1-tR0-.8));p=[lerp(p[0],u.home[0],f),lerp(p[1],u.home[1],f)]}
- return p}
+function mk(side,type,o){const u=Object.assign({side,type,x:0,y:0,alive:true,was:true,alpha:1,dieT:1e9,dl:R()},o);U.push(u);(side?SOV:GER).push(u);return u}
+function dieAt(d){if(d>=.98)return tSeal+.4;return tSeal+tCon*Math.acos(1-2*clamp((1-d)/.64))/Math.PI}
+const dI=p=>Math.hypot((p[0]-PK[0])/IRX,(p[1]-PK[1])/IRY),dO=p=>Math.hypot((p[0]-PK[0])/ORX,(p[1]-PK[1])/ORY);
+/* the front line: 15 German and 15 Soviet divisions, side by side along it */
+const NCH=15;
+for(let i=0;i<NCH;i++){mk(0,i%3===1?'arm':'inf',{kind:'ch',f:(i+.3)/NCH,off:15});mk(1,i%4===2?'arm':'inf',{kind:'ch',f:(i+.8)/NCH,off:-15})}
+/* Soviet divisions that are on the line inside the future pocket get caught in it */
+{const F0=buildFront(tCap);let n=0;for(const u of SOV)if(u.kind==='ch'){const p=onFront(F0,u.f,u.off);if(dO(p)<.98){u.cap=true;u.fz=p;u.dieT=dieAt(dI(p))+u.dl*.9;u.resp=74+(n++)*.4}}}
+/* the German garrison at Kharkov: 7 divisions that march out of the line and dig in */
+const LAT=[[-32,0],[0,0],[32,0],[-16,-28],[16,-28],[-16,28],[16,28]];
+LAT.forEach((o,i)=>mk(0,(i===1||i===3||i===6)?'arm':'inf',{kind:'p',o,i}));
+/* Soviet pincers: 3 armour + 2 infantry swing round each side */
+ARMP.forEach(P=>{for(let k=0;k<5;k++){const u=mk(1,k<3?'arm':'inf',{kind:'a',P,D:k*46});const fin=atPath(P,Math.max(0,P.L-u.D));u.dieT=dieAt(dI(fin))+u.dl*1.1}});
+/* German panzer groups (6 divisions each) massing behind the line, then sweeping round the outside */
+BANDP.forEach((P,flip)=>{for(let k=0;k<6;k++){const sy=flip?466:210;mk(0,k<3?'arm':'inf',{kind:'b',P,k,sEnd:P.L*(1-k*.165),dur:Math.max(3.5,11*(1-k*.165)),stage:[420-k*34,sy]})}});
 
 /* ---------- state ---------- */
-let FX=[],WK=[],simT=0,intro=0,fireAcc=0;
-const fx=(k,x,y,o)=>{if(FX.length<120)FX.push(Object.assign({k,x,y,age:0,life:.4,r:8},o))};
+let FX=[],WK=[],simT=0,intro=0,fireAcc=0,curF=buildFront(0),A=1;
+const fx=(k,x,y,o)=>{if(FX.length<140)FX.push(Object.assign({k,x,y,age:0,life:.4,r:8},o))};
 function kill(u,t){WK.push({x:u.x,y:u.y,type:u.type,t0:t});fx('flash',u.x,u.y,{life:.3,r:15});fx('ring',u.x,u.y,{life:.7,r:30})}
-const fireRate=t=>t<tB0?2:t<tB1?3:t<tC1?5:t<tD1?3:t<tE1?7:t<tR0?1:0;
-function fireOnce(t){const ps=t<tC1?.55:t<tD1?.45:.25,L=Math.random()<ps?SOV:GER,E=L===SOV?GER:SOV;
- for(let i=0;i<8;i++){const u=L[(Math.random()*L.length)|0];if(!u.alive)continue;let b=null,bd=1e9;for(const v of E){if(!v.alive)continue;const d=(v.x-u.x)**2+(v.y-u.y)**2;if(d<bd){bd=d;b=v}}
-  if(b&&bd<120*120){const mx=(u.x+b.x)/2+rnd(-4,4),my=(u.y+b.y)/2+rnd(-4,4);fx('flash',mx,my,{life:.22,r:5});fx('ring',mx,my,{life:.45,r:13});return}}}
-function wrap(){FX.length=0;WK.length=0;for(const u of U){u.init=false;u.was=true}}
+const fireRate=t=>t<36?2.5:t<70?6:3;
+function fireOnce(t){const L=Math.random()<.5?SOV:GER,E=L===SOV?GER:SOV;
+ for(let i=0;i<8;i++){const u=L[(Math.random()*L.length)|0];if(!u.alive||u.alpha<.6)continue;let b=null,bd=1e9;for(const v of E){if(!v.alive||v.alpha<.6)continue;const d=(v.x-u.x)**2+(v.y-u.y)**2;if(d<bd){bd=d;b=v}}
+  if(b&&bd<110*110){const mx=(u.x+b.x)/2+rnd(-4,4),my=(u.y+b.y)/2+rnd(-4,4);fx('flash',mx,my,{life:.22,r:5});fx('ring',mx,my,{life:.45,r:13});return}}}
+function wrap(){FX.length=0;WK.length=0;for(const u of U)u.was=true}
 function step(dt){
  simT+=dt;intro=Math.min(1,intro+dt/1.4);
  if(simT>=LOOP){simT-=LOOP;wrap()}
- const t=simT;
- for(const u of U){const p=u.side?posSov(u,t):posGer(u,t);u.x=p[0];u.y=p[1];
-  if(u.side){u.alive=t<u.dieT||t>=tI0;u.alpha=t>=tI0?clamp((t-tI0)/1.5):1;if(u.was&&!u.alive)kill(u,t);u.was=u.alive}
-  else if(u.kind==='r'){u.alpha=.55+.45*sm((t-tC1+.5)/2);if(t>=tR0)u.alpha=.55+.45*(1-sm((t-tR0)/(tR1-tR0)))}}
+ const t=simT;curF=buildFront(t);
+ const fadeG=1-sm((t-tFade)/3);
+ for(const u of U){let p,al=1,alive=true;
+  if(u.kind==='ch'){p=onFront(curF,u.f,u.off);
+   if(u.cap&&t>=tCap){if(t<u.resp){p=u.fz;alive=t<u.dieT}else al=sm((t-u.resp)/1.2)}}
+  else if(u.kind==='a'){const s=u.P.L*sine((t-tSA0)/(tSA1-tSA0))-u.D;p=atPath(u.P,s);al=sm((t-tSA0)/1.2)*clamp((s+24)/24);alive=t<u.dieT}
+  else if(u.kind==='p'){const f=sm((t-tPk0-u.i*.25)/5.5),h=[PK[0]+u.o[0],PK[1]+u.o[1]];p=[lerp(507,h[0],f),lerp(PK[1]+u.o[1]*.4,h[1],f)];al=sm((t-tPk0-u.i*.25)/1)*fadeG}
+  else{const q=sine((t-tBd0)/u.dur),pp=atPath(u.P,u.sEnd*q);p=t<tBd0?u.stage:[lerp(u.stage[0],pp[0],sm(q*6)),lerp(u.stage[1],pp[1],sm(q*6))];
+   const k=.5+.5*rho(t);p=[PK[0]+(p[0]-PK[0])*(t>=tSeal?k:1),PK[1]+(p[1]-PK[1])*(t>=tSeal?k:1)];al=sm((t-30-u.k*.15)/1.2)*fadeG}
+  u.x=p[0];u.y=p[1];u.alpha=al;
+  if(u.side&&u.was&&!alive&&al>.5)kill(u,t);
+  u.alive=alive;u.was=alive}
  fireAcc+=fireRate(t)*dt;while(fireAcc>=1){fireAcc--;fireOnce(t)}
  for(let i=FX.length-1;i>=0;i--){const f=FX[i];f.age+=dt;if(f.age>=f.life)FX.splice(i,1)}
  for(let i=WK.length-1;i>=0;i--)if(t-WK[i].t0>2.6||t<WK[i].t0)WK.splice(i,1)}
@@ -933,82 +967,103 @@ function layout(){
 function bake(){
  bg=document.createElement('canvas');bg.width=cv.width;bg.height=cv.height;const b=bg.getContext('2d');
  b.setTransform(dpr*sc,0,0,dpr*sc,dpr*ox,dpr*oy);
- const x0=-ox/sc,y0=-oy/sc,x1=(cw-ox)/sc,y1=(ch-oy)/sc,px=1/sc;
- b.strokeStyle='rgba(214,181,96,.07)';b.lineWidth=px;b.beginPath();
- for(let x=Math.floor(x0/50)*50;x<=x1;x+=50){b.moveTo(x,y0);b.lineTo(x,y1)}
- for(let y=Math.floor(y0/50)*50;y<=y1;y+=50){b.moveTo(x0,y);b.lineTo(x1,y)}
- b.stroke();
- for(let j=-1;j<8;j++){b.strokeStyle=j%2?'rgba(214,181,96,.06)':'rgba(214,181,96,.09)';b.lineWidth=1.3*px;b.beginPath();
-  let first=true;for(let x=x0-24;x<=x1+24;x+=24){const y=40+j*100+Math.sin(x*.006+j*1.7)*38+Math.sin(x*.017+j)*12;if(first){b.moveTo(x,y);first=false}else b.lineTo(x,y)}b.stroke()}
  b.shadowColor='rgba(0,0,0,.65)';b.shadowBlur=36*dpr;b.shadowOffsetY=10*dpr;b.fillStyle='#000';b.fillRect(0,0,W,H);
- vig=g.createRadialGradient(WCX,WCY,H*.35,WCX,WCY,W*.62);vig.addColorStop(0,'rgba(0,0,0,0)');vig.addColorStop(1,'rgba(0,0,0,.45)')}
+ vig=g.createRadialGradient(WCX,WCY,H*.35,WCX,WCY,W*.62);vig.addColorStop(0,'rgba(0,0,0,0)');vig.addColorStop(1,'rgba(0,0,0,.4)')}
 
 /* ---------- map (territory, water, names) ---------- */
-const frontX=y=>510+40*Math.exp(-(((y-320)/110)**2));
 function smoothLine(b,pts){b.moveTo(pts[0][0],pts[0][1]);for(let i=1;i<pts.length-1;i++){const m=[(pts[i][0]+pts[i+1][0])/2,(pts[i][1]+pts[i+1][1])/2];b.quadraticCurveTo(pts[i][0],pts[i][1],m[0],m[1])}const l=pts[pts.length-1];b.lineTo(l[0],l[1])}
-const RIVER=[[822,-90],[800,60],[838,170],[806,300],[842,420],[804,540],[826,730]];
-const BORDERS=[[[-20,150],[200,138],[400,160],[640,128],[900,150],[1120,136]],[[-20,500],[220,520],[450,490],[700,516],[930,494],[1120,510]],
- [[250,-20],[238,200],[262,420],[244,660]],[[700,-20],[716,220],[690,430],[708,660]],[[960,-20],[948,240],[972,440],[956,660]]];
-const NAMES=[['Kursk',905,64],['Valuyki',940,236],['Starobelsk',968,408],['Izyum',868,548],['Lozovaya',596,582],['Poltava',70,250],['Kiev',60,70],['Kremenchug',58,402],['Dnepropetrovsk',176,590]];
+const BORD=[[[0,40],[90,70],[170,120],[290,150],[400,120],[520,60],[560,-10]],[[170,120],[200,230],[260,330],[330,380],[400,420]],[[400,120],[450,220],[520,260],[600,300]],
+ [[640,-10],[690,60],[740,120],[800,130],[900,100],[1000,60],[1100,80],[1210,60]],[[740,120],[760,200],[800,260],[880,290],[960,330],[1060,320],[1210,340]],[[880,290],[900,390],[960,450],[1040,470],[1210,500]],
+ [[330,380],[420,330],[500,350],[560,420],[640,430],[720,500]],[[960,450],[980,560],[1040,650]],[[0,300],[90,330],[180,350],[260,330]]];
+const DNIEPER=[[58,150],[70,195],[68,230],[90,270],[117,297],[142,335],[171,387],[225,423],[288,468],[351,504],[396,535],[432,576],[464,630],[470,660]];
+const DONETS=[[600,150],[640,190],[630,260],[580,300],[570,360],[610,400],[690,470],[760,490],[860,470]];
+const LAKES=[[63,193,13,38,.05],[144,346,8,16,.2],[240,436,70,17,.58],[372,520,55,13,.6]];
+const NAMES=[['Kursk',572,102],['Stary Oskol',725,162],['Belgorod',605,253],['Valuyki',745,314],['Rossosh',878,312],['Poltava',420,401],['Kremenchug',314,470],['Kiev',61,260],
+ ['Starobelsk',829,444],['Izyum',670,460],['Lozovaya',583,503],['Dnepropetrovsk',463,562],['Pavlograd',540,553]];
+function ell(rx,ry,cx,cy){g.moveTo(cx+rx,cy);g.ellipse(cx,cy,rx,ry,0,0,TAU)}
 function strokeTo(P,len){if(len<2)return;const pts=[];for(let i=0;i<P.pts.length&&P.cum[i]<len;i++)pts.push(P.pts[i]);pts.push(atPath(P,len));
  g.beginPath();pts.forEach((p,i)=>i?g.lineTo(p[0],p[1]):g.moveTo(p[0],p[1]));g.stroke()}
-function ell(rx,ry,cx=C[0],cy=C[1]){g.moveTo(cx+rx,cy);g.ellipse(cx,cy,rx,ry,0,0,TAU)}
 function drawMap(t){
  g.fillStyle=RED;g.fillRect(0,0,W,H);
- /* black German ground to the left of the front, with the salient bulging east */
- g.fillStyle=BLK;g.beginPath();g.moveTo(-10,-10);for(let y=-10;y<=H+10;y+=10)g.lineTo(frontX(y),y);g.lineTo(-10,H+10);g.closePath();g.fill();
+ /* German ground: everything west of the front */
+ const P=curF.P;g.fillStyle=BLK;g.beginPath();g.moveTo(P[0][0],-40);g.lineTo(P[0][0],P[0][1]);
+ for(let i=1;i<NP-1;i++){const m=[(P[i][0]+P[i+1][0])/2,(P[i][1]+P[i+1][1])/2];g.quadraticCurveTo(P[i][0],P[i][1],m[0],m[1])}
+ g.lineTo(P[NP-1][0],P[NP-1][1]);g.lineTo(-40,P[NP-1][1]+40);g.lineTo(-40,-40);g.closePath();g.fill();
  g.lineCap='round';g.lineJoin='round';
- /* Soviet pincers: red ground pushes round the salient from north and south, then the ring closes behind it */
- if(t>=tB0&&t<tR0){
-  const sq=1-.06*sm((t-tB1)/(tC1-tB1)),hd=(ARMP[0].L-8)*sine((t-tB0)/(tB1-tB0))+26;
-  g.save();g.translate(C[0],C[1]);g.scale(sq,sq);g.translate(-C[0],-C[1]);g.strokeStyle=RED;g.lineWidth=46;
-  ARMP.forEach((P,i)=>{let al=0;for(const u of SOV)if(u.kind==='a'&&u.P===P&&u.alive)al=Math.max(al,P.L-8-u.D+26);strokeTo(P,Math.min(hd,al))});
-  g.restore()}
- /* German backhand: black ground sweeps round the outside and cuts the Soviet pincers off */
- if(t>=tC1&&t<tR1){
-  g.strokeStyle=BLK;g.lineWidth=40;g.globalAlpha*=t<tR0?1:1-sm((t-tR0)/(tR1-tR0));
-  for(const[P,u]of[[NP,NLEAD],[SP,SLEAD]])strokeTo(P,Math.min(P.L,u.sEnd*sine((t-tC1-u.del)/u.dur)+20));
-  g.globalAlpha=intro}
- /* the pocket shrinks: ground the Germans have cleared turns black */
- if(t>=tD1&&t<tR0){const r=rho(t);g.fillStyle=BLK;g.beginPath();ell(ORX,ORY);ell(ORX*r,ORY*r);g.fill('evenodd');
-  const a=sm((t-55.3)/2.4);if(a>0){g.globalAlpha=intro*a;g.beginPath();ell(ORX*r,ORY*r);g.fill();g.globalAlpha=intro}}
- if(t>=tR0&&t<tR1){const k=1-sm((t-tR0)/(tR1-tR0));g.fillStyle=BLK;g.beginPath();ell(ORX*k,ORY*k);g.fill()}
- /* region borders */
- g.strokeStyle='rgba(255,255,255,.08)';g.lineWidth=1.2;for(const b of BORDERS){g.beginPath();smoothLine(g,b);g.stroke()}
- /* water */
- g.strokeStyle='#2d5f93';g.lineWidth=7;g.beginPath();smoothLine(g,RIVER);g.stroke();
- g.fillStyle='#2d5f93';g.beginPath();g.ellipse(96,470,22,46,.3,0,TAU);g.ellipse(120,520,14,30,.2,0,TAU);g.fill();
+ /* the German garrison's ground grows out of the line at Kharkov */
+ const pk=sm((t-tPk0)/6);if(pk>0){g.fillStyle=BLK;g.beginPath();ell(PRX*pk,PRY*pk,lerp(507,PK[0],pk),PK[1]);g.fill()}
+ /* German backhand: black ground sweeps round the outside of the Soviet pincers */
+ if(t>=tBd0&&t<tSeal+.5){g.strokeStyle=BLK;g.lineWidth=BW;
+  BANDP.forEach(P=>{const q=sine((t-tBd0)/(tBd1-tBd0));strokeTo(P,P.L*q+14*Math.min(1,q*8))})}
+ /* the pocket shrinks: everything the Germans have cleared turns black */
+ if(t>=tSeal){const r=rho(t);g.fillStyle=BLK;g.beginPath();ell(ORX,ORY,PK[0],PK[1]);ell(IRX*r,IRY*r,PK[0],PK[1]);g.fill('evenodd');
+  g.beginPath();ell(PRX,PRY,PK[0],PK[1]);g.fill()}
+ /* region borders, rivers, lakes */
+ g.strokeStyle='rgba(255,255,255,.1)';g.lineWidth=1.3;for(const b of BORD){g.beginPath();smoothLine(g,b);g.stroke()}
+ g.strokeStyle=WATER;g.globalAlpha=A*.55;g.lineWidth=2;g.beginPath();smoothLine(g,DONETS);g.stroke();g.globalAlpha=A;
+ g.lineWidth=5;g.beginPath();smoothLine(g,DNIEPER);g.stroke();
+ g.fillStyle=WATER;g.beginPath();for(const l of LAKES){g.moveTo(l[0]+l[2],l[1]);g.ellipse(l[0],l[1],l[2],l[3],l[4],0,TAU)}g.fill();
  /* place names */
- g.font='500 11px "IBM Plex Mono",ui-monospace,Consolas,monospace';g.textBaseline='middle';
- for(const[n,x,y]of NAMES){g.fillStyle='#f4ecd6';g.beginPath();g.arc(x,y,2.6,0,TAU);g.fill();g.lineWidth=3;g.strokeStyle='rgba(0,0,0,.55)';g.strokeText(n,x+8,y);g.fillText(n,x+8,y)}}
+ g.textBaseline='middle';
+ for(const[n,x,y]of NAMES){g.font='500 11.5px '+FS;g.fillStyle='#f4ecd6';g.beginPath();g.arc(x,y,2.4,0,TAU);g.fill();g.lineWidth=3;g.strokeStyle='rgba(0,0,0,.6)';g.strokeText(n,x+7,y);g.fillText(n,x+7,y)}
+ g.fillStyle='#f4ecd6';g.beginPath();g.arc(575,347,2.6,0,TAU);g.fill();
+ if(t<33||t>71){g.font='700 15px '+FS;g.lineWidth=3.5;g.strokeStyle='rgba(0,0,0,.6)';g.strokeText('KHARKOV',583,347);g.fillStyle='#fff7e2';g.fillText('KHARKOV',583,347)}}
 
 /* ---------- NATO counters ---------- */
-function counter(x,y,type,side,al){
- const w=26,h=17;g.save();g.translate(x,y);g.globalAlpha=al*intro;
+function counter(x,y,type,side,al,k){
+ const w=28,h=18;g.save();g.translate(x,y);if(k&&k!==1)g.scale(k,k);g.globalAlpha=al*A;
  g.fillStyle='rgba(0,0,0,.4)';g.fillRect(-w/2+2,-h/2+2.5,w,h);
  g.fillStyle=CNT[side];g.fillRect(-w/2,-h/2,w,h);
- g.strokeStyle=CREAM;g.lineWidth=1.5;g.strokeRect(-w/2,-h/2,w,h);
- g.lineWidth=1.4;g.beginPath();
+ g.strokeStyle=CREAM;g.lineWidth=1.6;g.strokeRect(-w/2,-h/2,w,h);
+ g.lineWidth=1.5;g.beginPath();
  if(type==='inf'){g.moveTo(-w/2,-h/2);g.lineTo(w/2,h/2);g.moveTo(w/2,-h/2);g.lineTo(-w/2,h/2)}
- else{g.ellipse(0,0,7.4,4.1,0,0,TAU)}
+ else{g.ellipse(0,0,8,4.4,0,0,TAU)}
  g.stroke();
- g.lineWidth=1.3;g.beginPath();for(const dx of[-4.5,1.5]){g.moveTo(dx,-h/2-8);g.lineTo(dx+3,-h/2-3);g.moveTo(dx+3,-h/2-8);g.lineTo(dx,-h/2-3)}g.stroke();   /* XX = division */
+ g.lineWidth=1.4;g.beginPath();for(const dx of[-5,1.5]){g.moveTo(dx,-h/2-8);g.lineTo(dx+3.5,-h/2-3);g.moveTo(dx+3.5,-h/2-8);g.lineTo(dx,-h/2-3)}g.stroke();   /* XX = division */
  g.restore()}
 function ghost(w,t){const a=1-clamp((t-w.t0)/2.4);if(a<=0)return;counter(w.x,w.y,w.type,1,a*(1-sm((t-w.t0)/1.2)*.8));
- g.save();g.globalAlpha=a*intro;g.strokeStyle='#ffd7cf';g.lineWidth=2.4;g.beginPath();g.moveTo(w.x-9,w.y-7);g.lineTo(w.x+9,w.y+7);g.moveTo(w.x+9,w.y-7);g.lineTo(w.x-9,w.y+7);g.stroke();g.restore()}
+ g.save();g.globalAlpha=a*A;g.strokeStyle='#ffd7cf';g.lineWidth=2.4;g.beginPath();g.moveTo(w.x-10,w.y-7);g.lineTo(w.x+10,w.y+7);g.moveTo(w.x+10,w.y-7);g.lineTo(w.x-10,w.y+7);g.stroke();g.restore()}
+
+/* ---------- on-map text, in the style of the video ---------- */
+function outlined(s,x,y,font,fill,lw){g.font=font;g.lineWidth=lw||4;g.strokeStyle='rgba(0,0,0,.65)';g.strokeText(s,x,y);g.fillStyle=fill;g.fillText(s,x,y)}
+const rr=(x,y,w,h,r)=>g.roundRect?g.roundRect(x,y,w,h,r):g.rect(x,y,w,h);
+function hudBack(t){
+ const d=dataAt(t);g.globalAlpha=A;g.textBaseline='alphabetic';g.textAlign='left';
+ if(sc>.5){
+  const gx=clamp(frontXat(curF,300)-225,150,380);
+  counter(gx,300,'inf',0,1,1.25);outlined(fmt(d[1]),gx+26,312,'700 36px '+FS,'#fff7e2',5);outlined('ARMY GROUP SOUTH',gx+27,328,'700 10.5px '+FS,GOLD,3);
+  counter(850,385,'inf',1,1,1.25);outlined(fmt(d[2]),876,397,'700 36px '+FS,'#fff7e2',5);outlined('SOVIET FRONTS',877,413,'700 10.5px '+FS,GOLD,3)}}
+function hudFront(t){
+ if(sc<=.5)return;
+ const d=dataAt(t);g.globalAlpha=A;g.textBaseline='alphabetic';g.textAlign='left';
+ outlined(dateStr(d[0]),20,42,'700 28px '+FS,'#fff7e2',5);
+ if(sc>.5){
+  g.fillStyle='rgba(10,8,8,.62)';g.beginPath();rr(14,56,172,76,6);g.fill();
+  g.font='700 10.5px '+FS;g.fillStyle=GOLD;g.fillText('CASUALTIES (est.)',24,74);
+  counter(40,93,'inf',0,1,.62);outlined('\u2192 '+fmt(d[3]),60,99,'700 16px '+FS,'#fff7e2',0);
+  counter(40,117,'inf',1,1,.62);outlined('\u2192 '+fmt(d[4]),60,123,'700 16px '+FS,'#fff7e2',0)}
+ /* caption bar */
+ for(const c of CAPS)if(t>=c[0]&&t<c[1]){const a=Math.min(sm((t-c[0])/.5),sm((c[1]-t)/.5));g.font='600 17px '+FS;const w=g.measureText(c[2]).width+54;
+  g.globalAlpha=A*a;g.fillStyle='rgba(10,8,8,.74)';g.beginPath();rr(W/2-w/2,574,w,36,6);g.fill();g.fillStyle='#fff7e2';g.textAlign='center';g.fillText(c[2],W/2,598);g.textAlign='left';break}
+ /* legend and scale */
+ g.globalAlpha=A;counter(34,628,'inf',0,1,.6);outlined('GERMANY',54,633,'700 13px '+FS,'#fff7e2',3);counter(168,628,'inf',1,1,.6);outlined('SOVIET UNION',188,633,'700 13px '+FS,'#fff7e2',3);
+ g.strokeStyle='#fff7e2';g.lineWidth=2;g.beginPath();g.moveTo(1120,626);g.lineTo(1120,631);g.lineTo(1178,631);g.lineTo(1178,626);g.stroke();g.textAlign='right';outlined('50 km',1178,622,'600 12px '+FS,'#fff7e2',3);g.textAlign='left'}
 
 function draw(){
- const t=simT;g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,cv.width,cv.height);g.drawImage(bg,0,0);
- g.setTransform(dpr*sc,0,0,dpr*sc,dpr*ox,dpr*oy);g.globalAlpha=intro;
+ const t=simT;A=intro*sm(t/1.4)*(1-sm((t-(LOOP-2))/1.8));
+ g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,cv.width,cv.height);g.drawImage(bg,0,0);
+ g.setTransform(dpr*sc,0,0,dpr*sc,dpr*ox,dpr*oy);g.globalAlpha=A;
  g.save();g.beginPath();g.rect(0,0,W,H);g.clip();
- drawMap(t);
+ drawMap(t);g.globalAlpha=A;
  g.fillStyle=vig;g.fillRect(0,0,W,H);
+ hudBack(t);
  for(const w of WK)ghost(w,t);
- for(const u of U)if(u.alive&&u.type==='inf')counter(u.x,u.y,u.type,u.side,u.alpha);
- for(const u of U)if(u.alive&&u.type==='arm')counter(u.x,u.y,u.type,u.side,u.alpha);
- for(const f of FX){const p=f.age/f.life;g.globalAlpha=intro*(1-p);
+ for(const u of U)if(u.alive&&u.alpha>.02&&u.type==='inf')counter(u.x,u.y,u.type,u.side,u.alpha);
+ for(const u of U)if(u.alive&&u.alpha>.02&&u.type==='arm')counter(u.x,u.y,u.type,u.side,u.alpha);
+ for(const f of FX){const p=f.age/f.life;g.globalAlpha=A*(1-p);
   if(f.k==='flash'){g.fillStyle='#ffe9a8';g.beginPath();g.arc(f.x,f.y,f.r*(.5+.7*p),0,TAU);g.fill()}
   else{g.strokeStyle='#fff3cf';g.lineWidth=1.6;g.beginPath();g.arc(f.x,f.y,f.r*p+2,0,TAU);g.stroke()}}
+ hudFront(t);
  g.restore();
  g.globalAlpha=1;g.strokeStyle='rgba(214,181,96,.4)';g.lineWidth=1.5/sc;g.strokeRect(0,0,W,H)}
 
@@ -1022,7 +1077,7 @@ const still=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').ma
 function seek(t){simT=0;intro=1;fireAcc=0;wrap();for(let s=0;s<t;s+=1/30)step(1/30);draw()}
 layout();
 addEventListener('resize',()=>{layout();draw()});
-if(still){seek(26)}
+if(still){seek(40)}
 else{new MutationObserver(sync).observe(home,{attributes:true,attributeFilter:['class']});sync()}
 window.__hb={seek,get t(){return simT},stop,start,frame:dt=>{step(dt);draw()},step:dt=>step(dt),draw,count:()=>[GER.length,SOV.length]};
 })();
