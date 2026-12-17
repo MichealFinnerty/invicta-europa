@@ -1979,7 +1979,7 @@ function nearestParent(A,tl,kinds){const pts=tilePts(tl);let best=null,bd=1e18;
   let d=1e18;for(const p of pts)for(const q of qs){const e=(p[0]-q[0])**2+(p[1]-q[1])**2;if(e<d)d=e}if(d<bd){bd=d;best=o}}return best}
 function offArrows(A,o){const tk=o.tiles.join();if(o.ar&&o.apath===A.path&&o.atk===tk)return o.ar;
  const bp=parentPts(A,o),tp=tilePts(o.tiles);let L=0;for(let i=1;i<tp.length;i++)L+=kmXY(tp[i-1][0],tp[i-1][1],tp[i][0],tp[i][1]);
- const K=Math.max(1,Math.min(6,Math.round(L/80))),ar=[];
+ const K=Math.max(1,Math.min(3,Math.round(L/650))),ar=[];
  if(bp.length&&tp.length)for(let j=0;j<K;j++){const s=tp[Math.min(tp.length-1,Math.floor((j+.5)*tp.length/K))];let b=null,bd=1e18;for(const q of bp){const d=(q[0]-s[0])**2+(q[1]-s[1])**2;if(d<bd){bd=d;b=q}}if(b)ar.push([b[0],b[1],s[0],s[1]])}
  o.apath=A.path;o.atk=tk;return o.ar=ar}
 function mkOff(A,tl){const ao=AO(A);if((!ao.fid||!A.fl.size)&&!autoFront(A,tl)){toast('An offensive line must cross into enemy territory');return false}
@@ -2284,7 +2284,34 @@ function oTail(c,pts,col,w,dash,al){if(pts.length<2)return;const p=new Path2D(),
  p.moveTo(pts[0][0],pts[0][1]);for(let i=1;i<pts.length-1;i++)p.lineTo(pts[i][0],pts[i][1]);p.lineTo(q[0]-Math.cos(a)*hs*.6,q[1]-Math.sin(a)*hs*.6);oLine(c,p,col,w,dash,al);c.save();c.globalAlpha=al;oHead(c,q[0],q[1],a,hs,col);c.restore()}
 function oPill(c,x,y,t,col){c.font='500 10.5px Oswald,sans-serif';c.textAlign='left';c.textBaseline='middle';const w=c.measureText(t).width+22;rr(c,x-w/2,y-9.5,w,19,4);c.fillStyle='rgba(10,12,16,.92)';c.fill();c.lineWidth=1;c.strokeStyle='rgba(255,255,255,.4)';c.stroke();
  c.beginPath();c.arc(x-w/2+9,y,3.6,0,6.2832);c.fillStyle=col;c.fill();c.fillStyle='#f3efe2';c.fillText(t,x-w/2+16,y+.5)}
-function drawOrders(){if(!ARMIES.some(a=>a.o&&a.o.ord.length)&&!om&&!od)return;const c=ctx,sa=selArmy(),labs=[];
+/* ---------- battle plans drawn like Hearts of Iron IV: one broad, translucent arrow with a dark rim and a name running along it ----------
+   fatArrow() takes a centre line (map units, many points) and the full width of the arrow head. The body is a little over half as wide and the tail starts narrower. */
+const OFFCOL='#ea3f5c';
+function arrowPts(ctrl,N){let a=ctrl.map(p=>[p[0],p[1]]);
+ for(let it=0;it<3&&a.length>2;it++){const b=[a[0]];for(let i=0;i<a.length-1;i++){b.push([.75*a[i][0]+.25*a[i+1][0],.75*a[i][1]+.25*a[i+1][1]]);b.push([.25*a[i][0]+.75*a[i+1][0],.25*a[i][1]+.75*a[i+1][1]])}b.push(a[a.length-1]);a=b}
+ const cum=[0];for(let i=1;i<a.length;i++)cum.push(cum[i-1]+Math.hypot(a[i][0]-a[i-1][0],a[i][1]-a[i-1][1]));const S=cum[cum.length-1],o=[];let j=0;
+ for(let i=0;i<N;i++){const d=S*i/(N-1);while(j<cum.length-2&&cum[j+1]<d)j++;const t=(d-cum[j])/((cum[j+1]-cum[j])||1);o.push([a[j][0]+(a[j+1][0]-a[j][0])*t,a[j][1]+(a[j+1][1]-a[j][1])*t])}
+ return o}
+function quadPts(b,h,bend,N){const mx=(b[0]+h[0])/2,my=(b[1]+h[1])/2,dx=h[0]-b[0],dy=h[1]-b[1],C=[mx-dy*bend,my+dx*bend],o=[];
+ for(let i=0;i<N;i++){const t=i/(N-1),u=1-t;o.push([u*u*b[0]+2*u*t*C[0]+t*t*h[0],u*u*b[1]+2*u*t*C[1]+t*t*h[1]])}return o}
+function fatArrow(c,pts,W,col,al){const n=pts.length;if(n<3)return;const s=[0];for(let i=1;i<n;i++)s.push(s[i-1]+Math.hypot(pts[i][0]-pts[i-1][0],pts[i][1]-pts[i-1][1]));const S=s[n-1];if(S<1e-6)return;
+ const hw=W/2,bw=hw*.56,hl=Math.min(W*1.15,S*.4),sb=S-hl,nrm=i=>{const a=pts[Math.max(0,i-1)],b=pts[Math.min(n-1,i+1)],dx=b[0]-a[0],dy=b[1]-a[1],l=Math.hypot(dx,dy)||1;return[-dy/l,dx/l]};
+ const Lp=[],Rp=[];let k=0;
+ for(let i=0;i<n&&s[i]<sb;i++){const[nx,ny]=nrm(i),t=Math.min(1,s[i]/(S*.22)),h=bw*(.6+.4*t*t*(3-2*t));Lp.push([pts[i][0]+nx*h,pts[i][1]+ny*h]);Rp.push([pts[i][0]-nx*h,pts[i][1]-ny*h]);k=i}
+ let j=k;while(j<n-2&&s[j+1]<sb)j++;const f=(sb-s[j])/((s[j+1]-s[j])||1),px=pts[j][0]+(pts[j+1][0]-pts[j][0])*f,py=pts[j][1]+(pts[j+1][1]-pts[j][1])*f,tx=pts[j+1][0]-pts[j][0],ty=pts[j+1][1]-pts[j][1],tl=Math.hypot(tx,ty)||1,qx=-ty/tl,qy=tx/tl;
+ const p=new Path2D();p.moveTo(Lp[0][0],Lp[0][1]);for(let i=1;i<Lp.length;i++)p.lineTo(Lp[i][0],Lp[i][1]);
+ p.lineTo(px+qx*bw,py+qy*bw);p.lineTo(px+qx*hw,py+qy*hw);p.lineTo(pts[n-1][0],pts[n-1][1]);p.lineTo(px-qx*hw,py-qy*hw);p.lineTo(px-qx*bw,py-qy*bw);
+ for(let i=Rp.length-1;i>=0;i--)p.lineTo(Rp[i][0],Rp[i][1]);p.closePath();
+ c.save();c.globalAlpha=al;c.lineJoin='round';c.shadowColor='rgba(0,0,0,.5)';c.shadowBlur=9;c.lineWidth=9/Z;c.strokeStyle='rgba(14,21,38,.94)';c.stroke(p);c.shadowBlur=0;
+ c.fillStyle=col;c.fill(p);c.lineWidth=1.6/Z;c.strokeStyle='rgba(255,255,255,.3)';c.stroke(p);c.restore()}
+/* the name of a plan, set along the arrow so it reads left to right */
+function arrowText(c,pts,t,col){let a=pts.map(p=>[p[0]*Z+ox,p[1]*Z+oy]);if(a[0][0]>a[a.length-1][0])a.reverse();
+ const cum=[0];for(let i=1;i<a.length;i++)cum.push(cum[i-1]+Math.hypot(a[i][0]-a[i-1][0],a[i][1]-a[i-1][1]));const S=cum[cum.length-1];c.font='600 11px Oswald,sans-serif';
+ let tw=c.measureText(t).width;for(const k of [2,1]){if(S>=tw+70)break;t=t.split(' · ').slice(0,k).join(' · ');tw=c.measureText(t).width}if(S<tw+70)return;const at=d=>{let j=0;while(j<cum.length-2&&cum[j+1]<d)j++;const u=(d-cum[j])/((cum[j+1]-cum[j])||1);return[a[j][0]+(a[j+1][0]-a[j][0])*u,a[j][1]+(a[j+1][1]-a[j][1])*u,Math.atan2(a[j+1][1]-a[j][1],a[j+1][0]-a[j][0])]};
+ let d=(S-tw)/2-8;c.textAlign='center';c.textBaseline='middle';c.lineJoin='round';
+ for(const ch of t){const w=c.measureText(ch).width,[x,y,an]=at(d+w/2);c.save();c.translate(x,y);c.rotate(an);c.lineWidth=3.2;c.strokeStyle='rgba(12,16,28,.75)';c.strokeText(ch,0,-1);c.fillStyle='#fff';c.fillText(ch,0,-1);c.restore();d+=w}}
+const planLen=pts=>{let S=0;for(let i=1;i<pts.length;i++)S+=Math.hypot(pts[i][0]-pts[i-1][0],pts[i][1]-pts[i-1][1]);return S};
+function drawOrders(){if(!ARMIES.some(a=>a.o&&a.o.ord.length)&&!om&&!od)return;const c=ctx,sa=selArmy(),labs=[],atx=[];
  c.setTransform(dpr*Z,0,0,dpr*Z,dpr*ox,dpr*oy);c.lineCap='round';c.lineJoin='round';
  if(om&&om.k=='nav'){const pat=c.createPattern(OSTRIPE,'repeat');pat.setTransform(new DOMMatrix().scale(1/Z));for(const[t]of portSet()){if(!friendly(om.a.g,P[t].g))continue;const p=P[t];if(p.x1<-ox/Z||p.x0>(CW-ox)/Z||p.y1<-oy/Z||p.y0>(CH-oy)/Z)continue;c.fillStyle=pat;c.fill(p.path);c.lineWidth=(t==om.base?3.4:1.6)/Z;c.strokeStyle=t==om.base?'#ffffff':'rgba(47,214,199,.95)';c.stroke(p.path)}
   if(om.hov>=0&&coastT()[om.hov]&&!friendly(om.a.g,P[om.hov].g)){c.fillStyle='rgba(255,150,120,.3)';c.fill(P[om.hov].path)}}
@@ -2292,19 +2319,20 @@ function drawOrders(){if(!ARMIES.some(a=>a.o&&a.o.ord.length)&&!om&&!od)return;c
  if(om&&om.k=='garr'){c.fillStyle='rgba(232,224,176,.16)';for(const pi of om.o.provs)c.fill(PV[pi].path,'evenodd');if(om.hov>=0&&P[om.hov]){c.fillStyle='rgba(255,255,255,.12)';c.fill(PV[P[om.hov].r].path,'evenodd')}}
  for(const A of ARMIES){if(!A.o)continue;const al=A===sa?1:.5;
   for(const o of A.o.ord){
-   if(o.k=='off'){const tp=tilePts(o.tiles);if(!tp.length)continue;const pth=o.gp||(o.gp=smoothPath([{pts:tp.length>1?tp:[tp[0],[tp[0][0]+.001,tp[0][1]]]}])),fa=al*(o.st==2?.45:1);
-    oLine(c,pth,A.col,5.2,o.st==0?[11,6]:null,fa);for(const[bx,by,x,y]of offArrows(A,o)){const a=Math.atan2(y-by,x-bx),hs=11/Z,p=new Path2D();p.moveTo(bx,by);p.lineTo(x-Math.cos(a)*hs*.6,y-Math.sin(a)*hs*.6);oLine(c,p,A.col,3.6,o.st==0?[9,6]:null,fa);c.save();c.globalAlpha=fa;oHead(c,x,y,a,hs,A.col);c.restore()}}
-   else if(o.k=='spear'){const g=ordGeo(A,o);if(!g)continue;const pts=tilePts(o.tiles);const b=parentPts(A,o);if(b.length){let q=null,bd=1e18;for(const p of b){const d=(p[0]-pts[0][0])**2+(p[1]-pts[0][1])**2;if(d<bd){bd=d;q=p}}if(q)pts.unshift(q)}oTail(c,pts,OCOL.spear,4.6,o.st==0?[10,5]:null,al*(o.st==2?.45:1))}
+   if(o.k=='off'){const tp=tilePts(o.tiles);if(!tp.length)continue;const pth=o.gp||(o.gp=smoothPath([{pts:tp.length>1?tp:[tp[0],[tp[0][0]+.001,tp[0][1]]]}])),fa=al*(o.st==2?.45:1),ar=offArrows(A,o),nd=unitsFor(A,o).length;
+    oLine(c,pth,OFFCOL,3.6,null,fa);ar.forEach(([bx,by,x,y],q)=>{const len=Math.hypot(x-bx,y-by);if(len<.02)return;const cov=Math.hypot(tp[tp.length-1][0]-tp[0][0],tp[tp.length-1][1]-tp[0][1])/ar.length,W=Math.max(.3,Math.min(len*.2,cov*.8,2.2)),pts=quadPts([bx,by],[x,y],(o.id%2?.1:-.1),26);
+     fatArrow(c,pts,W,OFFCOL,fa*.86);if(q==0)atx.push([pts,OLAB.off+' · '+nd+' div'+(nd==1?'':'s')+' · '+A.name,fa])})}
+   else if(o.k=='spear'){const g=ordGeo(A,o);if(!g)continue;const pts=tilePts(o.tiles);const b=parentPts(A,o);if(b.length){let q=null,bd=1e18;for(const p of b){const d=(p[0]-pts[0][0])**2+(p[1]-pts[0][1])**2;if(d<bd){bd=d;q=p}}if(q)pts.unshift(q)}const fa=al*(o.st==2?.45:1),cp=arrowPts(pts.length>1?pts:[pts[0],[pts[0][0]+.01,pts[0][1]]],28),nd=unitsFor(A,o).length;fatArrow(c,cp,Math.max(.22,Math.min(planLen(cp)*.13,1.1)),OCOL.spear,fa*.82);atx.push([cp,OLAB.spear+' · '+nd+' div'+(nd==1?'':'s')+' · '+A.name,fa])}
    else if(o.k=='fall'){const g=o.hp||(o.hp=ordGeo(A,o));if(g)oLine(c,g,OCOL.fall,5,[12,7],al)}
    else if(o.k=='garr'&&!(om&&om.o===o)){c.save();c.globalAlpha=al;c.fillStyle='rgba(232,224,176,.12)';c.strokeStyle='rgba(232,224,176,.9)';c.lineWidth=2.2/Z;c.setLineDash([10/Z,6/Z]);for(const pi of o.provs){c.fill(PV[pi].path,'evenodd');c.stroke(PV[pi].path)}c.restore()}
-   else if(o.k=='nav'){const dash=o.st==0?[11,6]:null,ok=unitsFor(A,o).length<=NAVCAP;oTail(c,o.route,ok?OCOL.nav:'#ff6a5a',4.4,dash,al*(o.st==3?.45:1));
+   else if(o.k=='nav'){const dash=o.st==0?[11,6]:null,ok=unitsFor(A,o).length<=NAVCAP;{const cp=arrowPts(o.route,30),fa=al*(o.st==3?.45:1);fatArrow(c,cp,Math.max(.3,Math.min(planLen(cp)*.07,.9)),ok?OCOL.nav:'#ff6a5a',fa*.82);atx.push([cp,OLAB.nav+' · '+unitsFor(A,o).length+' div'+(unitsFor(A,o).length==1?'':'s')+' · '+A.name,fa])}
     const p=P[o.port];c.save();c.globalAlpha=al;c.fillStyle='rgba(47,214,199,.3)';c.fill(p.path);c.lineWidth=2/Z;c.strokeStyle=OCOL.nav;c.stroke(p.path);c.restore();
     if(A===sa&&o.st<3){const k=Math.floor(o.route.length/2),mx=(o.route[k-1][0]+o.route[k][0])/2,my=(o.route[k-1][1]+o.route[k][1])/2;labs.push([mx,my,ok?unitsFor(A,o).length+' div · '+Math.round(o.km).toLocaleString()+' km':'No divisions: over the cap of '+NAVCAP,ok?OCOL.nav:'#ff6a5a'])}}
-   else if(o.k=='par'){const b=P[o.base],t=P[o.tgt],mx=(b.cx+t.cx)/2,my=(b.cy+t.cy)/2-Math.hypot(t.cx-b.cx,t.cy-b.cy)*.18,p=new Path2D();p.moveTo(b.cx,b.cy);p.quadraticCurveTo(mx,my,t.cx,t.cy);oLine(c,p,OCOL.par,3.6,[3,7],al*(o.st==2?.45:1));
-    const a=Math.atan2(t.cy-my,t.cx-mx);c.save();c.globalAlpha=al;oHead(c,t.cx,t.cy,a,11/Z,OCOL.par);c.restore();if(A===sa&&o.st<2)labs.push([mx,my,unitsFor(A,o).length+' div · '+Math.round(kmXY(b.cx,b.cy,t.cx,t.cy))+' km',OCOL.par])}}}
+   else if(o.k=='par'){const b=P[o.base],t=P[o.tgt],mx=(b.cx+t.cx)/2,my=(b.cy+t.cy)/2-Math.hypot(t.cx-b.cx,t.cy-b.cy)*.18,p=new Path2D();p.moveTo(b.cx,b.cy);p.quadraticCurveTo(mx,my,t.cx,t.cy);{const cp=quadPts([b.cx,b.cy],[t.cx,t.cy],.1,24),fa=al*(o.st==2?.45:1);fatArrow(c,cp,Math.max(.25,Math.min(planLen(cp)*.07,.8)),OCOL.par,fa*.82)}if(A===sa&&o.st<2)labs.push([mx,my,unitsFor(A,o).length+' div · '+Math.round(kmXY(b.cx,b.cy,t.cx,t.cy))+' km',OCOL.par])}}}
  if(om&&om.s&&om.s.tiles&&om.s.tiles.length){const tp=tilePts(om.s.tiles);c.beginPath();c.moveTo(tp[0][0],tp[0][1]);for(let i=1;i<tp.length;i++)c.lineTo(tp[i][0],tp[i][1]);c.lineWidth=7/Z;c.strokeStyle='rgba(6,8,12,.85)';c.stroke();c.lineWidth=3.6/Z;c.strokeStyle=om.k=='spear'?OCOL.spear:om.k=='fall'?OCOL.fall:'#ffffff';c.stroke()}
  c.setTransform(dpr,0,0,dpr,0,0);
  if(om&&om.k=='par'){for(const[t,n]of airSet()){if(!friendly(om.a.g,P[t].g))continue;const x=P[t].cx*Z+ox,y=P[t].cy*Z+oy;if(x<-20||y<-20||x>CW+20||y>CH+20)continue;c.beginPath();for(let i=0;i<10;i++){const r=i%2?4.5:10,a=-1.5708+i*.6283;c.lineTo(x+Math.cos(a)*r,y+Math.sin(a)*r)}c.closePath();c.fillStyle=t==om.base?'#ffffff':'#d9a6ff';c.fill();c.lineWidth=1.4;c.strokeStyle='#14101c';c.stroke()}}
+ for(const[pts,t,fa]of atx){c.globalAlpha=Math.min(1,fa);arrowText(c,pts,t);c.globalAlpha=1}
  for(const[x,y,t,col]of labs)oPill(c,x*Z+ox,y*Z+oy-16,t,col);
  if(sa&&editOn()){c.lineWidth=2;for(const o of AO(sa).ord){if(o.k!='off'&&o.k!='spear'&&o.k!='fall')continue;for(const t of o.tiles){const x=P[t].cx*Z+ox,y=P[t].cy*Z+oy;if(x<-10||y<-10||x>CW+10||y>CH+10)continue;c.beginPath();c.arc(x,y,5,0,6.2832);c.fillStyle='#ffffff';c.fill();c.strokeStyle='#0c0e12';c.stroke()}}}}
 /* ---------- movement: right-click a tile and every selected division takes its own fastest route there ----------
