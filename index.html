@@ -187,40 +187,7 @@ h1{font:700 var(--h1fs)/1 var(--f-head);letter-spacing:.1em}
 #hud{position:fixed;inset:0;pointer-events:none;z-index:5;transition:opacity .5s;user-select:none;-webkit-user-select:none}
 #bar{user-select:none;-webkit-user-select:none}
 #hud>*{pointer-events:auto}
-#hnat{position:absolute;left:14px;top:0;display:flex;align-items:flex-start;gap:12px;max-width:calc(100vw - 340px)}
-#hban{position:relative;flex:none;width:64px;padding-top:7px}
-#hban::before{content:"";position:absolute;left:-7px;right:-7px;top:0;height:7px;border-radius:4px;background:linear-gradient(#ecd48a,#8d6c28);box-shadow:0 2px 6px rgba(0,0,0,.6);z-index:1}
-#hban .cloth{display:block;width:100%;height:auto;margin:0;animation:sway 7s ease-in-out infinite;filter:drop-shadow(0 6px 5px rgba(0,0,0,.55))}
-#hban .nm{position:absolute;left:-7px;top:100%;margin-top:4px;white-space:nowrap;font:600 11.5px var(--f-head);letter-spacing:.12em;text-transform:uppercase;color:#efe6cf;text-shadow:0 1px 3px #000,0 0 9px rgba(0,0,0,.95)}
-#hbar{display:flex;align-items:center;gap:8px;min-width:0;min-height:56px;padding:7px 14px 8px 10px;background:linear-gradient(rgba(10,12,16,.95),rgba(10,12,16,.8));border:1px solid var(--line);border-top:0;border-radius:0 0 12px 12px;box-shadow:0 8px 22px rgba(0,0,0,.45),inset 0 -1px 0 rgba(214,181,96,.28)}
-#hbar .sep{height:30px;flex:none}
-#hdept{display:flex;gap:6px;flex:none}
-.hi{position:relative;width:42px;height:42px;display:grid;place-items:center;padding:0;border-radius:9px;background:linear-gradient(#222a36,#171d27);border:1px solid #3a4557;color:#dcc88f;cursor:pointer;transition:transform .12s,border-color .12s,background .12s,color .12s}
-.hi svg{width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
-.hi:hover{transform:translateY(-1px);border-color:var(--gold);color:#f3dfa0;background:linear-gradient(#2b3443,#1d2531)}
-.hi.on{border-color:var(--gold);color:#fff1c2;background:linear-gradient(#3a3320,#241f12);box-shadow:0 0 0 1px rgba(214,181,96,.4)}
-.hi:focus-visible,.rc:focus-visible{outline:2px solid #9ec0ff;outline-offset:2px}
-.hi .bd{position:absolute;right:-5px;top:-5px;min-width:17px;height:17px;padding:0 4px;border-radius:9px;background:#b4372f;color:#fff;font:600 10.5px/16px var(--f-data);text-align:center;border:1px solid #1b0f0e;font-style:normal}
-#hres{display:flex;flex-wrap:wrap;gap:4px;align-items:center;min-width:0}
-.rc{position:relative;display:inline-flex;align-items:center;gap:6px;height:30px;padding:0 9px 0 7px;border-radius:7px;background:rgba(255,255,255,.045);border:1px solid rgba(255,255,255,.07);font:500 12.5px var(--f-data);color:#e9e5da;font-variant-numeric:tabular-nums;cursor:default}
-.rc:hover{background:rgba(255,255,255,.1)}
-.rc svg{width:15px;height:15px;flex:none;fill:currentColor;stroke:none}
 [data-tip]:hover::after,[data-tip]:focus-visible::after{content:attr(data-tip);position:absolute;left:50%;top:calc(100% + 8px);transform:translateX(-50%);z-index:30;white-space:pre;text-align:left;pointer-events:none;background:rgba(13,17,23,.97);border:1px solid #3d4859;border-radius:6px;padding:5px 9px;font:400 11.5px/1.5 var(--f-data);color:#e9e5da;box-shadow:0 8px 20px rgba(0,0,0,.5)}
-#hudr{position:absolute;right:12px;top:10px;display:flex;align-items:center;gap:12px;padding:7px 8px 7px 14px;background:var(--panel);border:1px solid var(--line);border-radius:10px}
-#hudr .gc{display:flex;flex-direction:column;gap:6px}
-#hudr .tm{display:flex;align-items:baseline;justify-content:space-between;gap:14px}
-#hudr .date{font:400 12.5px var(--f-doc);color:var(--gold);white-space:nowrap}
-#hudr .clk{font:500 15px var(--f-data);color:#f1ecdc;letter-spacing:.04em;font-variant-numeric:tabular-nums}
-#gspd{display:flex;gap:3px;align-items:center}
-#gspd button{height:24px;border-radius:5px;border:1px solid #384252;background:#1d2530;color:#9aa4b4;cursor:pointer;font:500 12px var(--f-data);padding:0}
-#gspd .pp{width:36px;display:grid;place-items:center;color:#e9e5da;margin-right:5px}
-#gspd .pp svg{width:12px;height:12px;fill:currentColor}
-#gspd.paused .pp{border-color:var(--gold);color:var(--gold)}
-#gspd .sp{flex:1;min-width:25px}
-#gspd .sp.on{background:#3b5a82;border-color:#5f86b8;color:#fff}
-#gspd.paused .sp.on{background:#2a3a50;border-color:#3f5675;color:#c3cbd8}
-#gspd button:hover{filter:brightness(1.3)}
-#hudr.nopl .clk,#hudr.nopl #gspd{display:none}
 #tools{position:absolute;right:10px;bottom:10px;display:flex;flex-direction:column;gap:5px;align-items:flex-end;padding:7px;background:var(--panel);border:1px solid var(--line);border-radius:10px}
 #tools .row{display:flex;gap:4px}
 #mapb{min-width:176px;text-align:left}#mapb:after{content:" \25B4";float:right;margin-left:10px}
@@ -475,7 +442,6 @@ html{--hf:'Segoe UI',Tahoma,'Helvetica Neue',Arial,sans-serif}
 #tip.hoi{background:rgba(6,6,6,.96);border:1px solid #707070;border-radius:0;padding:8px 10px;font:400 12.5px/1.38 var(--hf);color:#ececec;box-shadow:0 4px 16px rgba(0,0,0,.6)}
 #tip.hoi .ty{color:#f7d94a}#tip.hoi .tg{color:#4bdc4b}
 
-@media (max-width:1720px){#hnat{max-width:calc(100vw - 330px);gap:8px}#hbar{gap:6px;padding:6px 10px 7px 8px}.hi{width:38px;height:38px}.hi svg{width:21px;height:21px}#hdept{gap:4px}.rc{padding:0 6px 0 5px;gap:4px;font-size:12px;height:28px}.rc svg{width:14px;height:14px}#hres{gap:3px}}
 @media (max-width:1100px){.rd{grid-template-columns:200px minmax(0,1fr)}.rd>.pn:last-child{grid-column:1/-1}}
 body.ab #toast{bottom:150px}body.fm #toast{bottom:246px}
 #abar{position:fixed;left:50%;bottom:12px;transform:translateX(-50%);z-index:7;display:flex;align-items:stretch;gap:8px;max-width:calc(100vw - 700px);overflow-x:auto;overflow-y:hidden;padding:8px 10px;background:rgba(17,22,30,.93);border:1px solid var(--line);border-radius:10px;box-shadow:0 8px 24px rgba(0,0,0,.45)}
@@ -728,11 +694,100 @@ body.ab #toast{bottom:150px}body.fm #toast{bottom:246px}
 .mpmenu .b{padding:8px 16px}
 @media (max-width:760px){.hbattle{opacity:.45}.hcol{padding:3vh 22px;max-width:100%}.hbtn .hn{display:none}.hbtn:hover:not(:disabled){transform:none}.hdate{display:none}}
 @media (prefers-reduced-motion:reduce){.hl::before,.hbtn{animation:none}}
+/* ---------- top bar: laid out like the Hearts of Iron IV one (flag, stat strip, department buttons, alerts, date and speed, globe) ---------- */
+#hnat,#hudr{position:absolute;top:0;transform:scale(var(--hs,1));font-family:var(--f-data);color:#e6dcc3}
+#hnat{left:0;width:700px;height:80px;transform-origin:0 0;display:block;max-width:none;gap:0}
+#hmid{position:absolute;left:700px;top:0;width:640px;height:82px}
+#hudr{right:0;width:580px;height:116px;transform-origin:100% 0;display:block;padding:0;background:none;border:0;border-radius:0}
+.hud-nomid #hmid{display:none}
+.tbs{position:absolute;pointer-events:none;background:linear-gradient(#1d1d1c,#131312 60%,#0d0d0c);box-shadow:inset 0 1px 0 #3a3938,inset 0 -2px 0 #050505,0 4px 10px rgba(0,0,0,.55)}
+.tbs::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,rgba(255,255,255,.018) 0 2px,transparent 2px 5px);mix-blend-mode:screen}
+#hnat .tbs{left:0;top:0;width:700px;height:79px;clip-path:polygon(0 0,100% 0,100% 54%,calc(100% - 22px) 100%,0 100%)}
+#hmid .tbs{left:0;top:0;width:640px;height:37px;clip-path:polygon(0 0,100% 0,100% 100%,16px 100%)}
+#hudr .tbs{right:0;top:0;width:580px;height:37px;clip-path:polygon(22px 0,100% 0,100% 100%,0 100%)}
+#hban{position:absolute;left:0;top:0;width:88px;height:79px;padding:0;display:block;background:#0a0a09;box-shadow:inset 0 0 0 1px #3a3a38,inset 0 0 0 3px #090909}
+#hban::before{content:none}
+#hban .fl{position:absolute;left:4px;top:9px;width:80px;height:58px;overflow:hidden;box-shadow:0 0 0 1px #000,0 0 0 2px #4a4a46,inset 0 0 14px rgba(0,0,0,.55)}
+#hban .fl svg{display:block;width:100%;height:100%}
+#hban .fl::after{content:"";position:absolute;inset:0;background:linear-gradient(105deg,rgba(255,255,255,.18),transparent 35%,rgba(0,0,0,.25) 90%)}
+#hban i{position:absolute;width:5px;height:5px;border-radius:50%;background:radial-gradient(#8d8a82,#34332f);box-shadow:0 0 0 1px #000}
+#hban .nm{position:absolute;left:4px;top:68px;width:80px;margin:0;text-align:center;font:600 8.5px/10px var(--f-head);letter-spacing:.14em;text-transform:uppercase;color:#cfc6ad;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-shadow:0 1px 2px #000}
+#hbar{position:absolute;left:92px;top:0;width:600px;height:79px;display:block;min-height:0;padding:0;background:none;border:0;box-shadow:none;border-radius:0;pointer-events:none}
+#hbar>*{pointer-events:auto}
+#hres{position:absolute;left:0;top:7px;display:flex;gap:4px;height:23px;flex-wrap:nowrap}
+.rc{position:relative;display:flex;align-items:center;justify-content:space-between;gap:4px;height:23px;padding:0 5px 0 4px;border-radius:5px;background:linear-gradient(#050505,#0d0d0c);border:1px solid #2c2b29;box-shadow:inset 0 1px 3px #000,0 1px 0 #3a3938;font:700 14px/1 var(--f-head);letter-spacing:.02em;color:#f0e8d2;cursor:default;font-variant-numeric:tabular-nums;overflow:hidden}
+.rc svg{width:27px;height:21px;flex:none;fill:none;stroke:none}
+.rc b{flex:1;text-align:center;font-weight:600;min-width:0}
+.rc.g b{color:#6fcf5c}
+.rc .br{position:absolute;left:30px;right:4px;bottom:2px;height:5px;background:#1b2a1a;border:1px solid #060606;border-radius:1px;overflow:hidden}
+.rc .br u{display:block;height:100%;background:linear-gradient(#69b95a,#3e8a35)}
+.rc.g .br u{background:linear-gradient(#69b95a,#3e8a35)}
+.rc.g .br::after{content:"";position:absolute;right:0;top:0;bottom:0;width:4px;background:#a22a22}
+.rc.bar b{margin-bottom:5px;text-align:center}
+.rc:hover{border-color:#7a6a44}
+#hrow2{position:absolute;left:0;top:35px;height:41px;width:600px}
+#hpq{position:absolute;left:0;top:0;width:24px;height:39px;border-radius:3px;background:linear-gradient(#4b1f22,#2a1214);border:1px solid #0a0a09;box-shadow:inset 0 0 0 1px #5a2d30,0 1px 0 #3a3938;font:700 13px/1 var(--f-head);color:#f0e8d2;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding-bottom:3px}
+#hpq svg{width:18px;height:18px;margin-bottom:1px}
+#hdept{position:absolute;left:28px;top:0;display:flex;gap:3.4px;flex:none}
+.hi{position:relative;width:52px;height:39px;display:grid;place-items:center;padding:0;border-radius:3px;background:linear-gradient(#2b2724,#191715 55%,#121110);border:1px solid #060606;box-shadow:inset 0 1px 0 #4a443b,inset 0 0 0 1px #3a342b,0 1px 0 #3a3938;color:#caa86a;cursor:pointer;transition:filter .12s}
+.hi svg{width:42px;height:31px;fill:none;stroke:none;filter:drop-shadow(0 1px 0 #000)}
+.hi:hover{filter:brightness(1.32)}
+.hi.on{background:linear-gradient(#4a3d24,#2b2315);box-shadow:inset 0 0 0 1px #c9a24a,0 1px 0 #3a3938}
+.hi:focus-visible,.rc:focus-visible,.al:focus-visible{outline:2px solid #9ec0ff;outline-offset:1px}
+.hi .bd{position:absolute;left:1px;bottom:1px;min-width:15px;height:15px;padding:0 3px;border-radius:8px;background:#161412;color:#f0e8d2;font:700 10px/14px var(--f-head);text-align:center;border:1px solid #6a5a3a;font-style:normal}
+#hnat .knob{position:absolute;right:20px;top:38px;width:9px;height:9px;border-radius:50%;background:radial-gradient(#8d8a82,#34332f);box-shadow:0 0 0 1px #000}
+/* middle strip: diplomacy counters and alert buttons */
+#hpc{position:absolute;left:12px;top:5px;display:flex;gap:4px}
+#hpc span{width:58px;height:26px;display:flex;align-items:center;justify-content:center;gap:6px;border-radius:5px;background:linear-gradient(#050505,#0d0d0c);border:1px solid #2c2b29;box-shadow:inset 0 1px 3px #000;font:700 15px/1 var(--f-head);color:#f0e8d2}
+#hpc svg{width:20px;height:20px}
+#hal{position:absolute;left:8px;top:39px;display:flex;gap:3.2px}
+.al{position:relative;width:44px;height:39px;padding:0;display:grid;place-items:center;border-radius:4px;background:linear-gradient(#2a2623,#161412);border:1px solid #070605;box-shadow:inset 0 0 0 1px #8a5a3e,0 2px 5px rgba(0,0,0,.6);cursor:pointer;transition:filter .12s}
+.al:hover{filter:brightness(1.3)}
+.al svg{width:36px;height:31px;filter:drop-shadow(0 1px 0 #000)}
+.al.hot{box-shadow:inset 0 0 0 1px #c46a48,0 2px 5px rgba(0,0,0,.6)}
+/* right cluster: date, speed, plans, globe */
+#hudr .tbc{position:absolute;left:0;top:0;width:580px;height:116px;display:block;gap:0}
+#hudr .tm{position:absolute;left:280px;top:7px;width:160px;height:28px;display:flex;align-items:center;justify-content:center;gap:0;font:700 15px/1 var(--f-head);letter-spacing:.03em;color:#f0e8d2;background:repeating-linear-gradient(118deg,#2b2417 0 9px,#12110e 9px 18px);border:1px solid #060606;border-radius:14px;box-shadow:inset 0 0 0 2px #4a3f28,inset 0 0 0 3px #0a0a09,0 2px 6px rgba(0,0,0,.6);padding-left:22px;text-shadow:0 1px 2px #000,0 0 5px #000}
+#hudr .date,#hudr .clk{font:inherit;color:inherit;letter-spacing:inherit;white-space:nowrap}
+#hudr .clk::after{content:",";margin-right:.3em}
+#gspd{position:absolute;left:0;top:0;width:580px;height:116px;display:block}
+#gspd button{position:absolute;padding:0;cursor:pointer;border:0;background:none;color:#e6dcc3}
+#gspd .pp{left:294px;top:12px;width:20px;height:18px;margin:0;display:grid;place-items:center;border:0;background:none;color:#f0e8d2;z-index:2}
+#gspd .pp svg{width:11px;height:12px;fill:currentColor}
+#gspd .sp{top:39px;height:6px;width:26px;border:1px solid #060606;background:#1d1c1a;border-radius:1px;font-size:0;min-width:0;box-shadow:inset 0 1px 1px #000}
+#gspd .sp:nth-of-type(2){left:290px}#gspd .sp:nth-of-type(3){left:319px}#gspd .sp:nth-of-type(4){left:348px}#gspd .sp:nth-of-type(5){left:377px}#gspd .sp:nth-of-type(6){left:406px}
+#gspd .sp.on{background:linear-gradient(#7dc46c,#4b9a40)}
+#gspd.paused .sp.on{background:linear-gradient(#5f8a57,#3b6a35)}
+#gspd .rnd{position:absolute;top:9px;width:26px;height:26px;border-radius:50%;background:radial-gradient(#3b342a,#14130f);box-shadow:0 0 0 2px #3a3326,0 0 0 3px #060606,inset 0 0 0 1px #6a5a3a;display:grid;place-items:center;color:#d9b86a;font:700 20px/1 var(--f-head)}
+#gspd .rnd.m{left:256px}#gspd .rnd.p{left:442px}
+#gspd .rnd:hover{filter:brightness(1.4)}
+.rb{position:absolute;border-radius:50%;background:radial-gradient(circle at 50% 35%,#34302a,#12110e 70%);box-shadow:0 0 0 2px #3c3629,0 0 0 3px #060606,inset 0 0 0 1px #6a5a3a,0 3px 7px rgba(0,0,0,.6);display:grid;place-items:center;border:0;padding:0;cursor:pointer;color:#caa86a}
+.rb:hover{filter:brightness(1.3)}
+.rb svg{width:70%;height:70%;filter:drop-shadow(0 1px 0 #000)}
+#hudr .rb.big{width:44px;height:44px;top:42px}
+#hudr .rb.sm{width:32px;height:32px}
+#hglobe{position:absolute;left:453px;top:2px;width:84px;height:84px;pointer-events:none}
+#hglobe .wr{position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle,transparent 52%,#2a2216 53%,#4a3a1e 60%,#1a150b 72%,transparent 74%);opacity:.95}
+#hglobe .gb{position:absolute;left:17px;top:15px;width:50px;height:50px;border-radius:50%;background:radial-gradient(circle at 36% 30%,#6bb4cf,#2c6c8e 45%,#0f2e49 80%);box-shadow:inset -8px -6px 14px rgba(0,0,0,.55),0 0 0 2px #1a1a16}
+#hglobe .gb::after{content:"";position:absolute;inset:0;border-radius:50%;background:radial-gradient(ellipse 14px 9px at 30% 42%,#7f9a5a 60%,transparent 62%),radial-gradient(ellipse 9px 12px at 62% 62%,#8a9a62 60%,transparent 62%),radial-gradient(ellipse 8px 5px at 66% 28%,#b9c0b0 60%,transparent 62%)}
+#hten{position:absolute;left:461px;top:78px;width:68px;height:20px;border-radius:10px;background:linear-gradient(#050505,#12110e);box-shadow:0 0 0 2px #3a3326,0 0 0 3px #060606;font:700 13px/20px var(--f-head);text-align:center;color:#f0e8d2}
+#bmenu{position:absolute;left:538px;top:8px;width:26px;height:26px;padding:0;border-radius:50%;background:radial-gradient(#3b342a,#14130f);box-shadow:0 0 0 2px #3a3326,0 0 0 3px #060606;border:0;color:#d9b86a;cursor:pointer;font:0/0 a;display:grid;place-items:center}
+#bmenu svg{width:14px;height:14px}
+#bmenu:hover,.rb:hover{filter:brightness(1.4)}
+.hq{left:538px;width:26px;height:26px;font:700 16px/1 var(--f-head);color:#d9b86a}
+#hudr.nopl .clk,#hudr.nopl #gspd,#hudr.nopl .pl{display:none}
+#radio{top:124px}
+[data-tip]:hover::after,[data-tip]:focus-visible::after{font-family:var(--f-data)}
+@media (max-width:760px){#hmid{display:none}}
+
+#hudr .rb.pl{z-index:1}
+#hudr .tm{z-index:1}
 </style></head><body>
 <canvas id="c"></canvas>
 <div id="hud" class="hide">
- <div id="hnat" class="hide"><div id="hban"></div><div id="hbar"><div id="hdept"></div><span class="sep"></span><div id="hres"></div></div></div>
- <div id="hudr"><div class="gc"><div class="tm"><span class="date" id="gdate"></span><span class="clk" id="gclk" title="Game time, 24-hour clock. One tick = 2 hours">00:00</span></div><div id="gspd" class="paused"><button class="pp" id="gpp" aria-label="Pause or resume (Space)" title="Pause / resume (Space)"></button><button class="sp" data-s="1" title="Speed 1">1</button><button class="sp" data-s="2" title="Speed 2">2</button><button class="sp" data-s="3" title="Speed 3">3</button><button class="sp" data-s="4" title="Speed 4">4</button><button class="sp" data-s="5" title="Speed 5">5</button></div></div><button class="b" id="bmenu">Menu</button></div>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="bz" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ead39a"/><stop offset=".45" stop-color="#b08f58"/><stop offset="1" stop-color="#5e4626"/></linearGradient></defs></svg>
+ <div id="hnat" class="hide"><div class="tbs"></div><div id="hban"></div><div id="hbar"><div id="hres"></div><div id="hrow2"><div id="hpq" data-tip="Political power ranking (not simulated yet)"><svg viewBox="0 0 24 24"><circle cx="12" cy="9" r="6" fill="url(#bz)" stroke="#2a1c0a"/><path d="M8 14l-2 8 6-3 6 3-2-8" fill="#7a2a2c" stroke="#2a1c0a"/></svg>0</div><div id="hdept"></div></div></div><i class="knob"></i><div id="hmid"><div class="tbs"></div><div id="hpc"><span data-tip="Command power (not simulated yet)"><svg viewBox="0 0 24 20"><path d="M3 9c0-4 4-6 9-6s9 2 9 6l-3 3H6z" fill="#a85a50"/><path d="M2 15h20v3H2z" fill="#8a4a42"/></svg>0</span><span data-tip="Army experience (not simulated yet)"><svg viewBox="0 0 24 20"><path d="M12 1l3 6.4 7 .8-5.2 4.8 1.4 7L12 16.5 5.8 20l1.4-7L2 8.2l7-.8z" fill="#3fb44a"/></svg>0</span><span data-tip="Navy experience (not simulated yet)"><svg viewBox="0 0 24 20"><path d="M12 1l3 6.4 7 .8-5.2 4.8 1.4 7L12 16.5 5.8 20l1.4-7L2 8.2l7-.8z" fill="#5f8fe0"/></svg>0</span><span data-tip="Air experience (not simulated yet)"><svg viewBox="0 0 24 20"><path d="M12 1l3 6.4 7 .8-5.2 4.8 1.4 7L12 16.5 5.8 20l1.4-7L2 8.2l7-.8z" fill="#e0605a"/></svg>0</span></div><div id="hal"><button class="al" data-go="res" data-tip="Research (T)" aria-label="Research (T)"><svg viewBox="0 0 32 26"><path d="M3 5h12v14H3z" fill="#d9c7a0" stroke="#5a4a2a"/><path d="M5 9h8M5 12h8M5 15h5" stroke="#8a7a5a"/><path d="M19 3h7v6l5 11a2 2 0 01-1.8 2.8H14.8A2 2 0 0113 20l6-11z" fill="#bfe8d6" stroke="#38604e"/><path d="M15 17h15" stroke="#4aa07a" stroke-width="3"/></svg></button><button class="al" data-go="con" data-tip="Construction (C)" aria-label="Construction (C)"><svg viewBox="0 0 32 26"><path d="M2 22V11l8-5 8 5v11z" fill="#8a6a3a" stroke="#2a1c0a"/><path d="M6 22v-7h8v7M18 14l4-3v11" fill="#4f7a3c" stroke="#2a1c0a"/><g fill="#47c04b"><rect x="26" y="2" width="3.6" height="11" rx="1.5"/><circle cx="27.8" cy="17.5" r="2.1"/></g></svg></button><button class="al" data-go="prod" data-tip="Production (P)" aria-label="Production (P)"><svg viewBox="0 0 32 26"><path d="M3 22V14l6 3V9l6 4V7h4v15z" fill="#2f5a2d" stroke="#16300f"/><path d="M5 22v-3M11 22v-4M17 22V12" stroke="#7fcf6a"/><g fill="#47c04b"><rect x="26" y="2" width="3.6" height="11" rx="1.5"/><circle cx="27.8" cy="17.5" r="2.1"/></g></svg></button><button class="al" data-go="" data-tip="Equipment shortage" aria-label="Equipment shortage"><svg viewBox="0 0 32 26"><path d="M4 22l8-9-3-5a6 6 0 0010-1l-4 3-3-3 3-4a6 6 0 00-6 8l-6 10z" fill="#c24b3f" stroke="#4a1410"/><path d="M14 22l8-7 3 3-8 6z" fill="#a8362c" stroke="#3a0f0c"/><g fill="#d6372e"><rect x="26" y="2" width="3.6" height="11" rx="1.5"/><circle cx="27.8" cy="17.5" r="2.1"/></g></svg></button><button class="al" data-go="dip" data-tip="Diplomacy (G)" aria-label="Diplomacy (G)"><svg viewBox="0 0 32 26"><circle cx="15" cy="14" r="10" fill="#2a2c24" stroke="#7a7a5a" stroke-width="1.6"/><path d="M5 14a10 10 0 0120 0" stroke="#a9a870" stroke-width="2" fill="none"/><text x="15" y="19.5" text-anchor="middle" font-size="14" font-weight="700" fill="#c9c9b2" font-family="Oswald,sans-serif">?</text><g fill="#47c04b"><rect x="26" y="2" width="3.6" height="11" rx="1.5"/><circle cx="27.8" cy="17.5" r="2.1"/></g></svg></button><button class="al" data-go="bar" data-tip="Barracks (B)" aria-label="Barracks (B)"><svg viewBox="0 0 32 26"><g fill="#3f8a46" stroke="#17331b"><circle cx="9" cy="8" r="3.2"/><path d="M3 22c0-7 2-10 6-10s6 3 6 10z"/><circle cx="19" cy="9" r="3.2"/><path d="M13 22c0-7 2-10 6-10s6 3 6 10z"/></g><g fill="#d6372e"><rect x="26" y="2" width="3.6" height="11" rx="1.5"/><circle cx="27.8" cy="17.5" r="2.1"/></g></svg></button><button class="al" data-go="prod" data-tip="Production (P)" aria-label="Production (P)"><svg viewBox="0 0 32 26"><path d="M3 11h16l3 3v3H3z" fill="#a89874" stroke="#3a2f1a"/><path d="M8 11l2-4h7l1 4" fill="#b8a884" stroke="#3a2f1a"/><rect x="2" y="18" width="14" height="6" fill="#8a6a3a" stroke="#2a1c0a"/><g fill="#d6372e"><rect x="26" y="2" width="3.6" height="11" rx="1.5"/><circle cx="27.8" cy="17.5" r="2.1"/></g></svg></button><button class="al" data-go="bar" data-tip="Barracks (B)" aria-label="Barracks (B)"><svg viewBox="0 0 32 26"><g fill="#b85a50" stroke="#3a1410"><circle cx="9" cy="8" r="3.2"/><path d="M3 22c0-7 2-10 6-10s6 3 6 10z"/><circle cx="19" cy="9" r="3.2"/><path d="M13 22c0-7 2-10 6-10s6 3 6 10z"/></g></svg></button><button class="al" data-go="dip" data-tip="Diplomacy (G)" aria-label="Diplomacy (G)"><svg viewBox="0 0 32 26"><g transform="rotate(-32 14 14)"><rect x="5" y="5" width="16" height="7" rx="1.5" fill="#9a6a3a" stroke="#2a1c0a"/><rect x="11.5" y="12" width="3.4" height="13" rx="1.4" fill="#b08550" stroke="#2a1c0a"/></g><g fill="#d6372e"><rect x="26" y="2" width="3.6" height="11" rx="1.5"/><circle cx="27.8" cy="17.5" r="2.1"/></g></svg></button><button class="al" data-go="res" data-tip="Research (T)" aria-label="Research (T)"><svg viewBox="0 0 32 26"><circle cx="8" cy="15" r="5" fill="#8f877a" stroke="#2a251c"/><circle cx="8" cy="15" r="1.8" fill="#1a1710"/><path d="M15 6h5v5l5 10a1.8 1.8 0 01-1.6 2.6H14a1.8 1.8 0 01-1.6-2.6l3-6z" fill="#bfe8d6" stroke="#38604e"/><g fill="#47c04b"><rect x="26" y="2" width="3.6" height="11" rx="1.5"/><circle cx="27.8" cy="17.5" r="2.1"/></g></svg></button><button class="al" data-go="res" data-tip="Research (T)" aria-label="Research (T)"><svg viewBox="0 0 32 26"><path d="M7 4h5v5l5 11a2 2 0 01-1.8 2.8H4.8A2 2 0 013 20l4-9z" fill="#bfe8d6" stroke="#38604e"/><circle cx="21" cy="9" r="3.4" fill="#e89a2a" stroke="#4a2c08"/><path d="M15 23c0-6 2-9 6-9s6 3 6 9z" fill="#e89a2a" stroke="#4a2c08"/><g fill="#47c04b"><rect x="26" y="2" width="3.6" height="11" rx="1.5"/><circle cx="27.8" cy="17.5" r="2.1"/></g></svg></button><button class="al" data-go="" data-tip="Naval (not built yet)" aria-label="Naval (not built yet)"><svg viewBox="0 0 32 26"><g fill="none" stroke="#c9ccd6" stroke-width="2.4" stroke-linecap="round"><circle cx="14" cy="5" r="2.6"/><path d="M14 8v16M8 12h12M4 17c1 6 5 8 10 8s9-2 10-8"/></g><g fill="#d6372e"><rect x="26" y="2" width="3.6" height="11" rx="1.5"/><circle cx="27.8" cy="17.5" r="2.1"/></g></svg></button><button class="al hot" data-go="" data-tip="Trade (not built yet)" aria-label="Trade (not built yet)"><svg viewBox="0 0 32 26"><g fill="#232326" stroke="#7a7a82"><ellipse cx="9" cy="12" rx="5" ry="8"/><ellipse cx="15" cy="13" rx="5" ry="8"/></g><path d="M16 22l5-9h9l-4 9z" fill="#c0cbd8" stroke="#4a5666"/></svg></button></div></div></div>
+ <div id="hudr"><div class="tbs"></div><div class="tbc"><div class="tm"><span class="clk" id="gclk" title="Game time, 24-hour clock. One tick = 2 hours">00:00</span><span class="date" id="gdate"></span></div><div id="gspd" class="paused"><button class="pp" id="gpp" aria-label="Pause or resume (Space)" title="Pause / resume (Space)"></button><button class="sp" data-s="1" title="Speed 1">1</button><button class="sp" data-s="2" title="Speed 2">2</button><button class="sp" data-s="3" title="Speed 3">3</button><button class="sp" data-s="4" title="Speed 4">4</button><button class="sp" data-s="5" title="Speed 5">5</button><button class="rnd m" id="gslow" aria-label="Slower" title="Slower">&minus;</button><button class="rnd p" id="gfast" aria-label="Faster" title="Faster">+</button></div><button class="rb pl" id="hmus" data-t="Music" aria-label="Music" data-tip="Radio" style="left:263px;top:47px;width:34px;height:34px"><svg viewBox="0 0 24 24"><path d="M9 18V6l10-2v11" fill="none" stroke="url(#bz)" stroke-width="2.6"/><ellipse cx="7" cy="18" rx="3.4" ry="2.6" fill="url(#bz)" stroke="#2a1c0a" stroke-width="1" stroke-linejoin="round"/><ellipse cx="17" cy="15" rx="3.4" ry="2.6" fill="url(#bz)" stroke="#2a1c0a" stroke-width="1" stroke-linejoin="round"/></svg></button><button class="rb big pl" data-t="Army plans" style="left:293px" aria-label="Army plans" data-tip="Army plans (not built yet)"><svg viewBox="0 0 40 36"><g fill="url(#bz)" stroke="#2a1c0a" stroke-width="1" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M6 30l2-14 8 2-2 12z"/><path d="M18 14h16v14H18z"/></g></svg></button><button class="rb big pl" data-t="Naval plans" style="left:340px" aria-label="Naval plans" data-tip="Naval plans (not built yet)"><svg viewBox="0 0 40 36"><g fill="none" stroke="url(#bz)" stroke-width="3" stroke-linecap="round"><circle cx="14" cy="6" r="2.6"/><path d="M14 9v20M8 14h12M5 22c1 6 5 8 9 8s8-2 9-8"/></g><path d="M22 14h14v14H22z" fill="url(#bz)" stroke="#2a1c0a" stroke-width="1" stroke-linejoin="round"/></svg></button><button class="rb big pl" data-t="Air plans" style="left:388px" aria-label="Air plans" data-tip="Air plans (not built yet)"><svg viewBox="0 0 40 36"><path d="M18 4l4 10 14 3-14 3-4 12-4-12L0 17l14-3z" fill="url(#bz)" stroke="#2a1c0a" stroke-width="1" stroke-linejoin="round"/></svg></button><button class="rb sm pl" data-t="Achievements" aria-label="Achievements" data-tip="Achievements (not built yet)" style="left:440px;top:57px"><svg viewBox="0 0 24 24"><path d="M6 3h12v5a6 6 0 01-12 0z" fill="url(#bz)" stroke="#2a1c0a" stroke-width="1" stroke-linejoin="round"/><path d="M6 5H2c0 4 2 6 5 6M18 5h4c0 4-2 6-5 6" fill="none" stroke="url(#bz)" stroke-width="2"/><path d="M11 14h2v4h4v3H7v-3h4z" fill="url(#bz)" stroke="#2a1c0a" stroke-width="1" stroke-linejoin="round"/></svg></button><div id="hglobe"><div class="wr"></div><div class="gb"></div></div><div id="hten" data-tip="World tension (not simulated yet)">0%</div><button id="bmenu" aria-label="Menu" title="Menu"><svg viewBox="0 0 14 14"><path d="M1 2.5h12M1 7h12M1 11.5h12" stroke="#d9b86a" stroke-width="2" stroke-linecap="round"/></svg></button><button class="rb sm hq pl" data-t="Help" style="top:36px" aria-label="Help" data-tip="Help (not built yet)">?</button><button class="rb sm hq pl" data-t="Notifications" style="top:64px" aria-label="Notifications" data-tip="Notifications (not built yet)">!</button></div></div>
  <div id="radio" role="group" aria-label="Radio">
   <div class="rdh"><div class="rdtabs" id="rdtabs"></div><button class="rdbtn" id="rdlist" title="Track list" aria-label="Track list" aria-expanded="false"><svg viewBox="0 0 14 14"><path d="M2 4.5h10L7 10z"/></svg></button></div>
   <div class="rdn"><b id="rdnow">Radio</b><em id="rdorg"></em></div>
@@ -1758,15 +1813,17 @@ function loop(ts){requestAnimationFrame(loop);stepCam(ts);stepClock(ts);
 /* ---------- in-game HUD: nation banner, department icons, resources; Barracks prototype ----------
    Everything economic here is a PLACEHOLDER (scaled from the real population in M.pop) until the real systems exist. */
 const IC={
- research:'<svg viewBox="0 0 24 24"><path d="M9 3h6M10 3v6.2L4.6 19a1.6 1.6 0 001.4 2.4h12a1.6 1.6 0 001.4-2.4L14 9.2V3"/><path d="M7.6 15h8.8"/><circle cx="11" cy="17.8" r=".7"/><circle cx="14.2" cy="12.4" r=".7"/></svg>',
- construction:'<svg viewBox="0 0 24 24"><path d="M5 21V4M3 21h6M5 4h15M20 4v6M5 8.5L14 4"/><path d="M17.5 10h5v3.2h-5z"/></svg>',
- production:'<svg viewBox="0 0 24 24"><path d="M3 21V10l6 4v-4l6 4V4h5v17z"/><path d="M8 21v-3M12 21v-3M16 21v-3"/></svg>',
- barracks:'<svg viewBox="0 0 24 24"><path d="M4 8l8-4.5L20 8M4 13l8-4.5L20 13M4 18l8-4.5L20 18"/></svg>',
- logistics:'<svg viewBox="0 0 24 24"><path d="M2 6h11v10H2zM13 9h4l4 4v3h-8"/><circle cx="7" cy="18" r="2"/><circle cx="17" cy="18" r="2"/></svg>',
- trade:'<svg viewBox="0 0 24 24"><path d="M4 8h14l-4-4M20 16H6l4 4"/></svg>',
- diplomacy:'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c-3.2 3-3.2 14 0 17M12 3.5c3.2 3 3.2 14 0 17"/></svg>',
- factions:'<svg viewBox="0 0 24 24"><path d="M12 3l7 3v5.5c0 4.7-3.2 8.2-7 9.5-3.8-1.3-7-4.8-7-9.5V6z"/><path d="M12 8.5l1.2 2.4 2.7.4-2 1.9.5 2.7-2.4-1.3-2.4 1.3.5-2.7-2-1.9 2.7-.4z"/></svg>'};
-const DEPT=[['diplomacy','Diplomacy (G)'],['factions','Factions (F)'],['research','Research (T)'],['construction','Construction (C)'],['production','Production (P)'],['barracks','Barracks (B)'],['logistics','Logistics'],['trade','Trade']];
+ diplomacy:'<svg viewBox="0 0 48 36"><g transform="rotate(-32 24 18)"><rect x="11" y="6" width="24" height="11" rx="2" fill="url(#bz)" stroke="#2a1c0a" stroke-width="1" stroke-linejoin="round"/><rect x="9" y="4" width="5" height="15" rx="1.5" fill="url(#bz)" stroke="#2a1c0a" stroke-width="1" stroke-linejoin="round"/><rect x="32" y="4" width="5" height="15" rx="1.5" fill="url(#bz)" stroke="#2a1c0a" stroke-width="1" stroke-linejoin="round"/><rect x="21.5" y="17" width="5" height="17" rx="2" fill="url(#bz)" stroke="#2a1c0a" stroke-width="1" stroke-linejoin="round"/></g><path d="M22 31h22v4H22z" fill="url(#bz)" stroke="#2a1c0a" stroke-width="1" stroke-linejoin="round"/></svg>',
+ intel:'<svg viewBox="0 0 48 36"><path d="M3 18C10 7 38 7 45 18 38 29 10 29 3 18z" fill="url(#bz)" stroke="#2a1c0a" stroke-width="1" stroke-linejoin="round"/><circle cx="24" cy="18" r="7.5" fill="#2a1f12" stroke="#1a1208"/><circle cx="24" cy="18" r="3.4" fill="url(#bz)" stroke="#2a1c0a" stroke-width="1" stroke-linejoin="round"/><path d="M24 29v5" stroke="#a98a55" stroke-width="2.4"/></svg>',
+ research:'<svg viewBox="0 0 48 36"><path d="M9 4h9v9l8 15a2.5 2.5 0 01-2.2 3.6H6.4A2.5 2.5 0 014.2 28L9 13z" fill="url(#bz)" stroke="#2a1c0a" stroke-width="1" stroke-linejoin="round"/><path d="M26 31V16l7 5v-5l7 5V8h5v23z" fill="url(#bz)" stroke="#2a1c0a" stroke-width="1" stroke-linejoin="round"/><path d="M3 34L45 3" stroke="#150f07" stroke-width="2.6"/></svg>',
+ production:'<svg viewBox="0 0 48 36"><rect x="5" y="14" width="38" height="19" fill="url(#bz)" stroke="#2a1c0a" stroke-width="1" stroke-linejoin="round"/><path d="M5 14h38M13 14V7M19 14V5M25 14V7M31 14V5M37 14V7" stroke="#2a1c0a" stroke-width="1.8" fill="none"/><path d="M9 34L40 9M9 9l31 25" stroke="#1a1208" stroke-width="3.4" fill="none"/><path d="M9 34L40 9M9 9l31 25" stroke="#a98a55" stroke-width="1.2" fill="none"/></svg>',
+ logistics:'<svg viewBox="0 0 48 36"><rect x="15" y="12" width="18" height="13" fill="url(#bz)" stroke="#2a1c0a" stroke-width="1" stroke-linejoin="round"/><path d="M24 12v13M15 18h18" stroke="#2a1c0a"/><path d="M9 15a15 11 0 0124-9" stroke="url(#bz)" stroke-width="4.2" fill="none"/><path d="M33 0l6 9-10 2z" fill="url(#bz)" stroke="#2a1c0a" stroke-width="1" stroke-linejoin="round"/><path d="M39 21a15 11 0 01-24 9" stroke="url(#bz)" stroke-width="4.2" fill="none"/><path d="M15 36l-6-9 10-2z" fill="url(#bz)" stroke="#2a1c0a" stroke-width="1" stroke-linejoin="round"/></svg>',
+ construction:'<svg viewBox="0 0 48 36"><path d="M17 19h28l-5 6h-8l3 7H21l3-7h-8l-5-5z" fill="url(#bz)" stroke="#2a1c0a" stroke-width="1" stroke-linejoin="round"/><path d="M8 3Q-3 17 8 31" stroke="url(#bz)" stroke-width="3.4" fill="none"/><path d="M8 3v28" stroke="#a98a55" stroke-width="1.3"/><path d="M9 13l16-3" stroke="#a98a55" stroke-width="2"/></svg>',
+ trade:'<svg viewBox="0 0 48 36"><circle cx="24" cy="18" r="9.5" fill="url(#bz)" stroke="#2a1c0a" stroke-width="1" stroke-linejoin="round"/><circle cx="24" cy="18" r="13.6" fill="none" stroke="url(#bz)" stroke-width="5" stroke-dasharray="5.4 5.2"/><circle cx="24" cy="18" r="4" fill="#1a1208"/></svg>',
+ barracks:'<svg viewBox="0 0 48 36"><path d="M4 21h40l-3 6H7z" fill="url(#bz)" stroke="#2a1c0a" stroke-width="1" stroke-linejoin="round"/><path d="M14 21l3-7h14l3 7z" fill="url(#bz)" stroke="#2a1c0a" stroke-width="1" stroke-linejoin="round"/><rect x="30" y="14.5" width="17" height="3.2" fill="url(#bz)" stroke="#2a1c0a" stroke-width="1" stroke-linejoin="round"/><path d="M24 36l-7-7h14z" fill="url(#bz)" stroke="#2a1c0a" stroke-width="1" stroke-linejoin="round"/></svg>',
+ designer:'<svg viewBox="0 0 48 36"><path d="M10 3h20l8 8v22H10z" fill="url(#bz)" stroke="#2a1c0a" stroke-width="1" stroke-linejoin="round"/><path d="M30 3v8h8" fill="none" stroke="#2a1c0a" stroke-width="1.4"/><path d="M33 9l6 6-19 20-7 1 1-7z" fill="#cdb27a" stroke="#1a1208"/><path d="M14 29l5 5" stroke="#1a1208" stroke-width="1.6"/></svg>',
+ factions:'<svg viewBox="0 0 48 36"><ellipse cx="17" cy="21" rx="14" ry="6" fill="url(#bz)" stroke="#2a1c0a" stroke-width="1" stroke-linejoin="round"/><path d="M4 21c0-11 26-13 26 0z" fill="url(#bz)" stroke="#2a1c0a" stroke-width="1" stroke-linejoin="round"/><path d="M4 22h26v3H4z" fill="url(#bz)" stroke="#2a1c0a" stroke-width="1" stroke-linejoin="round"/><circle cx="39" cy="9" r="4.2" fill="url(#bz)" stroke="#2a1c0a" stroke-width="1" stroke-linejoin="round"/><path d="M33 33h12l-2-13h-8z" fill="url(#bz)" stroke="#2a1c0a" stroke-width="1" stroke-linejoin="round"/><path d="M32 34h14" stroke="url(#bz)" stroke-width="3"/></svg>'};
+const DEPT=[['diplomacy','Diplomacy (G)'],['intel','Intelligence'],['research','Research (T)'],['production','Production (P)'],['logistics','Logistics'],['construction','Construction (C)'],['trade','Trade'],['barracks','Barracks (B)'],['designer','Division Designer'],['factions','Factions (F)']];
 const RES=[
  {k:'pp',n:'Political power',c:'#e7c872',ic:'<path d="M8 1.5l1.9 3.9 4.3.6-3.1 3 .7 4.3L8 11.2 4.2 13.3l.7-4.3-3.1-3 4.3-.6z"/>'},
  {k:'man',n:'Manpower',c:'#9ec0ff',ic:'<circle cx="8" cy="4.6" r="2.6"/><path d="M2.8 14c0-3 2.3-5 5.2-5s5.2 2 5.2 5z"/>'},
@@ -1804,16 +1861,22 @@ function ownedProvs(g){const cap=VPS.find(c=>c.k==2&&M.scn[scnI].own[c.p]==g),l=
  if(cap){const i=l.findIndex(v=>v.i==cap.p);if(i>0)l.unshift(l.splice(i,1)[0])}return l}
 function barState(g){const key=scnI+':'+g;if(BAR[key])return BAR[key];const pop=natPop(g)[0]*1000;return BAR[key]={pool:Math.round(pop*.055/100)*100,queue:[],tpl:'inf',n:1,to:-1,tab:'rd',cat:'ops',pri:{},edit:null,dep:false,decom:false}}
 function renderRes(){if(player<0)return;const e=E(),st=barState(player),res=st.queue.reduce((a,q)=>a+TPL.find(x=>x.id==q.tpl).men*q.n,0),T=eStats(e),sup=supply(e);prodDemand(e);
- $('hres').innerHTML=RES.map(r=>{let v,tip;
-  if(r.k=='pp'){v=fmtS(Math.floor(e.pp));tip=r.n+'\n'+Math.floor(e.pp).toLocaleString()+'  (+'+ppGain(e).toFixed(1)+' / day)'}
-  else if(r.k=='man'){v=fmtS(st.pool);tip=r.n+'\n'+st.pool.toLocaleString()+(res?'  ('+res.toLocaleString()+' in training)':'')}
-  else if(r.k=='civ'){v=T.free+'/'+T.civ;tip=r.n+'\n'+T.free+' free · '+T.used+' building · '+(T.civ-T.pool)+' consumer goods · '+T.civ+' total'}
-  else if(r.k=='mil'){v=T.milFree+'/'+T.mil;tip=r.n+'\n'+T.milFree+' free · '+T.milUsed+' on production lines · '+T.mil+' total'}
-  else{const d=e.dem[r.k]||0,sp=sup[r.k];v=sp>=100?fmtS(sp):String(Math.round(sp*10)/10);tip=r.n+'\nSupply '+sp+' / day'+(d?'  ·  need '+d.toFixed(1)+' ('+Math.round(100*Math.min(1,sp/d))+'% met)':'')}
-  return'<span class="rc" tabindex="0" data-tip="'+tip+'"><svg viewBox="0 0 16 16" style="color:'+r.c+'">'+r.ic+'</svg>'+v+'</span>'}).join('');
+ const SI={pp:'<svg viewBox="0 0 28 22"><path d="M14 1L2 7v2h24V7z" fill="#aaa08a"/><path d="M4 10h3v8H4zM9 10h3v8H9zM16 10h3v8h-3zM21 10h3v8h-3z" fill="#aaa08a"/><path d="M2 19h24v2H2z" fill="#aaa08a"/></svg>',stab:'<svg viewBox="0 0 28 22" fill="none" stroke="#9eb4c8" stroke-width="1.8" stroke-linecap="round"><path d="M14 2v17M8 19h12M4 5h20"/><path d="M4 5l-3 8h6zM24 5l-3 8h6z" fill="#9eb4c8" stroke-width="1"/></svg>',ws:'<svg viewBox="0 0 28 22"><path d="M3 15c0-5 4-8 8-8l3-3 5 4-3 3 2 4c-1 4-8 5-13 3z" fill="#a8845c"/><path d="M14 4l5 4" stroke="#6d5236" stroke-width="1.6"/></svg>',man:'<svg viewBox="0 0 28 22"><g fill="#9aa68a"><circle cx="8" cy="6" r="3"/><path d="M2 20c0-6 2-9 6-9s6 3 6 9z"/><circle cx="20" cy="6" r="3"/><path d="M14 20c0-6 2-9 6-9s6 3 6 9z"/><circle cx="14" cy="5" r="3"/><path d="M8.5 19c0-5 2-8 5.5-8s5.5 3 5.5 8z" fill="#b8c4a4"/></g></svg>',fac:'<svg viewBox="0 0 28 22"><path d="M2 20V9l5 3V9l5 3V4h4v16z" fill="#8f877a"/><path d="M16 20V8l4 2V6h4v14z" fill="#aaa08a"/></svg>',oil:'<svg viewBox="0 0 28 22"><rect x="3" y="4" width="10" height="14" rx="2" fill="#6a7466"/><rect x="14" y="4" width="10" height="14" rx="2" fill="#7f8a78"/><path d="M3 9h21M3 14h21" stroke="#1d211b"/><path d="M7 21l5-7 5 7z" fill="#5fb94f" transform="translate(-2 -1)"/><path d="M5 17l5-6 5 6z" fill="#5fb94f" transform="translate(-1 -1)"/></svg>',sup:'<svg viewBox="0 0 28 22"><path d="M2 8l12-5 12 5v11l-12 3-12-3z" fill="#6c5238"/><path d="M2 8l12 4 12-4M14 12v10" stroke="#2c2015" stroke-width="1.3" fill="none"/></svg>',conv:'<svg viewBox="0 0 28 22"><path d="M4 12l3-5h14l3 5-3 4H7z" fill="#8798ab"/><path d="M13 7V3h3v4" fill="#8798ab"/><path d="M1 18c3-2 4 2 7 0s4 2 7 0 4 2 7 0 3 1 5 0" stroke="#4a86c5" stroke-width="2" fill="none"/></svg>'};
+ let need=0,got=0;for(const r of RES){if(r.k=='pp'||r.k=='man'||r.k=='civ'||r.k=='mil')continue;const d=e.dem[r.k]||0;if(d){need+=d;got+=Math.min(d,sup[r.k])}}
+ const supp=need?Math.round(100*got/need):100,facT=T.civ+T.mil,facU=T.used+T.milUsed;
+ const resL=RES.filter(r=>!['pp','man','civ','mil'].includes(r.k)).map(r=>{const d=e.dem[r.k]||0,sp=sup[r.k];return r.n+': '+sp+' / day'+(d?'  (need '+d.toFixed(1)+', '+Math.round(100*Math.min(1,sp/d))+'% met)':'')}).join('\n');
+ const C=(ic,v,tip,o)=>{o=o||{};return'<span class="rc'+(o.g?' g':'')+(o.bar!=null?' bar':'')+'" tabindex="0" style="width:'+o.w+'px" data-tip="'+tip+'">'+SI[ic]+'<b>'+v+'</b>'+(o.bar!=null?'<span class="br"><u style="width:'+Math.round(100*clamp(o.bar,0,1))+'%"></u></span>':'')+'</span>'};
+ $('hres').innerHTML=C('pp',fmtS(Math.floor(e.pp)),'Political power\n'+Math.floor(e.pp).toLocaleString()+'  (+'+ppGain(e).toFixed(1)+' / day)',{w:64})
+  +C('stab','75%','Stability (placeholder, not simulated yet)',{w:68})
+  +C('ws','50%','War support (placeholder, not simulated yet)',{w:68})
+  +C('man',fmtS(st.pool),'Manpower\n'+st.pool.toLocaleString()+(res?'  ('+res.toLocaleString()+' in training)':''),{w:95})
+  +C('fac',facT,'Factories\n'+T.free+' civilian free · '+T.milFree+' military free\n'+T.used+' civilian building · '+T.milUsed+' on production lines · '+(T.civ-T.pool)+' consumer goods\n'+T.civ+' civilian · '+T.mil+' military',{w:69,bar:facT?facU/facT:0})
+  +C('oil',fmtS(sup.oil),'Resources\n'+resL,{w:70,g:1,bar:Math.min(1,(sup.oil||0)/Math.max(1,e.dem.oil||1))})
+  +C('sup',supp+'%','Supply\nShare of your resource demand that is met: '+supp+'%',{w:67,bar:supp/100})
+  +C('conv','0','Convoys (placeholder, not simulated yet)',{w:71,bar:0});
  const bd=document.querySelector('.hi[data-d="barracks"] .bd');if(bd){bd.textContent=st.queue.length;bd.style.display=st.queue.length?'':'none'}}
 function renderHud(){const h=$('hnat');$('hudr').classList.toggle('nopl',player<0);if(player<0){h.classList.add('hide');openBar(false);closeDW();return}
- const m=M.groups[player];h.classList.remove('hide');$('hban').innerHTML=bannerSVG(m.k,m.c)+'<span class="nm">'+m.n+'</span>';renderRes();if(!$('bar').classList.contains('hide'))renderBar()}
+ const m=M.groups[player];h.classList.remove('hide');$('hban').innerHTML='<div class="fl">'+flagSVG(m.k,m.c)+'</div><i style="left:3px;top:3px"></i><i style="right:3px;top:3px"></i><i style="left:3px;bottom:3px"></i><i style="right:3px;bottom:3px"></i><span class="nm">'+m.n+'</span>';renderRes();if(!$('bar').classList.contains('hide'))renderBar()}
 function openBar(on){const w=$('bar'),open=on===undefined?w.classList.contains('hide'):on,b=document.querySelector('.hi[data-d="barracks"]');w.classList.toggle('hide',!open);document.body.classList.toggle('bdock',open);if(b)b.classList.toggle('on',open);if(open){closeDW();renderBar()}}
 const closeBar=()=>openBar(false);
 function locate(pi,uid,tile){const u=uid?UNITS.find(x=>x.id==uid):null,v=PV[pi];if(!v||tw)return;closeBar();if(u){selU=[u];selP=-1;selT=-1}else{selU=[];selP=pi;selT=tile!=null?tile:v.tiles[0]}info();dirty=true;const cx=u?u.ax:tile!=null?P[tile].cx:wx(v.lx),cy=u?u.ay:tile!=null?P[tile].cy:wy(v.ly);tween(()=>({cx,cy,z:Math.max(Zf*3,Z)}),900,()=>{clampView()})}
@@ -1859,7 +1922,7 @@ function renderBar(){const g=player;if(g<0)return;const st=barState(g),own=owned
  $('bartpl').innerHTML=hdr+R}
 function initHud(){
  $('hdept').innerHTML=DEPT.map(([d,n])=>'<button class="hi" data-d="'+d+'" data-tip="'+n+'" aria-label="'+n+'">'+IC[d]+(d=='barracks'?'<i class="bd" style="display:none"></i>':'')+'</button>').join('');
- $('hdept').onclick=e=>{const b=e.target.closest('.hi');if(!b||player<0)return;const d=b.dataset.d;if(d=='barracks'){closeDW();openBar()}else if(DEPTK[d]){openDW(DEPTK[d])}else{closeBar();closeDW();toast(b.dataset.tip+' — not built yet')}};
+ $('hdept').onclick=e=>{const b=e.target.closest('.hi');if(!b||player<0)return;const d=b.dataset.d;if(d=='barracks'||d=='designer'){closeDW();openBar()}else if(DEPTK[d]){openDW(DEPTK[d])}else{closeBar();closeDW();toast(b.dataset.tip+' — not built yet')}};
  $('barx').onclick=closeBar;
  $('bar').addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(!b||player<0)return;const g=player,st=barState(g),a=b.dataset.act;
   if(a=='rcat')st.cat=b.dataset.id;else if(a=='rpri')st.pri[b.dataset.id]=+b.dataset.v;
@@ -1964,7 +2027,7 @@ for(const ev of['keydown','keyup'])addEventListener(ev,e=>{if(HOME&&$('mp').clas
 const MP={on:false,role:null,started:false,code:'',peer:null,conns:new Map(),host:null,name:'',players:[],scn:0,lastUV:-1,lastSend:0};
 function resetGame(){MOVING=0;MOVEA=1;for(const k in BAR)delete BAR[k];GT=0;gacc=0;glast=0;gpaused=true;gspeed=3;const m=M.scn[scnI].date.match(/(\d+)\s+(\w+)\s+(\d+)/);if(m){const mi=MN.indexOf(m[2]);if(mi>=0)G0=Date.UTC(+m[3],mi,+m[1])}sysReset();renderClock()}
 function renderClock(){const t=new Date(G0+GT*TICK_H*36e5),sp=$('gspd');
- $('gdate').textContent=t.getUTCDate()+' '+MN[t.getUTCMonth()]+' '+t.getUTCFullYear();
+ $('gdate').textContent=t.getUTCDate()+' '+MN[t.getUTCMonth()].slice(0,3)+', '+t.getUTCFullYear();
  $('gclk').textContent=String(t.getUTCHours()).padStart(2,'0')+':'+String(t.getUTCMinutes()).padStart(2,'0');
  sp.classList.toggle('paused',gpaused);const pp=$('gpp'),ic=gpaused?ICO_PLAY:ICO_PAUSE;if(pp.dataset.i!=ic){pp.innerHTML=ic;pp.dataset.i=ic}
  sp.querySelectorAll('.sp').forEach((b,i)=>b.classList.toggle('on',i<gspeed))}
@@ -1982,7 +2045,12 @@ function gameTick(){moveUnits();orderTick();frontWatch();if(GT%TPD===0){sysDay()
  if(done){renderRes();if(!$('bar').classList.contains('hide'))renderBar()}else refreshQueue()}
 function refreshQueue(){if(player<0||$('bar').classList.contains('hide'))return;const st=barState(player),rows=$('bar').querySelectorAll('.qi');if(rows.length!=st.queue.length)return;
  st.queue.forEach((q,i)=>{const r=rows[i];r.querySelector('.qs').textContent=Math.ceil(q.left)+' days left';r.querySelector('.pg i').style.width=Math.round(100*(1-q.left/q.total))+'%'})}
-$('gspd').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.id=='gpp')toggleClock();else setSpeed(+b.dataset.s);b.blur()});
+$('gspd').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.id=='gpp')toggleClock();else if(b.id=='gslow')setSpeed(gspeed-1);else if(b.id=='gfast')setSpeed(gspeed+1);else setSpeed(+b.dataset.s);b.blur()});
+/* alert buttons, plans and help buttons in the top bar: open the matching window, or say it is not built yet */
+$('hal').addEventListener('click',e=>{const b=e.target.closest('.al');if(!b||player<0||state!='game')return;const g=b.dataset.go;if(g)hotWin(g);else{closeBar();closeDW();toast(b.dataset.tip+' — not built yet')}});
+$('hudr').addEventListener('click',e=>{const b=e.target.closest('.rb');if(!b||state!='game')return;toast(b.dataset.t+' — not built yet');b.blur()});
+function hudScale(){const w=innerWidth,wide=w>=1480,sc=wide?Math.min(1,w/1910):Math.min(1,w/1290);document.documentElement.style.setProperty('--hs',sc.toFixed(4));document.getElementById('hud').classList.toggle('hud-nomid',!wide)}
+addEventListener('resize',hudScale);hudScale();
 renderClock();
 /* ---------- generals, armies and front lines ----------
    Select your divisions -> a + button appears (bottom centre) -> click or right-click it to create an army (it starts with NO general) -> click the army's portrait to appoint, swap or remove its general.
