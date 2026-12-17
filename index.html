@@ -1144,7 +1144,7 @@ function drawVint(){if(T<.004)return;const xl=-EXT*T;
 const GFX={sea:null,shade:null,snow:null};let GFXON=true;
 (function(){for(const [k,f] of [['sea','gfx/sea.jpg'],['shade','gfx/shade.jpg'],['snow','gfx/snow.jpg']]){const im=new Image();im.onload=()=>{GFX[k]=im;layers={};dirty=true;for(const t of THL)thumb(t[0],t[1],true)};im.src=f}})();
 /* ---------- close-zoom terrain textures: 256px tiles, laid over each tile by its terrain type in 'overlay' blend (neutral grey = no change) ---------- */
-let TXP=null,TXS=null;const TXN=256,TXW=4,TXA=[.5,.65,.5,.75,.55,.5,.55];
+let TXP=null,TXS=null;const TXN=256,TXW=4,TXA=[.5,.5,.5,.75,.55,.5,.55];
 function tNoise(n,seed,g0,gm){const r=rng(seed),o=new Float32Array(n*n);let amp=1,tot=0;
  for(let g=g0;g<=gm;g*=2){const v=new Float32Array(g*g);for(let i=0;i<v.length;i++)v[i]=r();
   for(let y=0;y<n;y++){const fy=y*g/n,y0=fy|0,ty=fy-y0,sy=ty*ty*(3-2*ty),y1=(y0+1)%g;for(let x=0;x<n;x++){const fx=x*g/n,x0=fx|0,tx=fx-x0,sx=tx*tx*(3-2*tx),x1=(x0+1)%g;
@@ -1163,10 +1163,10 @@ function makeTex(){const N=TXN,R=rng(1939),cl=v=>v<0?0:v>255?255:v;
     g.strokeStyle='rgba(30,22,10,.5)';g.lineWidth=.7;g.strokeRect(-w/2,-h/2,w,h);g.restore()})}
   const d=g.getImageData(0,0,N,N),a=d.data;for(let i=0;i<N*N;i++){const q=(nz[i]-.5)*46;a[i*4]=cl(a[i*4]+q);a[i*4+1]=cl(a[i*4+1]+q);a[i*4+2]=cl(a[i*4+2]+q)}g.putImageData(d,0,0);return c})();
  // forest: crowded tree crowns lit from the north-west
- const forest=(()=>{const c=mkCv(),g=c.getContext('2d');g.fillStyle='#3c3c3c';g.fillRect(0,0,N,N);
-  for(let k=0;k<900;k++){const x=R()*N,y=R()*N,r=2.6+R()*3.4;
-   wrapDraw(g,x,y,r+3,(X,Y)=>{g.fillStyle='rgba(0,0,0,.35)';g.beginPath();g.arc(X+r*.35,Y+r*.4,r*1.02,0,7);g.fill();
-    const gr=g.createRadialGradient(X-r*.35,Y-r*.4,r*.1,X,Y,r);gr.addColorStop(0,'#e4e4e4');gr.addColorStop(.5,'#a0a0a0');gr.addColorStop(1,'#707070');g.fillStyle=gr;g.beginPath();g.arc(X,Y,r,0,7);g.fill()})}
+ const forest=(()=>{const c=mkCv(),g=c.getContext('2d');g.fillStyle='#484848';g.fillRect(0,0,N,N);
+  for(let k=0;k<1250;k++){const x=R()*N,y=R()*N,r=2.2+R()*2.8;
+   wrapDraw(g,x,y,r+3,(X,Y)=>{g.fillStyle='rgba(0,0,0,.26)';g.beginPath();g.arc(X+r*.35,Y+r*.4,r*1.02,0,7);g.fill();
+    const gr=g.createRadialGradient(X-r*.35,Y-r*.4,r*.1,X,Y,r);gr.addColorStop(0,'#c4c4c4');gr.addColorStop(.5,'#9a9a9a');gr.addColorStop(1,'#7a7a7a');g.fillStyle=gr;g.beginPath();g.arc(X,Y,r,0,7);g.fill()})}
   return c})();
  // hills: rolling grass, soft lit swells
  const hh=tNoise(N,5,4,64),hills=toCanvas(lit(hh,150));
