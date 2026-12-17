@@ -782,6 +782,66 @@ body.ab #toast{bottom:150px}body.fm #toast{bottom:246px}
 
 #hudr .rb.pl{z-index:1}
 #hudr .tm{z-index:1}
+/* ---- Politics window (HOI4 countrypoliticsview.gui, 550 px wide, positions are the game's own) ---- */
+#pol{position:fixed;left:calc(-6px*var(--hs,1));top:calc(78px*var(--hs,1));width:550px;height:calc((100vh - 78px*var(--hs,1))/var(--hs,1));transform:scale(var(--hs,1));transform-origin:0 0;z-index:7;background:#15140f url(gfx/hoi/tiled_plain_bg.png) 0 0/95px 95px;overflow:hidden;user-select:none;-webkit-user-select:none;transition:opacity .18s,transform .18s,visibility .18s;box-shadow:12px 0 44px rgba(0,0,0,.55);color:#e8e1cb;font-family:var(--f-head)}
+#pol.hide{transform:translateX(-40px) scale(var(--hs,1))}
+#pol .p_pg,#pol .p_pt{position:absolute}
+#pol .p_pt{white-space:nowrap;text-shadow:0 1px 2px #000;line-height:1}
+#pol .p_pc{text-align:center}
+#pol .p_hd{background:#26241d url(gfx/hoi/header_bg.png) no-repeat}
+#pol .p_vw{background:#14130f url(gfx/hoi/pol_view_bg.png) no-repeat}
+#pol .p_lf{background:url(gfx/hoi/pol_leader_frame.png) no-repeat;pointer-events:none}
+#pol .p_lp{background:#222 url(gfx/hoi/leader_unknown.png) center/cover no-repeat}
+#pol .p_gb{background:url(gfx/hoi/pol_goal_bg.png) no-repeat}
+#pol .p_ga{background:url(gfx/hoi/add_national_goal_button.png) 0 0/auto 100% no-repeat;cursor:pointer}
+#pol .p_ga:hover{background-position:-259px 0}
+#pol .p_gi{background:url(gfx/hoi/goal_unknown.png) center no-repeat;pointer-events:none}
+#pol .p_gp{background:url(gfx/hoi/pol_goal_progress_bg.png);pointer-events:none}
+#pol .p_gf{background:url(gfx/hoi/pol_goal_progress_frame.png) no-repeat;pointer-events:none}
+#pol .p_sp{box-sizing:border-box;background:center/contain no-repeat;}
+#pol .p_sp[data-tip]{cursor:default}
+#pol .p_nf{display:flex;align-items:center;justify-content:center;font:600 22px var(--f-head);color:#9d9680;border:1px solid #4b4535;background:#1d1b15}
+#pol .p_fs{background:url(gfx/hoi/pol_factions_strip.png) 0 0/auto 100% no-repeat}
+#pol .p_fb{background:url(gfx/hoi/factions_button.png) 0 0/auto 100% no-repeat;cursor:pointer}
+#pol .p_fb:hover{filter:brightness(1.18)}
+#pol .p_fl{background:center/contain no-repeat;pointer-events:none}
+#pol .p_ib{background:url(gfx/hoi/icon_button_32x32.png) 0 0/auto 100% no-repeat;cursor:pointer}
+#pol .p_ib:hover{background-position:-32px 0}
+#pol .p_ibi{background:url(gfx/hoi/relation_join_faction.png) center no-repeat;pointer-events:none}
+#pol .p_pv{pointer-events:none}
+#pol .p_pv svg{display:block}
+#pol .p_po{background:url(gfx/hoi/pol_piechart_overlay_63x63.png) no-repeat;pointer-events:none}
+#pol .p_pl{background:url(gfx/hoi/leading_pol_party_bg.png) no-repeat}
+#pol .p_pq{background:url(gfx/hoi/pol_party_colour_bg.png) no-repeat}
+#pol .p_pk{position:absolute;border:1px solid rgba(0,0,0,.65)}
+#pol .p_bt{background:url(gfx/hoi/main_screens_bottom.png) 0 0/100% 100% no-repeat;pointer-events:none}
+#pol .p_gv{background:url(gfx/hoi/government_button.png) 0 0/100% 100% no-repeat;cursor:pointer}
+#pol .p_gv:hover{filter:brightness(1.22)}
+#pol .p_gv.p_off{filter:saturate(.4) brightness(.8)}
+#pol .p_i1{background:url(gfx/hoi/icon_occupied_territories.png) no-repeat;pointer-events:none}
+#pol .p_i2{background:url(gfx/hoi/icon_exiled_governments.png) no-repeat;pointer-events:none}
+#pol .p_i3{background:url(gfx/hoi/icon_manage_subjects.png) no-repeat;pointer-events:none}
+#pol .p_id{background:#17160f url(gfx/hoi/tiled_window_1b_border.png) 0 0/95px 95px;overflow-y:auto;overflow-x:hidden;scrollbar-width:thin;scrollbar-color:#5b5236 #15140f}
+#pol .p_ch{background:url(gfx/hoi/category_header.png) no-repeat}
+#pol .p_ci{background:url(gfx/hoi/idea_categories.png) no-repeat}
+#pol .p_pi{position:absolute;width:53px;height:53px;background:center/contain no-repeat}
+#pol .p_pi.p_ad{background-image:url(gfx/hoi/add_pol_idea_button.png);cursor:pointer;opacity:.9}
+#pol .p_pi.p_ad:hover{opacity:1;filter:brightness(1.25)}
+#pol .p_pi.p_fl2{box-sizing:border-box;display:flex;align-items:center;justify-content:center;font:600 18px var(--f-head);color:#b5ab8a;background:#24211a;border:1px solid #5b5236}
+#pol .p_cx{background:url(gfx/hoi/closebutton.png) no-repeat;cursor:pointer}
+#pol .p_cx:hover{filter:brightness(1.3)}
+#pol .p_ru{background:url(gfx/hoi/rules_sum_icon.png) no-repeat;pointer-events:none}
+#pol [data-tip]{position:absolute}
+#pol [data-tip]:hover::after{white-space:pre;font-size:11.5px;transform:none;left:0;top:calc(100% + 4px)}
+body.pdock #toast{left:calc(50vw + 275px)}
+
+#hban[data-tip]:hover::after{left:0;transform:none;top:calc(100% + 4px)}
+#pol.p_noart .p_cx{background:#2a2519;border:1px solid #5b5236;box-sizing:border-box}
+#pol.p_noart .p_cx::before{content:"\00d7";display:block;text-align:center;font:600 26px/30px var(--f-head);color:#e6dfc8}
+#pol.p_noart .p_pi,#pol.p_noart .p_sp,#pol.p_noart .p_gv,#pol.p_noart .p_fb,#pol.p_noart .p_ga,#pol.p_noart .p_ch{box-sizing:border-box;background-color:#1d1b15;border:1px solid #4b4535}
+#pol.p_noart .p_ga{background-color:#2a241b}
+#pol.p_noart .p_pi.p_ad::before{content:"+";display:block;text-align:center;font:500 28px/51px var(--f-head);color:#9d9680}
+#pol.p_noart [data-i]::before{content:attr(data-i);display:flex;align-items:center;justify-content:center;height:100%;font:600 18px var(--f-head);color:#b5ab8a}
 </style></head><body>
 <canvas id="c"></canvas>
 <div id="hud" class="hide">
@@ -1079,10 +1139,12 @@ else{new MutationObserver(sync).observe(home,{attributes:true,attributeFilter:['
 window.__hb={seek,get t(){return vt},stop,start,frame:dt=>{step(dt);draw()},step:dt=>step(dt),draw,count:()=>[Math.ceil(NG(0)),Math.ceil(NS(0))]};
 })();
 </script>
+<div id="pol" class="hide" role="dialog" aria-label="Politics"></div>
 <script src="vendor/peerjs.min.js"></script>
 <script src="map-data.js"></script>
 <script src="data-systems.js"></script>
 <script src="data-hoi4-diplomacy.js"></script>
+<script src="data-hoi4-politics.js"></script>
 <script>
 (()=>{
 const NAME='INVICTA EUROPA';
@@ -1795,8 +1857,8 @@ $('zi').onclick=()=>zoomBy(CW/2,CH/2,Math.log(1.4));$('zo').onclick=()=>zoomBy(C
 $('bmenu').onclick=()=>{if(MP.on){if(!confirm('Leave the online game and go back to the title screen?'))return;mpLeave();return}toMenu()};$('begin').onclick=begin;
 addEventListener('keydown',e=>{const k=e.key.toLowerCase();
  if((e.code=='Space'||e.key==' ')&&state=='game'&&!/^(INPUT|SELECT|TEXTAREA)$/.test(e.target.tagName||'')&&!e.ctrlKey&&!e.metaKey&&!e.altKey){e.preventDefault();if(!e.repeat)toggleClock();return}
- if(state=='game'){if(k=='escape'&&!$('gmenu').classList.contains('hide')){closeGenMenu();return}if(k=='escape'&&cMode){endCMode();return}if(k=='escape'&&fMode){endFront(true);return}if(k=='z'&&!e.ctrlKey&&!e.metaKey&&!e.altKey&&!e.repeat&&!/^(INPUT|SELECT|TEXTAREA)$/.test(e.target.tagName||'')){e.preventDefault();startFront();return}
-  if(!e.ctrlKey&&!e.metaKey&&!e.altKey&&!e.repeat&&player>=0&&!fMode&&!/^(INPUT|SELECT|TEXTAREA)$/.test(e.target.tagName||'')){const hk=k=='b'?'bar':DWKEY[k];if(hk){e.preventDefault();hotWin(hk);return}}
+ if(state=='game'){if(k=='escape'&&polOpen()){closePol();return}if(k=='escape'&&!$('gmenu').classList.contains('hide')){closeGenMenu();return}if(k=='escape'&&cMode){endCMode();return}if(k=='escape'&&fMode){endFront(true);return}if(k=='z'&&!e.ctrlKey&&!e.metaKey&&!e.altKey&&!e.repeat&&!/^(INPUT|SELECT|TEXTAREA)$/.test(e.target.tagName||'')){e.preventDefault();startFront();return}
+  if(!e.ctrlKey&&!e.metaKey&&!e.altKey&&!e.repeat&&player>=0&&!fMode&&!/^(INPUT|SELECT|TEXTAREA)$/.test(e.target.tagName||'')){const hk=k=='b'?'bar':k=='q'?'pol':DWKEY[k];if(hk){e.preventDefault();hotWin(hk);return}}
   if(k=='escape'&&cMode&&DW.kind=='con'&&!$('dw').classList.contains('hide')){endCMode();return}
   if(k=='escape'&&DW.kind!==null&&!$('dw').classList.contains('hide')){closeDW();return}
   if(k=='escape'&&!$('bar').classList.contains('hide')){closeBar();return}if(e.target.closest&&(e.target.closest('#bar')||e.target.closest('#dw')))return}
@@ -1875,9 +1937,9 @@ function renderRes(){if(player<0)return;const e=E(),st=barState(player),res=st.q
   +C('sup',supp+'%','Supply\nShare of your resource demand that is met: '+supp+'%',{w:67,bar:supp/100})
   +C('conv','0','Convoys (placeholder, not simulated yet)',{w:71,bar:0});
  const bd=document.querySelector('.hi[data-d="barracks"] .bd');if(bd){bd.textContent=st.queue.length;bd.style.display=st.queue.length?'':'none'}}
-function renderHud(){const h=$('hnat');$('hudr').classList.toggle('nopl',player<0);if(player<0){h.classList.add('hide');openBar(false);closeDW();return}
+function renderHud(){const h=$('hnat');$('hudr').classList.toggle('nopl',player<0);if(player<0){h.classList.add('hide');openBar(false);closeDW();closePol();return}
  const m=M.groups[player];h.classList.remove('hide');$('hban').innerHTML='<div class="fl">'+flagSVG(m.k,m.c)+'</div><i style="left:3px;top:3px"></i><i style="right:3px;top:3px"></i><i style="left:3px;bottom:3px"></i><i style="right:3px;bottom:3px"></i><span class="nm">'+m.n+'</span>';renderRes();if(!$('bar').classList.contains('hide'))renderBar()}
-function openBar(on){const w=$('bar'),open=on===undefined?w.classList.contains('hide'):on,b=document.querySelector('.hi[data-d="barracks"]');w.classList.toggle('hide',!open);document.body.classList.toggle('bdock',open);if(b)b.classList.toggle('on',open);if(open){closeDW();renderBar()}}
+function openBar(on){const w=$('bar'),open=on===undefined?w.classList.contains('hide'):on,b=document.querySelector('.hi[data-d="barracks"]');w.classList.toggle('hide',!open);document.body.classList.toggle('bdock',open);if(b)b.classList.toggle('on',open);if(open){closeDW();closePol();renderBar()}}
 const closeBar=()=>openBar(false);
 function locate(pi,uid,tile){const u=uid?UNITS.find(x=>x.id==uid):null,v=PV[pi];if(!v||tw)return;closeBar();if(u){selU=[u];selP=-1;selT=-1}else{selU=[];selP=pi;selT=tile!=null?tile:v.tiles[0]}info();dirty=true;const cx=u?u.ax:tile!=null?P[tile].cx:wx(v.lx),cy=u?u.ay:tile!=null?P[tile].cy:wy(v.ly);tween(()=>({cx,cy,z:Math.max(Zf*3,Z)}),900,()=>{clampView()})}
 const TORD=['inf','arm','mot','mtn','cav','mar','par','gar'],TDE={inf:'Infanterie-Division',arm:'Panzer-Division',mot:'Infanterie-Division (mot.)',mtn:'Gebirgs-Division',cav:'Kavallerie-Division',mar:'Marine-Division',par:'Fallschirmjäger-Division',gar:'Sicherungs-Division'};
@@ -3280,11 +3342,86 @@ const DWT={dip:['Diplomacy','Relations, wars and diplomatic actions'],fac:['Fact
 const DWKEY={g:'dip',f:'fac',c:'con',p:'prod',t:'res'};
 function openDW(kind,on){const w=$('dw'),open=on===undefined?(DW.kind!==kind||w.classList.contains('hide')):on;
  if(cMode)endCMode(true);
- if(open){if(DW.kind!==kind)DW.q='';closeBar();DW.kind=kind;w.classList.remove('hide')}else{DW.kind=null;w.classList.add('hide')}
+ if(open){if(DW.kind!==kind)DW.q='';closeBar();closePol();DW.kind=kind;w.classList.remove('hide')}else{DW.kind=null;w.classList.add('hide')}
  syncDept();if(open)renderDW()}
 const closeDW=()=>{const a=document.activeElement,w=$('dw');if(a&&a!==document.body&&w&&w.contains(a))a.blur();openDW(null,false)};
 function syncDept(){const vis=DW.kind&&!$('dw').classList.contains('hide');document.body.classList.toggle('cdock',!!vis&&DW.kind=='con');document.querySelectorAll('#hdept .hi').forEach(b=>{const k=DEPTK[b.dataset.d];if(k)b.classList.toggle('on',!!vis&&DW.kind===k)})}
-function hotWin(kind){if(kind=='bar'){closeDW();openBar();return}openDW(kind)}
+function hotWin(kind){if(kind=='pol'){openPol();return}if(kind=='bar'){closeDW();openBar();return}openDW(kind)}
+/* ---- Politics window: HOI4's countrypoliticsview.gui (positions, sizes and the three idea groups come from the game files; people, parties and ideas from data-hoi4-politics.js) ---- */
+const POL_ORDER=['democratic','communism','fascism','neutrality'],POL_LOC={democratic:'Democratic',fascism:'Fascist',communism:'Communist',neutrality:'Non-Aligned'},POL_STRIP={fascism:0,communism:1,democratic:2,neutrality:3};
+const POL_CATS=[{n:'Laws & Government',ic:1,slots:['mobilization_laws','trade_laws','economy','political_advisor','political_advisor','political_advisor']},
+ {n:'Research & Production',ic:3,slots:['tank_manufacturer','naval_manufacturer','aircraft_manufacturer','materiel_manufacturer','industrial_concern','theorist']},
+ {n:'Military Staff',ic:4,slots:['army_chief','navy_chief','air_chief','high_command','high_command','high_command']}];
+const POL_IMG='gfx/hoi/',POL_TXT='font:500 18px/20px var(--f-head);color:#e6dfc8;';
+const polSlotTip=s=>s.replace(/_/g,' ').replace(/^./,c=>c.toUpperCase());
+const polInit=n=>oesc(String(n).replace(/[^A-Za-z]/g,'').slice(0,2));
+/* one absolutely placed element: class, x, y, w, h, inner html, extra css, extra attributes */
+const polE=(c,x,y,w,h,inner,css,at)=>'<div class="'+c+'" style="left:'+x+'px;top:'+y+'px;'+(w!=null?'width:'+w+'px;':'')+(h!=null?'height:'+h+'px;':'')+(css||'')+'"'+(at||'')+'>'+(inner||'')+'</div>';
+const polT=(x,y,txt,css,w,h)=>polE('p_pt',x,y,w,h,txt,css);
+const polImg=f=>'background-image:url('+POL_IMG+encodeURI(f)+'.png);';
+function polData(g){const t=(window.HOI4POL||{})[gk(g)];if(!t)return null;const id=String(M.scn[scnI].id);return t[id]||t['1939']||null}
+function polPie(pop){const tot=POL_ORDER.reduce((a,k)=>a+(pop[k]||0),0)||1,R=27;let a0=-Math.PI/2,o='';
+ for(const k of POL_ORDER){const v=(pop[k]||0)/tot;if(v<=0)continue;const c=IDEO(k).c;
+  if(v>=.9999){o+='<circle cx="27" cy="27" r="27" fill="'+c+'"/>';break}
+  const a1=a0+v*2*Math.PI,x0=27+R*Math.cos(a0),y0=27+R*Math.sin(a0),x1=27+R*Math.cos(a1),y1=27+R*Math.sin(a1);
+  o+='<path d="M27 27L'+x0.toFixed(2)+' '+y0.toFixed(2)+'A27 27 0 '+(v>.5?1:0)+' 1 '+x1.toFixed(2)+' '+y1.toFixed(2)+'Z" fill="'+c+'" stroke="#0b0a08" stroke-width=".8"/>';a0=a1}
+ return'<svg width="54" height="54" viewBox="0 0 54 54">'+o+'</svg>'}
+function polSlotFill(cat,ideas){const by={},used={};for(const i of ideas)(by[i.cat]=by[i.cat]||[]).push(i);
+ return cat.slots.map(s=>{const l=by[s]||[],k=used[s]||0;used[s]=k+1;const multi=cat.slots.filter(x=>x==s).length>1;return multi?l[k]:(k==0?l[l.length-1]:undefined)})}
+function polIdea(i,slot,x,y){if(!i)return polE('p_pi p_ad',x,y,null,null,'','',' data-act="add" data-tip="'+oesc(polSlotTip(slot))+'\nEmpty slot"');
+ const t=' data-tip="'+oesc(i.name)+'"';
+ return i.ok?polE('p_pi',x,y,null,null,'',polImg(i.spr),t+' data-i="'+polInit(i.name)+'"'):polE('p_pi p_fl2',x,y,null,null,polInit(i.name),'',t)}
+function renderPol(){const w=$('pol');if(!w||player<0)return;const old=w.querySelector('.p_id'),st=old?old.scrollTop:0,d=polData(player),rid=ideoOf(player),s=S();
+ const pop=d&&d.ruling==rid?d.pop:parties(player),names=(d&&d.parties)||{},pn=k=>names[k]||(IDEO(k).n+' Party');
+ const ld=d&&d.leader,ideas=(d&&d.ideas)||[],fi=s.facOf[player],F=fi>=0?s.facs[fi]:null;let h='';
+ h+=polE('p_pg p_hd',5,7,543,41)+polT(45,10,'POLITICS','font:500 30px/1 var(--f-head);letter-spacing:.05em;color:#e6dfc8;');
+ h+=polE('p_pg p_ru',460,7,34,40)+polE('p_pg p_cx',508,9,32,33,'','',' data-act="close" data-tip="Close (Esc)"');
+ h+=polE('p_pg p_vw',0,44,550,344);
+ /* leader */
+ h+=polE('p_pg p_lp',18,58,156,210,'',ld&&ld.ok&&ld.portrait?polImg(ld.portrait):'')+polE('p_pg p_lf',10,44,172,258);
+ h+=polT(18,270,'<span style="display:block;line-height:24px">'+oesc(ld?ld.name:pn(rid))+'</span>','font:500 '+((ld?ld.name:pn(rid)).length>22?14:17)+'px/24px var(--f-head);color:#ece5d0;text-align:center;overflow:hidden;text-overflow:ellipsis;',155,24);
+ /* national focus: this game has no focus trees yet, so the plate stays empty */
+ h+=polE('p_pg p_gb',179,48,359,95)+polE('p_pg p_ga',279,55,259,83,'','',' data-act="goal" data-tip="Select a National Focus"')+polE('p_pg p_gi',179,58,94,76);
+ h+=polT(307,79,'National Focus',POL_TXT+'text-align:center;',200,20)+polE('p_pg p_gp',291,120,237,18)+polE('p_pg p_gf',290,120,239,18);
+ /* national spirit */
+ h+=polT(191,150,'National Spirit','font:500 16px/20px var(--f-head);letter-spacing:.04em;color:#e6dfc8;');
+ ideas.filter(i=>i.cat=='country').slice(0,6).forEach((i,n)=>{const t=' data-tip="'+oesc(i.name)+'"';
+  h+=i.ok?polE('p_pg p_sp',181+n*59,171,59,68,'',polImg(i.spr),t+' data-i="'+polInit(i.name)+'"'):polE('p_pg p_sp p_nf',181+n*59,171,59,68,polInit(i.name),'',t)});
+ /* faction */
+ if(F){const lg=F.n=='Axis'?'faction_logo_axis_miniature':F.n=='Allies'?'faction_icon_allies_miniature':F.n=='Comintern'?'faction_logo_comintern_miniature':'faction_logo_generic_miniature';
+  h+=polE('p_pg p_fb',179,242,191,57,'','',' data-act="fac" data-tip="Open your faction"')+polE('p_pg p_fl',191,254,32,32,'',polImg(lg))+polT(228,262,oesc(F.n),POL_TXT+'overflow:hidden;text-overflow:ellipsis;',138,20)}
+ else h+=polE('p_pg p_fb',179,242,191,57,'','background-position:-191px 0;',' data-act="fac" data-tip="Create or join a faction"')+polT(228,262,'Create Faction',POL_TXT);
+ h+=polE('p_pg p_ib',368,254,32,32,'','',' data-act="fac" data-tip="View factions"')+polE('p_pg p_ibi',369,256,28,28);
+ /* ruling party, elections, pie chart and party list */
+ h+=polE('p_pg p_fs',19,305,66,68,'','background-position:'+(-66*(POL_STRIP[rid]||0))+'px 0;');
+ h+=polT(97,312,POL_LOC[rid]||IDEO(rid).n,'font:500 19px/22px var(--f-head);color:#e6dfc8;')+polT(97,338,(d?d.elections=='yes':rid=='democratic')?'Elections every 4 years.':'No Elections','font:400 16px/32px var(--f-head);color:#cfc8b0;');
+ h+=polE('p_pg p_pv',271,310,54,54,polPie(pop))+polE('p_pg p_po',267,305,63,63);
+ POL_ORDER.filter(k=>pop[k]>0||k==rid).forEach((k,n)=>{const y=303+n*18,lead=k==rid;
+  h+=(lead?polE('p_pg p_pl',338,y+5,196,15):'')+polE('p_pg p_pq',338,y+2)+'<i class="p_pk" style="left:342px;top:'+(y+6)+'px;width:9px;height:9px;background:'+IDEO(k).c+'"></i>'
+   +polT(360,y+3,oesc(pn(k))+' '+Math.round(pop[k]||0)+'%','font:'+(lead?'500':'400')+' 15px/16px var(--f-head);color:'+(lead?'#f6f0da':'#d5ceb6')+';',170,16)});
+ /* bottom bar */
+ const subs=Object.keys(s.subj||{}).filter(k=>s.subj[k]==player).length,bt=(x,ic,txt,act,tip,off)=>polE('p_pg p_gv'+(off?' p_off':''),x,390,172,35,'','',' data-act="'+act+'" data-tip="'+tip+'"')+polE('p_pg p_'+ic,x+2,391,31,31)+polT(x+(ic=='i1'?38:ic=='i2'?33:32),397,txt,'font:400 16px/18px var(--f-head);color:#e6dfc8;pointer-events:none;');
+ h+=polE('p_pg p_bt',-2,383,556,55)+bt(10,'i1','Occupied territories','occ','Manage occupied territories',1)+bt(190,'i2','Collaborations','col','Collaborations',1)+bt(367,'i3','Manage subjects','sub','Manage subjects',!subs);
+ /* the three idea groups (scroll when the window is short) */
+ let ih='';POL_CATS.forEach((c,n)=>{const y=n*106;
+  ih+=polE('p_pg p_ch',12,y+2,511,44)+polE('p_pg p_ci',21,y+8,48,33,'','background-position:'+(-48*c.ic)+'px 0;')+polT(87,y+13,c.n,'font:500 20px/22px var(--f-head);color:#e6dfc8;')
+   +polSlotFill(c,ideas).map((i,k)=>polIdea(i,c.slots[k],34+k*80,y+46)).join('')});
+ h+='<div class="p_pg p_id" style="left:0;top:425px;right:0;bottom:0"><div style="position:relative;height:'+(POL_CATS.length*106+24)+'px">'+ih+'</div></div>';
+ w.innerHTML=h;const nw=w.querySelector('.p_id');if(nw)nw.scrollTop=st}
+const polOpen=()=>!$('pol').classList.contains('hide');
+function openPol(on){const w=$('pol'),open=on===undefined?!polOpen():on;if(open&&(player<0||state!='game'))return;
+ if(open){closeBar();closeDW();renderPol()}w.classList.toggle('hide',!open);document.body.classList.toggle('pdock',open);$('hban').classList.toggle('on',open)}
+const closePol=()=>{if(polOpen())openPol(false)};
+$('pol').addEventListener('click',e=>{const a=e.target.closest('[data-act]');if(!a)return;const k=a.dataset.act;
+ if(k=='close')openPol(false);else if(k=='fac'){openPol(false);hotWin('fac')}
+ else if(k=='goal')toast('National focus trees are not built yet');else if(k=='add')toast('Choosing ideas is not built yet');
+ else if(k=='occ')toast('Occupied territories — not built yet');else if(k=='col')toast('Collaborations — nobody is collaborating with you');else if(k=='sub')toast('Manage subjects — not built yet')});
+$('hban').dataset.tip='Click to toggle your Politics view\nRight-Click to toggle your own Diplomacy view\nShortcut: Q';
+$('hban').addEventListener('click',()=>{if(player>=0&&state=='game'&&!pickMode)openPol()});
+$('hban').addEventListener('contextmenu',e=>{e.preventDefault();if(player>=0&&state=='game'&&!pickMode){closePol();hotWin('dip')}});
+
+/* when the Paradox art is not installed next to the page, fall back to plain boxes */
+{const pr=new Image();pr.onerror=()=>$('pol').classList.add('p_noart');pr.src=POL_IMG+'pol_view_bg.png'}
 function refreshDW(force){if(DW.kind===null||$('dw').classList.contains('hide'))return;const a=document.activeElement;
  if(!force&&a&&a.closest&&a.closest('#dw')&&/^(INPUT|SELECT)$/.test(a.tagName))return;renderDW()}
 const tabHtml=(l,cur)=>l.map(([i,n])=>'<button class="tab'+(cur==i?' on':'')+'" data-act="tab" data-id="'+i+'">'+n+'</button>').join('');
@@ -3297,7 +3434,8 @@ function renderDW(){if(DW.kind===null||player<0||state!='game')return;const e=E(
  document.querySelectorAll('#dw [data-sc]').forEach(x=>{if(keep[x.dataset.sc]!=null)x.scrollTop=keep[x.dataset.sc]});
  const q=$('dwq');if(q&&caret>=0){q.focus();q.setSelectionRange(caret,caret)}}
 /* ---- Diplomacy ---- */
-function parties(g){const k=gk(g),m=ideoOf(g),r=SYS.ideology.mainShare,main=Math.round(100*(r[0]+(r[1]-r[0])*hsh(k+'pm'))),oth=IDEOS.filter(x=>x.id!=m),w=oth.map(x=>.3+hsh(k+x.id)),tw=w.reduce((a,b)=>a+b,0),out={};let left=100-main;
+function parties(g){const k=gk(g),m=ideoOf(g),pd=polData(g);if(pd&&pd.ruling==m){const o={};for(const x of IDEOS)o[x.id]=Math.round(pd.pop[x.id]||0);return o}
+ const r=SYS.ideology.mainShare,main=Math.round(100*(r[0]+(r[1]-r[0])*hsh(k+'pm'))),oth=IDEOS.filter(x=>x.id!=m),w=oth.map(x=>.3+hsh(k+x.id)),tw=w.reduce((a,b)=>a+b,0),out={};let left=100-main;
  oth.forEach((x,i)=>{out[x.id]=i==oth.length-1?left:Math.round((100-main)*w[i]/tw);left-=out[x.id]});out[m]=main;return out}
 function actGrid(t){const s=S(),pl=player;let ids=['improve','access','giveaccess','guarantee'];
  if(atWar(pl,t))ids.push('peace');else ids.push('justify','declare');
