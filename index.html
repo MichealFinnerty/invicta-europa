@@ -45,7 +45,6 @@ h1{margin:4px 0 2px;font:400 clamp(52px,7.4vw,108px)/1.02 Impact,Haettenschweile
 .card .t{font-size:13px;color:#b3bccb}
 .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.chips span{font-size:11px;background:#252d3a;border:1px solid #3a4557;border-radius:20px;padding:2px 9px;color:#c9d2e0}
 .mapslot{grid-area:map;min-height:0}
-#menu.fopen .side{opacity:.12}
 .side{transition:opacity .2s;grid-area:side;align-self:end;display:flex;flex-direction:column;align-items:flex-start;min-width:0}
 #begin{font:700 16px system-ui,sans-serif;letter-spacing:.2em;text-transform:uppercase;padding:13px 44px;border-radius:8px;border:1px solid #f0d58a;background:linear-gradient(#e7c872,#b8923a);color:#1b1407;cursor:pointer;box-shadow:0 8px 28px rgba(0,0,0,.5)}
 #begin:hover:not(:disabled){filter:brightness(1.08)}#begin:disabled{opacity:.55;cursor:default}
@@ -127,6 +126,63 @@ h1{font:700 var(--h1fs)/1 var(--f-head);letter-spacing:.1em}
 .chips span{font:400 11px var(--f-data)}
 #begin{font:600 18px var(--f-head);letter-spacing:.24em}
 .foot{font:italic 400 11px/1.6 var(--f-doc)}
+
+/* ---------- start screen (single player): map on the left, one panel on the right ---------- */
+#menu{position:fixed;inset:0;overflow:auto;z-index:10;padding:0;background:none;transition:opacity .7s,visibility .7s}
+#menu .mm{display:grid;grid-template-columns:minmax(0,1fr) clamp(540px,43vw,760px);min-height:100%}
+#menu .mm-l{position:relative;display:flex;flex-direction:column;min-width:0;padding:clamp(22px,3.4vh,40px) 0 clamp(18px,3vh,30px) clamp(26px,3.4vw,60px);background:linear-gradient(180deg,rgba(6,8,12,.9) 0,rgba(6,8,12,.55) 150px,rgba(6,8,12,0) 250px)}
+#menu .ttl{display:block}
+#menu h1{margin:0;font:700 clamp(40px,min(5.6vw,9vh),86px)/.98 var(--f-head);letter-spacing:.12em;color:#f1ece0;text-shadow:0 2px 0 #6b1d27,0 6px 24px rgba(0,0,0,.7)}
+#menu .mapslot{flex:1;min-height:240px}
+.mm-ctl{position:relative;align-self:flex-start;display:flex;flex-direction:column;gap:8px;align-items:flex-start}
+#ctlbtn{font:500 12px var(--f-head);letter-spacing:.2em;text-transform:uppercase;color:#cdbf98;background:rgba(10,12,17,.8);border:1px solid rgba(214,181,96,.35);border-radius:6px;padding:7px 14px;cursor:pointer}
+#ctlbtn:hover,#ctlbtn[aria-expanded=true]{color:#f3dc8a;border-color:#d6b560}
+#ctl{display:grid;grid-template-columns:1fr 1fr;gap:6px 22px;padding:14px 16px 10px;background:rgba(10,12,17,.94);border:1px solid rgba(214,181,96,.35);border-radius:8px;box-shadow:0 14px 40px rgba(0,0,0,.6);font:400 12.5px var(--f-head);color:#d8d0bc;letter-spacing:.04em}
+#ctl.hide{display:none}
+#ctl div{display:flex;flex-direction:column;gap:2px}
+#ctl kbd{font:500 11px var(--f-data);color:#f3dc8a;letter-spacing:0}
+#ctl p{grid-column:1/-1;margin:6px 0 0;font:italic 400 10.5px var(--f-doc);color:#8a94a4}
+#menu .mm-r{position:relative;display:flex;flex-direction:column;justify-content:center;gap:clamp(20px,4vh,40px);padding:clamp(56px,8vh,84px) clamp(22px,2.8vw,48px) clamp(22px,4vh,40px);background:linear-gradient(90deg,rgba(6,8,12,.55),rgba(6,8,12,.93) 70px);border-left:1px solid rgba(214,181,96,.22);backdrop-filter:blur(7px)}
+.mm-back{position:absolute;top:clamp(16px,3vh,28px);left:clamp(22px,2.8vw,48px);font:500 12px var(--f-head);letter-spacing:.2em;text-transform:uppercase;color:#a9a18c;background:none;border:0;cursor:pointer;padding:6px 0}
+.mm-back:hover{color:#f3dc8a}
+.mm-sec{min-width:0}
+.mm-h{margin:0 0 12px;font:500 12px var(--f-head);letter-spacing:.34em;text-transform:uppercase;color:#a9a18c}
+#menu .cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+#menu .card{display:flex;flex-direction:column;border:1px solid #3a4352;background:rgba(15,18,25,.9);border-radius:10px;overflow:hidden;transition:transform .15s,border-color .15s,box-shadow .15s}
+#menu .card:hover{transform:translateY(-2px);border-color:#6b7587}
+#menu .card.sel{border-color:#d6b560;box-shadow:0 0 0 1px #d6b560,0 14px 38px rgba(0,0,0,.55)}
+#menu .card canvas{display:block;width:100%;height:clamp(70px,13vh,124px);flex:none;align-self:auto;object-fit:cover;object-position:50% 16%}
+#menu .card .body{padding:11px 14px 13px}
+#menu .card .d{font:400 12px var(--f-doc);letter-spacing:.06em;text-transform:none;color:#d6b560}
+#menu .card .n{font:600 clamp(18px,1.7vw,24px)/1.1 var(--f-head);letter-spacing:.05em;text-transform:uppercase;margin:3px 0 4px;color:#f1ece0}
+#menu .card .t{font:italic 400 12px var(--f-doc);color:#9da7b6}
+#menu .card .chips{margin-top:9px}#menu .card .chips span{font:400 10.5px var(--f-data);color:#b5bfce}
+#menu .fac{position:static;width:auto;padding:0;opacity:1;visibility:visible;transform:none;display:flex;flex-wrap:wrap;gap:20px 0}
+#fac .fcol{position:relative;flex:none;display:flex;flex-direction:column;align-items:center;padding:0 clamp(12px,1.4vw,22px);margin:0;border-left:1px solid rgba(214,181,96,.18)}
+#fac .fcol:first-child{border-left:0;padding-left:0}
+#fac .fcol h4{position:static;margin:0 0 12px;font:500 11px var(--f-head);letter-spacing:.3em;text-transform:uppercase;color:var(--fc);text-shadow:0 1px 4px rgba(0,0,0,.85)}
+#fac .fcol h4::before,#fac .fcol h4::after{content:none}
+#fac .banners{display:flex;gap:clamp(10px,1.2vw,18px);flex-wrap:nowrap;width:auto}
+#fac .flag{--bw:clamp(50px,4.4vw,72px);width:var(--bw);gap:0}
+#fac .hang{display:block;width:100%;height:calc(var(--bw)*1.5);transform:none}
+#fac .cloth{width:100%;margin:0;animation:none;transform-origin:50% 0;filter:drop-shadow(0 6px 5px rgba(0,0,0,.55));transition:transform .2s,filter .2s}
+#fac .flag:hover .cloth,#fac .flag:focus-visible .cloth{animation:sway2 2.6s ease-in-out infinite}
+#fac .flag.sel .cloth{filter:drop-shadow(0 0 7px rgba(240,213,138,.85)) drop-shadow(0 6px 5px rgba(0,0,0,.5));transform:scale(1.06)}
+#fac .fi{width:calc(var(--bw) + 22px);margin:8px -11px 0}
+#fac .fi b{white-space:normal;font:500 11.5px/1.2 var(--f-head);letter-spacing:.06em;color:#cfc7b1}
+#fac .flag.sel .fi b,#fac .flag:hover .fi b{color:#f3dc8a}
+#menu .mm-bar{display:flex;align-items:center;justify-content:space-between;gap:18px;padding-top:clamp(14px,2.6vh,26px);border-top:1px solid rgba(214,181,96,.2)}
+#menu .who{min-height:0;margin:0;font:500 15px var(--f-head);letter-spacing:.08em;text-transform:uppercase;color:#f3dc8a;gap:12px}
+#menu .who .mut{color:#8a94a4;font-weight:400;font-size:13px;letter-spacing:.12em}
+#menu #begin{flex:none;font:600 18px var(--f-head);letter-spacing:.22em;padding:14px 34px;border-radius:8px}
+#menu #begin::after{content:"  ›";letter-spacing:0}
+@media (max-width:1000px){#menu .mm{grid-template-columns:minmax(0,1fr)}
+ #menu .mm-l{padding:20px 20px 0;background:linear-gradient(180deg,rgba(6,8,12,.9),rgba(6,8,12,.3))}
+ #menu .mapslot{flex:none;height:34vh;min-height:200px}
+ .mm-ctl{display:none}
+ #menu .mm-r{padding:56px 20px 28px;border-left:0;background:rgba(6,8,12,.94)}
+ #menu .cards{grid-template-columns:minmax(0,1fr)}#menu .card{flex-direction:row}#menu .card canvas{width:96px;height:auto}
+ #fac .banners{flex-wrap:wrap}}
 /* ---------- in-game HUD: nation banner + department icons + resources (top-left), date and menu (top-right), map tools (bottom-right) ---------- */
 #hud{position:fixed;inset:0;pointer-events:none;z-index:5;transition:opacity .5s;user-select:none;-webkit-user-select:none}
 #bar{user-select:none;-webkit-user-select:none}
@@ -595,27 +651,18 @@ body.ab #toast{bottom:150px}body.fm #toast{bottom:246px}
  <div class="hdate"><b>1 AUG 1939</b>The world holds its breath</div>
 </div>
 <div id="menu">
- <div class="mgrid">
-  <div class="ttl" id="ttl">
-   <div class="kicker">Grand strategy · Keep Calm and Carry On</div>
-   <h1 id="title">INVICTA<br>EUROPA</h1>
-   <p class="quote">“Nature doesn’t punish the evil, it punishes the weak.”</p>
-  </div>
-  <div class="pickcol" id="pickcol">
-   <div class="pick" id="pick">Choose your start date</div>
-   <div class="pickwrap" id="pickwrap">
-    <div class="cards" id="cards" role="radiogroup" aria-labelledby="pick"></div>
-    <div class="fac" id="fac" aria-label="Great powers"></div>
-   </div>
-  </div>
-  <div class="mapslot" id="mapslot" aria-hidden="true"></div>
-  <div class="side">
-   <div class="who" id="who"></div>
-   <button id="begin" disabled>Loading map…</button>
-   <div class="mpmenu"><button class="b" id="homeback">‹ Main menu</button></div>
-   <p class="foot">Left click selects (drag a box to select units) · middle mouse drag pans · wheel zooms · WASD or arrows pan · right-click moves the selected divisions · Z draws a front (click or Shift+click a border for the whole front up to the sea or a neutral nation, drag along it for part) · Space pauses · Esc clears.</p>
-   <p class="foot">Placeholder map and units. Geography from Natural Earth (public domain). Provinces follow 1939 administrative borders and are cut into tiles; nothing is taken from any other game.</p>
-  </div>
+ <div class="mm">
+  <section class="mm-l">
+   <div class="ttl" id="ttl"><h1 id="title">INVICTA<br>EUROPA</h1></div>
+   <div class="mapslot" id="mapslot" aria-hidden="true"></div>
+   <div class="mm-ctl"><div id="ctl" class="hide" role="note"><div><kbd>Click</kbd>Select</div><div><kbd>Drag</kbd>Box select</div><div><kbd>Right-click</kbd>Move</div><div><kbd>Middle drag · WASD</kbd>Pan</div><div><kbd>Wheel</kbd>Zoom</div><div><kbd>Z</kbd>Draw a front</div><div><kbd>Space</kbd>Pause</div><div><kbd>Esc</kbd>Clear</div><p>Map: Natural Earth, public domain</p></div><button id="ctlbtn" aria-expanded="false" aria-controls="ctl">Controls</button></div>
+  </section>
+  <section class="mm-r" id="pickcol">
+   <button class="mm-back" id="homeback">‹ Main menu</button>
+   <div class="mm-sec"><h2 class="mm-h" id="pick">Start date</h2><div class="cards" id="cards" role="radiogroup" aria-labelledby="pick"></div></div>
+   <div class="mm-sec" id="pickwrap"><h2 class="mm-h">Nation</h2><div class="fac" id="fac" aria-label="Great powers"></div></div>
+   <div class="mm-bar"><div class="who" id="who"></div><button id="begin" disabled>Loading map…</button></div>
+  </section>
  </div>
 </div>
 <noscript><p style="position:fixed;top:40%;width:100%;text-align:center">This game needs JavaScript.</p></noscript>
@@ -1072,7 +1119,7 @@ const fitCam=()=>({cx:(WW-EXT)/2,cy:HH/2-23/Zf,z:Zf});
 function capCam(g){const sc=M.scn[scnI],v=VPS.find(c=>c.k==2&&sc.own[c.p]==g);if(v)return{cx:v.x,cy:v.y,z:Zf*2.2};
  let sx=0,sy=0,n=0;for(const t of P)if(t.g==g){sx+=t.cx;sy+=t.cy;n++}return n?{cx:sx/n,cy:sy/n,z:Zf*2.2}:fitCam()}
 let lastHdr=-1;
-function layoutMenu(){const a=$('ttl').getBoundingClientRect(),b=$('pickcol').getBoundingClientRect(),h=Math.round(Math.max(a.bottom,b.bottom));if(h!==lastHdr){lastHdr=h;$('menu').style.setProperty('--hdr',h+'px')}}
+function layoutMenu(){}
 function countryPath(g){return cp[g]||(cp[g]=(()=>{const p=new Path2D();for(const t of P)if(t.g===g)p.addPath(t.path);return p})())}
 function tween(toFn,dur,done){zt=null;vx=vy=0;tw={t0:performance.now(),dur,from:{cx:(CW/2-ox)/Z,cy:(CH/2-oy)/Z,lz:Math.log(Z)},toFn,done}}
 function stepTween(now){const k=clamp((now-tw.t0)/tw.dur,0,1),e=k<.5?4*k*k*k:1-Math.pow(-2*k+2,3)/2,to=tw.toFn(now);
@@ -1089,7 +1136,7 @@ function thumb(c,si){const S=4;c.width=Math.round(WW*S);c.height=Math.round(HH*S
 /* flags are drawn in code (3:2 boxes). Germany uses black-white-red for now. */
 const FACTIONS=[{n:'Axis',c:'#aab1bb'},{n:'Allies',c:'#6f9be0'},{n:'Comintern',c:'#d4506a'},{n:'Neutral',c:'#c9b88f'}],
  FACTION_OF={GER:0,ITA:0,GBR:1,FRA:1,FFR:1,SOV:2},MAJOR_MAX_RANK=2;
-const wrap=$('pickwrap');let facH=0,fid=0;
+let fid=0;
 const starPts=(cx,cy,R,r)=>{const o=[];for(let i=0;i<10;i++){const a=-Math.PI/2+i*Math.PI/5,q=i%2?r:R;o.push((cx+q*Math.cos(a)).toFixed(2)+','+(cy+q*Math.sin(a)).toFixed(2))}return o.join(' ')};
 function flagSVG(k,col){const id='fg'+(fid++),S=(b,vb,par)=>'<svg xmlns="http://www.w3.org/2000/svg" viewBox="'+(vb||'0 0 30 20')+'" preserveAspectRatio="'+(par||'xMidYMid slice')+'" aria-hidden="true">'+b+'</svg>',
  vt=(a,b,c)=>'<rect width="10" height="20" fill="'+a+'"/><rect x="10" width="10" height="20" fill="'+b+'"/><rect x="20" width="10" height="20" fill="'+c+'"/>';
@@ -1154,31 +1201,17 @@ const flagHTML=(g,cls)=>'<span class="'+cls+'">'+flagSVG(M.groups[g].k,M.groups[
 function majorsOf(i){const sc=M.scn[i],has=new Set(sc.own),o=[];M.groups.forEach((gr,g)=>{const r=sc.rank[g];if(has.has(g)&&r>=0&&r<=MAJOR_MAX_RANK)o.push(g)});return o}
 function renderFac(){const i=facI,sc=M.scn[i],held={};for(const v of VPS){const g=sc.own[v.p];held[g]=(held[g]||0)+v.vp}
  const cols=FACTIONS.map(()=>[]);for(const g of majorsOf(i)){const f=FACTION_OF[M.groups[g].k];cols[f==null?3:f].push(g)}
- cols.forEach(c=>c.sort((a,b)=>(held[b]||0)-(held[a]||0)));const inf=SC_INFO[i]||{name:sc.id};
- $('fac').innerHTML='<div class="in"><div class="facap">Great powers in <b>'+inf.name+'</b>. Click a banner to play as that nation, or begin and choose on the map.</div><div class="facols">'+
-  cols.map((c,f)=>c.length?'<div class="fcol" style="--fc:'+FACTIONS[f].c+';--n:'+c.length+'"><svg class="swag" aria-hidden="true"></svg><h4>'+FACTIONS[f].n+'</h4><div class="banners">'+c.map((g,x)=>{const on=g===menuG&&i===pickI,gr=M.groups[g],rk=M.ranks[sc.rank[g]].n,vp=held[g]||0;
-   return'<button class="flag'+(on?' sel':'')+'" data-g="'+g+'" aria-pressed="'+on+'" aria-label="'+gr.n+', '+rk+', '+vp+' victory points" style="--i:'+(x+f*2)+'"><span class="hang">'+bannerSVG(gr.k,gr.c)+'</span><span class="fi"><b>'+gr.n+'</b><em>'+rk+'<br>'+vp+' VP</em></span></button>'}).join('')+'</div></div>':'').join('')+'</div></div>';layoutSwags()}
-function layoutSwags(){const cols=[...document.querySelectorAll('#fac .fcol')];
- const hs=[...document.querySelectorAll('#fac .hang')];hs.forEach(h=>{h.style.setProperty('--dy','0px');h.style.setProperty('--rot','0deg')});
- for(const col of cols){const W=col.clientWidth,svg=col.querySelector('.swag');if(!W||!svg)continue;
-  const g=parseFloat(getComputedStyle(col.parentNode).columnGap)||0,sag=Math.max(6,Math.min(17,W*.05)),ya=31,x0=col===cols[0]?6:-g/2,x1=col===cols[cols.length-1]?W-6:W+g/2,cr=col.getBoundingClientRect(),
-   yAt=t=>ya+4*sag*t*(1-t),d='M'+x0+' '+ya+' Q'+(x0+x1)/2+' '+(ya+2*sag)+' '+x1+' '+ya;
-  svg.innerHTML='<path class="sw1" d="'+d+'"/><path class="sw2" d="'+d+'"/><circle cx="'+x0+'" cy="'+ya+'" r="3.6"/><circle cx="'+x1+'" cy="'+ya+'" r="3.6"/>';
-  for(const h of col.querySelectorAll('.hang')){const r=h.getBoundingClientRect(),t=Math.min(1,Math.max(0,(r.left+r.width/2-cr.left-x0)/(x1-x0)));
-   h.style.setProperty('--dy',(cr.top+yAt(t)-r.top+1).toFixed(1)+'px');h.style.setProperty('--rot',Math.atan(4*sag*(1-2*t)/(x1-x0))*57.2958+'deg')}}}
-if(window.ResizeObserver)new ResizeObserver(layoutSwags).observe($('fac'));addEventListener('resize',layoutSwags);
+ cols.forEach(c=>c.sort((a,b)=>(held[b]||0)-(held[a]||0)));
+ $('fac').innerHTML=cols.map((c,f)=>c.length?'<div class="fcol" style="--fc:'+FACTIONS[f].c+'"><h4>'+FACTIONS[f].n+'</h4><div class="banners">'+c.map(g=>{const on=g===menuG&&i===pickI,gr=M.groups[g],rk=M.ranks[sc.rank[g]].n,vp=held[g]||0;
+   return'<button class="flag'+(on?' sel':'')+'" data-g="'+g+'" aria-pressed="'+on+'" aria-label="'+gr.n+', '+rk+', '+vp+' victory points" title="'+gr.n+' · '+rk+' · '+vp+' VP"><span class="hang">'+bannerSVG(gr.k,gr.c)+'</span><span class="fi"><b>'+gr.n+'</b></span></button>'}).join('')+'</div></div>':'').join('')}
 function syncFlags(){document.querySelectorAll('#fac .flag').forEach(b=>{const on=+b.dataset.g===menuG&&facI===pickI;b.classList.toggle('sel',on);b.setAttribute('aria-pressed',on)})}
 function updateWho(){const el=$('who');
- if(menuG<0){el.innerHTML='<span>No nation chosen. You will pick one on the map.</span>';return}
- el.innerHTML=flagHTML(menuG,'wf')+'<span>Playing as <b>'+M.groups[menuG].n+'</b></span><button class="lnk" id="whoclr">Clear</button>';
+ if(menuG<0){el.innerHTML='<span class="mut">Choose on the map</span>';return}
+ el.innerHTML=flagHTML(menuG,'wf')+'<span>'+M.groups[menuG].n+'</span><button class="lnk" id="whoclr" aria-label="Clear nation" title="Clear">✕</button>';
  $('whoclr').onclick=()=>{menuG=-1;syncFlags();updateWho();dirty=true}}
 function selectScn(i){pickI=i;[...$('cards').children].forEach((c,k)=>{c.classList.toggle('sel',k==i);c.setAttribute('aria-checked',k==i)});
  if(scnI!=i){setScenario(i);if(menuG>=0&&!majorsOf(i).includes(menuG))menuG=-1;updateWho()}
  facI=i;renderFac();dirty=true}
-function showFac(i,instant){clearTimeout(facT);clearTimeout(facH);const go=()=>{if(facI!=i||!wrap.classList.contains('open')){facI=i;renderFac()}wrap.classList.add('open');$('menu').classList.add('fopen')};
- if(instant||!wrap.classList.contains('open'))go();else facH=setTimeout(go,150)}
-function hideFac(){clearTimeout(facH);clearTimeout(facT);facT=setTimeout(()=>{if(!wrap.querySelector(':focus-visible')){wrap.classList.remove('open');$('menu').classList.remove('fopen')}},260)}
-wrap.addEventListener('mouseenter',()=>clearTimeout(facT));wrap.addEventListener('mouseleave',hideFac);wrap.addEventListener('focusout',hideFac);
 const fac=$('fac');try{fac.style.setProperty('--wood','url('+makeWood().toDataURL('image/jpeg',.8)+')')}catch(e){}
 fac.addEventListener('click',e=>{const b=e.target.closest('.flag');if(!b)return;if(pickI!=facI)selectScn(facI);menuG=+b.dataset.g;syncFlags();updateWho();dirty=true});
 fac.addEventListener('dblclick',e=>{if(e.target.closest('.flag'))begin()});
@@ -1186,13 +1219,15 @@ fac.addEventListener('pointerover',e=>{const b=e.target.closest('.flag'),g=b?+b.
 fac.addEventListener('pointerleave',()=>{if(menuHG>=0){menuHG=-1;dirty=true}});
 fac.addEventListener('focusin',e=>{const b=e.target.closest('.flag');if(b){menuHG=+b.dataset.g;dirty=true}});
 fac.addEventListener('focusout',()=>{if(menuHG>=0){menuHG=-1;dirty=true}});
+const SC_SHORT=['Peace on a knife-edge','Britain stands alone'];
 function buildCards(){const el=$('cards');el.innerHTML='';
  M.scn.forEach((sc,i)=>{const b=document.createElement('button');b.className='card'+(i==pickI?' sel':'');b.setAttribute('role','radio');b.setAttribute('aria-checked',i==pickI);
-  const nat=new Set(P.map(p=>sc.own[p.r])).size,inf=SC_INFO[i]||{name:sc.id,t:'',tags:[]};
-  b.innerHTML='<canvas></canvas><div class="body"><div class="d">'+sc.date+'</div><div class="n">'+inf.name+'</div><div class="t">'+inf.t+'</div><div class="chips"><span>'+nat+' nations</span>'+inf.tags.map(t=>'<span>'+t+'</span>').join('')+'</div></div>';
+  const nat=new Set(P.map(p=>sc.own[p.r])).size,inf=SC_INFO[i]||{name:sc.id};
+  b.innerHTML='<canvas></canvas><div class="body"><div class="d">'+sc.date+'</div><div class="n">'+inf.name+'</div><div class="t">'+(SC_SHORT[i]||'')+'</div><div class="chips"><span>'+nat+' nations</span></div></div>';
   thumb(b.querySelector('canvas'),i);b.onclick=()=>selectScn(i);
-  b.addEventListener('mouseenter',()=>showFac(i));b.addEventListener('mouseleave',()=>clearTimeout(facH));b.addEventListener('focus',()=>{if(b.matches(':focus-visible'))showFac(i,true)});
   el.appendChild(b)})}
+$('ctlbtn').onclick=()=>{const o=$('ctl').classList.toggle('hide');$('ctlbtn').setAttribute('aria-expanded',!o)};
+
 /* entering and leaving the game, choosing a nation */
 function updateMe(){renderHud();if(player>=0&&state=='game'&&gpaused&&GT==0)toast('Paused · press Space or ▶ to start the clock')}
 function updatePickBar(){const el=$('pickbar');if(state!='game'||!pickMode){el.classList.add('hide');return}el.classList.remove('hide');
