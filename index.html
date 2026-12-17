@@ -392,6 +392,40 @@ h1{font:700 var(--h1fs)/1 var(--f-head);letter-spacing:.1em}
 .lw2.sel{border-color:#d6b560;background:#2b2619}.lw2.off{opacity:.45}
 @media (max-width:760px){#dw.con{width:100vw}.cwr{width:196px}.cgi{grid-template-columns:repeat(3,1fr)}.cs{gap:8px}}
 body.cdock #toast{left:calc(50vw + 360px)}
+/* HOI4 look pass */
+html{--hf:'Segoe UI',Tahoma,'Helvetica Neue',Arial,sans-serif}
+#dw.con{background:#1c1a17;border-color:#51442b}
+.cth,.ctr{grid-template-columns:minmax(0,1.05fr) minmax(0,1.25fr) 72px 82px}
+.ctr.cgr>span:first-child{white-space:nowrap;font:400 13.5px var(--hf);text-transform:none;letter-spacing:0;color:#f2ecde}
+.ctp button{width:26px;height:26px;font-size:11px}.ctp{gap:4px}
+.cwh{height:50px;background:linear-gradient(#2c2924,#1c1a17);border-bottom:1px solid #3d3626}
+.cwh>b{font:300 23px var(--hf);letter-spacing:.2em;text-transform:none;font-variant:small-caps;color:#eee8d8}
+.cwl{background:#181613;border-right:1px solid #2d2921}.cwr{background:#1a1815;padding-top:8px}
+.cs,.cth,.ctr,.cwp,.cwn{font-family:var(--hf)}
+.cs{background:linear-gradient(#26231f,#1c1a17);border-bottom:1px solid #2d2921}
+.cth{background:linear-gradient(#2b2823,#1f1d19);border-bottom:1px solid #35302a;font:400 13px var(--hf);letter-spacing:0;text-transform:none;color:#e4dcc6}
+.ctr,.ctr:nth-child(even){background:#1d1b17;border-bottom:1px solid #2a2620;min-height:46px;font:400 13.5px var(--hf);letter-spacing:0}
+.ctr:hover{background:#262219}
+.ctr .lnk{text-transform:none;text-decoration:none;font:400 13.5px var(--hf);letter-spacing:0;color:#f2ecde}.ctr .lnk:hover{color:#ffd77a;text-decoration:none}
+.ctr.cgr,.ctr.cgr:nth-child(even){background:linear-gradient(90deg,#4b4538,#2f2c25 70%,#252219);min-height:44px}
+.ctl{font:400 13.5px var(--hf);color:#f2ecde}
+.tic.cgic{color:#c5d3e2}
+.cwp{text-transform:none;letter-spacing:0;font-size:13px}
+.cgt{height:32px;background:linear-gradient(#4a4338,#2c2822);border:1px solid #544a38}
+.cgt b{font:500 13px var(--hf);letter-spacing:0;text-transform:none;color:#f1ecde}
+.cge{width:26px;height:26px}
+.cgp{margin-bottom:6px}
+.cgb{padding:7px 2px 3px}.cgi{gap:5px}
+.bi{background:linear-gradient(#272420,#191714);border:1px solid #3e382e;color:#f3992a;border-radius:2px}
+.bi:hover{background:linear-gradient(#302c26,#1f1c18);border-color:#bda768}
+.bi.on{border-color:#ecdc9e;box-shadow:0 0 0 1px #ecdc9e,0 0 9px rgba(236,200,110,.5);color:#ffab3b}
+.cwi,.cs i,.cth svg,.ctt i,.cpkh>i,.cge{color:#f3992a}
+.ctt .tic{width:36px;height:36px;padding:3px;background:#12110f;border:1px solid #4b463c}
+.tic b{right:1px;bottom:-1px;font:700 12px var(--hf)}
+.cfb{background:#0f0e0c;border:1px solid #3b362d}
+#tip.hoi{background:rgba(6,6,6,.96);border:1px solid #707070;border-radius:0;padding:8px 10px;font:400 12.5px/1.38 var(--hf);color:#ececec;box-shadow:0 4px 16px rgba(0,0,0,.6)}
+#tip.hoi .ty{color:#f7d94a}#tip.hoi .tg{color:#4bdc4b}
+
 @media (max-width:1720px){#hnat{max-width:calc(100vw - 330px);gap:8px}#hbar{gap:6px;padding:6px 10px 7px 8px}.hi{width:38px;height:38px}.hi svg{width:21px;height:21px}#hdept{gap:4px}.rc{padding:0 6px 0 5px;gap:4px;font-size:12px;height:28px}.rc svg{width:14px;height:14px}#hres{gap:3px}}
 @media (max-width:1100px){.rd{grid-template-columns:200px minmax(0,1fr)}.rd>.pn:last-child{grid-column:1/-1}}
 body.ab #toast{bottom:150px}body.fm #toast{bottom:246px}
@@ -1156,7 +1190,7 @@ function draw(){if(FRQ)frontWatch();dirty=false;T=ss(Zf*1.8,Zf*1.02,Z);
  drawFolds();
  if(ready&&showLab&&state=='game')drawLabels();
  drawObjs();
- if(ready&&state=='game'&&!pickMode){drawCMode();drawFronts();drawOrders();drawPaths();drawUnits()}
+ if(ready&&state=='game'&&!pickMode){drawCMode();if(!(cMode&&cMode.p)){drawFronts();drawOrders();drawPaths();drawUnits()}}
  ctx.setTransform(1,0,0,1,0,0);ctx.globalAlpha=.07;ctx.fillStyle=noisePat;ctx.fillRect(0,0,cv.width,cv.height);ctx.globalAlpha=1;
  ctx.setTransform(dpr,0,0,dpr,0,0);const v=ctx.createRadialGradient(CW/2,CH/2,Math.min(CW,CH)*.3,CW/2,CH/2,Math.max(CW,CH)*.72);v.addColorStop(0,'rgba(0,0,0,0)');v.addColorStop(1,'rgba(0,0,0,'+(tOK?.2+.08*T:.3+.28*T)+')');ctx.fillStyle=v;ctx.fillRect(0,0,CW,CH);
  if(sb&&sb.on){const x=Math.min(sb.x,sb.x1),y=Math.min(sb.y,sb.y1),w=Math.abs(sb.x1-sb.x),h=Math.abs(sb.y1-sb.y);ctx.fillStyle='rgba(255,255,255,.10)';ctx.fillRect(x,y,w,h);ctx.strokeStyle='#fff';ctx.lineWidth=1.5;ctx.strokeRect(x+.5,y+.5,w,h)}}
@@ -2905,7 +2939,7 @@ const BIC={
  rct:'<path d="M5 20.5l1-11h12l1 11zM8.5 9.5V4h7v5.5M12 13v4"/>',
  rkt:'<path d="M12 2.5c3 3 4 7 4 11l-2 3h-4l-2-3c0-4 1-8 4-11zM9 20.5l3-3 3 3"/>',
  gear:'<circle cx="12" cy="12" r="3"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1"/>'};
-const bico=id=>'<svg class="bg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round">'+(BIC[id]||BIC.civ)+'</svg>';
+const bico=id=>'<svg class="bg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round">'+(BIC[id]||BIC.civ)+'</svg>';
 const CGR=[['st','State Buildings','infra',['infra','air','aa','radar']],['sh','Shared Buildings','civ',['civ','mil','dock','syn','c2m','m2c']],['pv','Province Buildings','fort',['fort','cfort','naval']],['ex','Experimental Facilities','rct',['rct','rkt','air','mil']],['lw','Economy Law','law',null]];
 const btTip=id=>{const B=BT[id];return B.n+' · '+fmt0(B.cost)+(B.step?' + '+fmt0(B.step)+' per level':'')+' points'+(B.max?' · up to level '+B.max:'')+(B.coastal?' · coastal only':'')+(B.fx?' — '+B.fx:'')};
 function qGroups(e){const g=[];e.cq.forEach((x,i)=>{const l=g[g.length-1];if(l&&l.x.p==x.p&&l.x.t==x.t&&l.x.tile===x.tile)l.n++;else g.push({i0:i,n:1,x})});return g}
@@ -2920,15 +2954,15 @@ function rCon(e){const st=eStats(e),L=lawOf(e),s=S(),C=SYS.construction,sp=clamp
   +'<div class="cs3" title="Construction speed (from your economy law)"><i>'+bico('gear')+'</i><b>'+(sp>=0?'+':'')+Math.round(sp*100)+'%</b></div>'
   +'<div class="cs4" title="Free civilian factories · projects in the queue: '+e.cq.length+'"><i>'+bico('civ')+'</i><b>'+st.free+'</b></div></div>';
  const th='<div class="cth"><span>Location</span><span>Task</span><span title="Factories working on it">'+bico('civ')+'#</span><span>Priority</span></div>';
- const n=e.cq.length,rows='<div class="ctr cgr"><span class="cgn"><i>'+bico('cg')+'</i>Consumer Goods</span><span class="cfb cg"><b>'+st.cg+'</b></span><span></span></div>'
+ const n=e.cq.length,rows='<div class="ctr cgr"><span class="ctl">Consumer Goods</span><span class="ctt"><i class="tic cgic">'+bico('cg')+'</i></span><span class="cfb cg"><b>'+st.cg+'</b></span><span></span></div>'
   +qGroups(e).map(g=>{const x=g.x,rate=conRate(e,x),days=rate>0?Math.ceil((x.cost-x.prog)/rate):0,B=BT[x.t],ic=B.conv?(x.t=='c2m'?'c2m':'m2c'):x.t,last=g.i0+g.n>=e.cq.length,first=g.i0==0,tl=x.tile!=null?'tile #'+x.tile:'';
    const tip=B.n+(g.n>1?' × '+g.n:'')+(x.lv?' · level '+x.lv:'')+' — '+(rate>0?Math.round(rate)+' points/day · '+days+' days left · '+fmt0(x.prog)+' / '+fmt0(x.cost):'waiting for free civilian factories');
    return'<div class="ctr"><span class="ctl"><button class="lnk" data-act="qloc" data-i="'+g.i0+'" title="Show on the map">'+esc(PV[x.p].name)+'</button>'+(tl?'<small>'+tl+'</small>':'')+'</span>'
-    +'<span class="ctt" title="'+esc(tip)+'"><i class="tic">'+bico(ic)+'<b>'+g.n+'</b></i><span class="tpm"><button class="pl2" data-act="gadd" data-i="'+g.i0+'" title="Queue one more">+</button><button class="mn2" data-act="gsub" data-i="'+g.i0+'" title="Remove one from the queue">−</button></span><em>'+esc(B.n)+(x.lv?'<small>level '+x.lv+'</small>':'')+'</em></span>'
+    +'<span class="ctt" title="'+esc(tip)+'"><i class="tic">'+bico(ic)+'<b>'+g.n+'</b></i><span class="tpm"><button class="pl2" data-act="gadd" data-i="'+g.i0+'" title="Queue one more">+</button><button class="mn2" data-act="gsub" data-i="'+g.i0+'" title="Remove one from the queue">−</button></span></span>'
     +'<span class="cfb'+(rate>0?'':' dim')+'" title="Factories working on it / most one project can use"><b>'+(x.fac||0)+'/'+C.maxFactories+'</b><u style="width:'+Math.round(100*x.prog/x.cost)+'%"></u></span>'
     +'<span class="ctp"><button class="'+(first?'dis':'')+'" data-act="gup" data-i="'+g.i0+'" title="Move up the queue">▲</button><button class="'+(last?'dis':'')+'" data-act="gdn" data-i="'+g.i0+'" title="Move down the queue">▼</button><button class="x" data-act="gdel" data-i="'+g.i0+'" title="Remove from the queue (progress is lost)">✕</button></span></div>'}).join('');
  const left='<div class="cwl">'+stats+th+'<div class="ctb" data-sc="cq">'+rows+(n?'':'<p class="cem">Nothing under construction. Pick a building on the right, then click one of your provinces on the map.</p>')+'</div></div>';
- const grp=CGR.map(([k,nm,ic,ids])=>{const op=cg[k]!==0;let body='';
+ const grp=CGR.map(([k,nm,ic,ids])=>{const op=k=='lw'?cg[k]===1:cg[k]!==0;let body='';
   if(k=='lw')body=SYS.laws.map(l=>{const bad=l.id!=e.law&&(s.tension<l.tension?'Needs world tension '+l.tension+'%':e.pp<l.pp?'Costs '+l.pp+' political power':'');
    return'<button class="lw2'+(l.id==e.law?' sel':'')+(bad?' off':'')+'" data-act="law" data-id="'+l.id+'" title="'+esc(bad||'')+'"><b>'+l.n+'</b><em>'+pct(l.cg)+' consumer goods'+(l.milOut?' · +'+pct(l.milOut)+' output':'')+(l.buildSpeed?' · +'+pct(l.buildSpeed)+' build':'')+' · '+(l.id==e.law?'active':l.pp+' PP · tension '+l.tension+'%')+'</em></button>'}).join('');
   else if(k=='ex')body='<div class="cgi">'+ids.map(id=>'<button class="bi off" disabled title="Experimental facilities are not in the game yet">'+bico(id)+'</button>').join('')+'</div>';
@@ -2936,9 +2970,9 @@ function rCon(e){const st=eStats(e),L=lawOf(e),s=S(),C=SYS.construction,sp=clamp
   return'<div class="cgp"><button class="cgt" data-act="cgrp" data-k="'+k+'"><span class="cge">'+bico(ic)+'</span><b>'+nm+'</b><i class="ca'+(op?' o':'')+'"></i></button>'+(op?'<div class="cgb">'+body+'</div>':'')+'</div>'}).join('');
  return{tabs:'',mp:'',html:head+'<div class="cwm">'+left+'<div class="cwr" data-sc="cr">'+grp+'</div></div>'}}
 /* ---- map building mode: forts, coastal forts and naval bases sit on single tiles ---- */
-function startCMode(k){if(state!='game'||player<0||pickMode)return;if(fMode)endFront(true);if(om)endOrder(true);const keep=DW.kind=='con'&&!$('dw').classList.contains('hide');if(!keep)closeDW();closeBar();selU=[];selP=-1;selT=-1;info();cMode={k,p:!BT[k].tile};cHot=-1;const tp=$('tip');tp.style.display='none';tp.style.whiteSpace='';tp.style.maxWidth='';cv.style.cursor='crosshair';coastT();renderCmode();dirty=true;if(keep)renderDW()}
-function endCMode(quiet){if(!cMode)return;cMode=null;cHot=-1;{const tp=$('tip');tp.style.display='none';tp.style.whiteSpace='';tp.style.maxWidth=''}cv.style.cursor='';renderCmode();dirty=true;if(player>=0&&state=='game'){if(DW.kind=='con'&&!$('dw').classList.contains('hide'))renderDW();else if(!quiet)openDW('con',true)}}
-function renderCmode(){const el=$('cmode');if(!cMode||player<0){el.classList.add('hide');el.innerHTML='';return}const e=E(),B=BT[cMode.k],dock=DW.kind=='con'&&!$('dw').classList.contains('hide');el.style.left=dock?'calc(50vw + 360px)':'';el.style.maxWidth=dock?'calc(100vw - 760px)':'';
+function startCMode(k){if(state!='game'||player<0||pickMode)return;if(fMode)endFront(true);if(om)endOrder(true);const keep=DW.kind=='con'&&!$('dw').classList.contains('hide');if(!keep)closeDW();closeBar();selU=[];selP=-1;selT=-1;info();cMode={k,p:!BT[k].tile};cHot=-1;const tp=$('tip');tp.style.display='none';tp.style.whiteSpace='';tp.style.maxWidth='';tp.classList.remove('hoi');cv.style.cursor='crosshair';coastT();renderCmode();dirty=true;if(keep)renderDW()}
+function endCMode(quiet){if(!cMode)return;cMode=null;cHot=-1;{const tp=$('tip');tp.style.display='none';tp.style.whiteSpace='';tp.style.maxWidth='';tp.classList.remove('hoi')}cv.style.cursor='';renderCmode();dirty=true;if(player>=0&&state=='game'){if(DW.kind=='con'&&!$('dw').classList.contains('hide'))renderDW();else if(!quiet)openDW('con',true)}}
+function renderCmode(){const el=$('cmode');el.classList.add('hide');el.innerHTML='';if(1)return;const e=E(),B=BT[cMode.k],dock=DW.kind=='con'&&!$('dw').classList.contains('hide');el.style.left=dock?'calc(50vw + 360px)':'';el.style.maxWidth=dock?'calc(100vw - 760px)':'';
  if(cMode.p){el.innerHTML='<button class="pri" data-k="done">Done (Esc)</button><em>Click a province to queue: '+esc(B.n)+' · Shift: as many as possible · Ctrl: front of the queue · right-click: remove one · '+e.cq.length+' in the queue, '+eStats(e).free+' civilian factories free</em>';el.classList.remove('hide');return}
  el.innerHTML=TBLD.map(k=>'<button data-k="'+k+'" class="'+(k==cMode.k?'on':'')+'">'+BT[k].n+'</button>').join('')+'<button class="pri" data-k="done">Done (Esc)</button>'
   +'<em>Click one of your '+(B.coastal?'coastal ':'')+'tiles to queue a '+B.n.toLowerCase()+' · Shift-click queues up to 5 levels · right-click or Esc to finish · '+e.cq.length+' in the queue, '+eStats(e).free+' civilian factories free</em>';el.classList.remove('hide')}
@@ -2947,8 +2981,8 @@ function cClick(sx,sy,more){const t=pick(sx,sy);if(t<0||!cMode)return;
  const r=qAdd(e,p,k,more?5:1,t);if(r){toast(r);return}
  toast(B.n+' queued · '+PV[p].name+' · up to level '+(tbLvl(e,t,k)+qSame(e,k,p,t)));renderCmode();dirty=true;refreshDW(false)}
 function cTip(ev,h){const t=$('tip');if(h<0||!cMode){t.style.display='none';return}
- if(!cMode.p){t.style.whiteSpace='';t.style.maxWidth=''}
- if(cMode.p){const e=E(),r=P[h].r,k=cMode.k,B=BT[k],b=bldOf(e,r),why=conBlock(e,r,k),qn=e.cq.filter(x=>x.p==r&&x.t==k).length;t.style.display='block';t.style.left=(ev.clientX+14)+'px';t.style.top=(ev.clientY+14)+'px';t.style.whiteSpace='pre-line';t.style.maxWidth='340px';
+ if(!cMode.p){t.style.whiteSpace='';t.style.maxWidth='';t.classList.remove('hoi')}
+ if(cMode.p){const e=E(),r=P[h].r,k=cMode.k,B=BT[k],b=bldOf(e,r),why=conBlock(e,r,k),qn=e.cq.filter(x=>x.p==r&&x.t==k).length;t.style.display='block';t.style.left=(ev.clientX+14)+'px';t.style.top=(ev.clientY+14)+'px';t.style.whiteSpace='pre-line';t.style.maxWidth='340px';t.classList.add('hoi');
   if(!b){t.innerHTML='<b>'+esc(PV[r].name)+'</b>\n<span class="tr">Not your province</span>';return}
   const qb=id=>e.cq.filter(x=>x.p==r&&x.t==id).length,li=['civ','mil','dock','syn','infra','air','aa','radar'].filter(id=>b[id]>0||qb(id)>0).map(id=>esc(BT[id].n)+': <span class="ty">'+b[id]+'</span>'+(qb(id)?'<span class="tg">('+qb(id)+')</span>':'')).join('\n');
   t.innerHTML='<b class="ty">'+esc(PV[r].name)+'</b> have used <span class="ty">'+usedSlots(b)+'</span> out of <span class="ty">'+slotsOf(PV[r])+'</span> building slots.\n'+li+'\n<span class="tipb"></span>'
@@ -2958,14 +2992,36 @@ function cTip(ev,h){const t=$('tip');if(h<0||!cMode){t.style.display='none';retu
  t.style.display='block';t.style.left=(ev.clientX+14)+'px';t.style.top=(ev.clientY+14)+'px';
  t.textContent=PV[p].name+' · tile #'+h+' · '+TN[P[h].t]+' · '+B.n+' '+lv+(qn?' (+'+qn+' queued)':'')+(why?' · '+why:' · click: level '+(lv+qn+1)+' for '+fmt0(B.step?B.cost+B.step*(lv+qn):B.cost)+' points')}
 let HPAT=null;
-function hatchPat(c){if(HPAT)return HPAT;const k=document.createElement('canvas');k.width=k.height=26;const g=k.getContext('2d');g.strokeStyle='rgba(255,214,40,.9)';g.lineWidth=7;g.beginPath();g.moveTo(-4,30);g.lineTo(30,-4);g.moveTo(-4,4);g.lineTo(4,-4);g.moveTo(22,30);g.lineTo(30,22);g.stroke();return HPAT=c.createPattern(k,'repeat')}
+function hatchPat(c){if(HPAT)return HPAT;const s=46,k=document.createElement('canvas');k.width=k.height=s;const g=k.getContext('2d');g.strokeStyle='rgba(250,212,24,.96)';g.lineWidth=17;g.beginPath();for(const m of[0,s,2*s]){g.moveTo(m+12,-12);g.lineTo(m-s-12,s+12)}g.stroke();return HPAT=c.createPattern(k,'repeat')}
+const PCEN={};
+function provCen(r){let c=PCEN[r];if(c!==undefined)return c;const T=PV[r]&&PV[r].tiles;if(!T||!T.length)return PCEN[r]=null;let sx=0,sy=0;for(const t of T){sx+=P[t].cx;sy+=P[t].cy}sx/=T.length;sy/=T.length;let b=T[0],bd=1e18;for(const t of T){const d=(P[t].cx-sx)**2+(P[t].cy-sy)**2;if(d<bd){bd=d;b=t}}return PCEN[r]=[P[b].cx,P[b].cy]}
+const GLP={};
+function glyph(c,id,x,y,s,col){let L=GLP[id];if(!L){L=GLP[id]=((BIC[id]||'').match(/ d="[^"]+"/g)||[]).map(d=>new Path2D(d.slice(4,-1)))}c.save();c.translate(x,y);c.scale(s/24,s/24);c.strokeStyle=col;c.lineWidth=2.4;c.lineJoin='round';c.lineCap='round';for(const p of L)c.stroke(p);c.restore()}
+function rrect(c,x,y,w,h,r){c.beginPath();if(c.roundRect)c.roundRect(x,y,w,h,r);else c.rect(x,y,w,h)}
+/* HOI4 state-building map mode: one card per owned state ("built+queued / slots", infrastructure, slots) */
+const PUN={};
+function provU(r){let q=PUN[r];if(q)return q;const u=new Path2D();for(const t of PV[r].tiles)u.addPath(P[t].path);const o=new Path2D();o.rect(-1e5,-1e5,2e5,2e5);o.addPath(u);return PUN[r]={u,o}}
+const PBW={};
+function provW(r){let w=PBW[r];if(w!==undefined)return w;const T=PV[r]&&PV[r].tiles;if(!T||!T.length)return PBW[r]=0;let a=1e18,b=-1e18;for(const t of T){if(P[t].x0<a)a=P[t].x0;if(P[t].x1>b)b=P[t].x1}return PBW[r]=b-a}
+function drawSlotCards(c,e){const FF="'Segoe UI',Tahoma,Arial,sans-serif",qn=new Map();for(const x of e.cq)qn.set(x.p,(qn.get(x.p)||0)+1);
+ const hr=cHot>=0&&P[cHot]?P[cHot].r:-1,L=[];
+ for(const v of ownedProvs(player)){const cc=provCen(v.i);if(!cc)continue;const sc=Math.min(1.1,provW(v.i)*Z/96);if(sc<.5)continue;const sx=cc[0]*Z+ox,sy=cc[1]*Z+oy;if(sx<-100||sy<-60||sx>CW+100||sy>CH+60)continue;L.push([v.i,sx,sy,sc])}
+ L.sort((a,b)=>((a[0]==hr)-(b[0]==hr))||(a[2]-b[2]));
+ for(const[r,sx,sy,sc]of L){const W=86*sc,H=52*sc,b=bldOf(e,r);if(!b)continue;const used=usedSlots(b),q=qn.get(r)||0,tot=slotsOf(PV[r]),lab=used+(q?'+'+q:'')+'/'+tot,x=Math.round(sx-W/2),y=Math.round(sy-H/2),hot=r==hr,inf=Math.min(100,Math.round(100*(b.infra||0)/((BT.infra&&BT.infra.max)||5)));
+  c.fillStyle='rgba(12,15,13,.92)';c.strokeStyle=hot?'rgba(96,240,208,.95)':'rgba(140,146,128,.6)';c.lineWidth=hot?1.6:1;rrect(c,x,y,W,H,3*sc);c.fill();c.stroke();
+  c.fillStyle='rgba(255,255,255,.13)';c.fillRect(x+4*sc,y+17*sc,W-8*sc,1);
+  c.textBaseline='middle';c.textAlign='center';c.font='600 '+(12.5*sc)+'px '+FF;c.fillStyle='#f4f1e6';c.fillText(lab,x+W/2,y+9*sc);
+  c.textAlign='left';c.font='500 '+(12*sc)+'px '+FF;
+  glyph(c,'infra',x+7*sc,y+20*sc,13*sc,'#f3992a');c.fillStyle='#a6e68e';c.fillText(inf+'%',x+25*sc,y+27*sc);
+  glyph(c,'civ',x+7*sc,y+35*sc,13*sc,'#f3992a');c.fillStyle='#f4f1e6';c.fillText(lab,x+25*sc,y+42*sc)}}
 function drawCMode(){if(player<0)return;const e=E();if(!e||(!cMode&&Z<Zf*2))return;const c=ctx,B=cMode?BT[cMode.k]:null,x0=-ox/Z,x1=(CW-ox)/Z,y0=-oy/Z,y1=(CH-oy)/Z;
- if(cMode){const cf=B.coastal?coastT():null;c.setTransform(dpr,0,0,dpr,0,0);c.fillStyle='rgba(7,9,15,.36)';c.fillRect(0,0,CW,CH);c.setTransform(dpr*Z,0,0,dpr*Z,dpr*ox,dpr*oy);
+ if(cMode){const cf=B.coastal?coastT():null;c.setTransform(dpr,0,0,dpr,0,0);c.fillStyle='rgba(6,12,24,.52)';c.fillRect(0,0,CW,CH);c.setTransform(dpr*Z,0,0,dpr*Z,dpr*ox,dpr*oy);
   if(cMode.p){const key=e.cq.length+'|'+cMode.k+'|'+dayNow();if(cMode.key!==key){cMode.key=key;cMode.ok=new Uint8Array(PV.length);for(const v of ownedProvs(player))cMode.ok[v.i]=conBlock(e,v.i,cMode.k)?0:1}
    const qs=new Set();for(const x of e.cq)if(x.t==cMode.k)qs.add(x.p);
-   for(const p of P){if(p.g!==player||p.x1<x0||p.x0>x1||p.y1<y0||p.y0>y1)continue;c.fillStyle=cMode.ok[p.r]?'rgba(120,230,150,.36)':'rgba(150,160,175,.3)';c.fill(p.path)}
-   if(qs.size){const pt=hatchPat(c);if(pt){pt.setTransform(new DOMMatrix().scale(1/Z));c.fillStyle=pt;for(const p of P){if(p.g!==player||!qs.has(p.r)||p.x1<x0||p.x0>x1||p.y1<y0||p.y0>y1)continue;c.fill(p.path)}}}
-   if(cHot>=0&&P[cHot]){c.fillStyle='rgba(255,255,255,.26)';for(const t of PV[P[cHot].r].tiles)c.fill(P[t].path);c.lineWidth=2/Z;c.strokeStyle='#fff';c.stroke(P[cHot].path)}}
+   for(const p of P){if(p.g!==player||p.x1<x0||p.x0>x1||p.y1<y0||p.y0>y1)continue;c.fillStyle=cMode.ok[p.r]?'rgba(64,214,76,.55)':'rgba(88,122,92,.46)';c.fill(p.path)}
+   {c.lineWidth=4/Z;c.strokeStyle='rgba(6,46,12,.85)';c.lineJoin='round';for(const v of ownedProvs(player)){const cc=provCen(v.i);if(!cc)continue;const w=provW(v.i);if(cc[0]+w<x0||cc[0]-w>x1||cc[1]+w<y0||cc[1]-w>y1)continue;const q=provU(v.i);c.save();c.clip(q.o,'evenodd');c.stroke(q.u);c.restore()}}
+   if(qs.size){const pt=hatchPat(c);if(pt){pt.setTransform(new DOMMatrix().scale(1/Z));for(const p of P){if(p.g!==player||!qs.has(p.r)||p.x1<x0||p.x0>x1||p.y1<y0||p.y0>y1)continue;c.fillStyle='rgba(20,30,8,.3)';c.fill(p.path);c.fillStyle=pt;c.fill(p.path)}}}
+   if(cHot>=0&&P[cHot]){const hr=P[cHot].r;if(cMode.hr!==hr){cMode.hr=hr;const u=new Path2D();for(const t of PV[hr].tiles)u.addPath(P[t].path);cMode.hp=u}const u=cMode.hp;c.fillStyle='rgba(255,255,255,.2)';c.fill(u);c.save();const o=new Path2D();o.rect(x0-12,y0-12,x1-x0+24,y1-y0+24);o.addPath(u);c.clip(o,'evenodd');c.lineWidth=7/Z;c.strokeStyle='rgba(96,240,208,.95)';c.lineJoin='round';c.stroke(u);c.restore()}}
   else{for(const p of P){if(p.g!==player||p.x1<x0||p.x0>x1||p.y1<y0||p.y0>y1||(cf&&!cf[p.i]))continue;c.fillStyle=tbLvl(e,p.i,cMode.k)+qSame(e,cMode.k,p.r,p.i)>=B.max?'rgba(150,160,175,.32)':'rgba(120,230,150,.36)';c.fill(p.path)}
    if(cHot>=0&&P[cHot]){c.fillStyle='rgba(255,255,255,.28)';c.fill(P[cHot].path);c.lineWidth=2/Z;c.strokeStyle='#fff';c.stroke(P[cHot].path)}}}
  c.setTransform(dpr,0,0,dpr,0,0);c.font='600 10px Oswald,sans-serif';c.textAlign='center';c.textBaseline='middle';
@@ -2973,7 +3029,8 @@ function drawCMode(){if(player<0)return;const e=E();if(!e||(!cMode&&Z<Zf*2))retu
  for(const t of tiles){const p=P[t],sx=p.cx*Z+ox,sy=p.cy*Z+oy;if(sx<-40||sy<-40||sx>CW+40||sy>CH+40)continue;const r=e.tb[t]||{fort:0,cfort:0,naval:0},parts=[];
   if(r.naval)parts.push(['N',r.naval,'#2fd6c7']);if(r.fort)parts.push(['F',r.fort,'#e8d28a']);if(r.cfort)parts.push(['C',r.cfort,'#ff9a7a']);
   const qn=e.cq.filter(x=>x.tile===t).length;if(qn&&!parts.length)parts.push(['…',qn,'#8a95a8']);
-  let x=sx-parts.length*11;for(const[l,n,col]of parts){c.fillStyle='rgba(8,10,15,.88)';c.fillRect(x-1,sy-8,22,16);c.fillStyle=col;c.fillRect(x,sy-7,20,14);c.fillStyle='#10151d';c.fillText(l+n,x+10,sy+.5);x+=22}}}
+  let x=sx-parts.length*11;for(const[l,n,col]of parts){c.fillStyle='rgba(8,10,15,.88)';c.fillRect(x-1,sy-8,22,16);c.fillStyle=col;c.fillRect(x,sy-7,20,14);c.fillStyle='#10151d';c.fillText(l+n,x+10,sy+.5);x+=22}}
+ if(cMode&&cMode.p)drawSlotCards(c,e)}
 /* ---- Production ---- */
 function rProd(e){const st=eStats(e),P_=SYS.production,tab=DW.tab.prod||'lines',cap=P_.effCap+e.mods.effCap;prodDemand(e);
  const tabs=tabHtml([['lines','Production lines'],['stock','Stockpile']],tab);
